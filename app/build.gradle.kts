@@ -28,21 +28,19 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
-        // Keys and passwords stay local and out of Git. Without them the APK is left unsigned.
-        fun createFrom(name: String, propertiesPath: String) {
-            val file = rootProject.file(propertiesPath)
-            if (!file.exists()) return
+        // Google Play expects this key for uploads too, so the bundle and the APK share it.
+        // Key and password stay local and out of Git. Without them release builds are left unsigned.
+        val releaseProps = rootProject.file("keystore/app-signing.properties")
+        if (releaseProps.exists()) {
             val p = Properties()
-            file.inputStream().use { p.load(it) }
-            create(name) {
+            releaseProps.inputStream().use { p.load(it) }
+            create("release") {
                 storeFile = rootProject.file(p.getProperty("storeFile"))
                 storePassword = p.getProperty("storePassword")
                 keyAlias = p.getProperty("keyAlias")
                 keyPassword = p.getProperty("keyPassword")
             }
         }
-        createFrom("release", "keystore.properties")
-        createFrom("appSigning", "keystore/app-signing.properties")
     }
 
     buildTypes {
@@ -53,12 +51,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-        }
-        // The release build, signed with the app signing key that Google Play also uses.
-        // Only this APK can be swapped with the Play version without reinstalling.
-        create("website") {
-            initWith(getByName("release"))
-            signingConfig = signingConfigs.findByName("appSigning")
         }
     }
 
@@ -105,20 +97,13 @@ val copyApk = tasks.register<Copy>("copyApk") {
 }
 tasks.matching { it.name == "assembleDebug" }.configureEach { finalizedBy(copyApk) }
 
+// APK for the website (apk/clearclock-release.apk).
 val copyReleaseApk = tasks.register<Copy>("copyReleaseApk") {
     from(layout.buildDirectory.dir("outputs/apk/release")) { include("*.apk") }
     into(rootProject.layout.projectDirectory.dir("apk"))
     rename { "clearclock-release.apk" }
 }
 tasks.matching { it.name == "assembleRelease" }.configureEach { finalizedBy(copyReleaseApk) }
-
-// APK for the website (apk/clearclock-website.apk).
-val copyWebsiteApk = tasks.register<Copy>("copyWebsiteApk") {
-    from(layout.buildDirectory.dir("outputs/apk/website")) { include("*.apk") }
-    into(rootProject.layout.projectDirectory.dir("apk"))
-    rename { "clearclock-website.apk" }
-}
-tasks.matching { it.name == "assembleWebsite" }.configureEach { finalizedBy(copyWebsiteApk) }
 
 // Place the Play Store app bundle next to the APKs.
 val copyReleaseBundle = tasks.register<Copy>("copyReleaseBundle") {

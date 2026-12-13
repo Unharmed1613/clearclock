@@ -29,7 +29,7 @@ You need JDK 17 or later and the Android SDK. Open the project in Android Studio
 
 On Windows use `gradlew.bat`. Outside Android Studio, point `ANDROID_HOME` or `sdk.dir` in `local.properties` to your SDK.
 
-`keystore/debug.keystore` is a throwaway key for debug builds only. To sign a release build, create `keystore.properties` in the project root with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Without it, `assembleRelease` produces an unsigned APK.
+`keystore/debug.keystore` is a throwaway key for debug builds only. To sign a release build, create `keystore/app-signing.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. `storeFile` is relative to the project root. Without the file, `assembleRelease` produces an unsigned APK.
 
 ## Project layout
 
