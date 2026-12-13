@@ -1,0 +1,16 @@
+<de-DE>
+• Mehrere Timer gleichzeitig, jeder auf Wunsch mit eigenem Namen
+• Der Name von Timer und Stoppuhr steht in der Benachrichtigung
+• Laufenden Timer direkt in der Benachrichtigung löschen, Stoppuhr dort zurücksetzen
+• Eigener Timer-Ton, Töne direkt in der App auswählen und anhören
+• Der Chip in der Statusleiste zählt jetzt mit und zeigt „Pause“, wenn der Timer pausiert ist
+• Übersichtlichere Knöpfe zum Hinzufügen und Starten, neues App-Symbol
+</de-DE>
+<en-US>
+• Run several timers at once, each with an optional name
+• Timer and stopwatch names now appear in the notification
+• Delete a running timer or reset the stopwatch right from the notification
+• Pick a timer sound; choose and preview sounds right in the app
+• The status bar chip now counts down and shows "Paused" while a timer is paused
+• Clearer add and start buttons, refreshed app icon
+</en-US>

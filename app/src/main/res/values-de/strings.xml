@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_alarm">Wecker</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stoppuhr</string>
+
+    <string name="channel_ring">Klingelnde Wecker und Timer</string>
+    <string name="channel_alarm_info">Wecker-Hinweise</string>
+    <string name="channel_timer">Laufender Timer</string>
+    <string name="channel_stopwatch">Laufende Stoppuhr</string>
+
+    <string name="snooze">Schlummern</string>
+    <string name="dismiss">Beenden</string>
+    <string name="stop">Stopp</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Zeit abgelaufen</string>
+    <string name="missed_alarm">Verpasster Wecker %1$s</string>
+    <string name="snoozed_until">Geschlummert bis %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="one">Schlummern %d Min.</item>
+        <item quantity="other">Schlummern %d Min.</item>
+    </plurals>
+    <string name="rings_in">Klingelt in %1$s</string>
+    <string name="next_alarm_in">Nächster Wecker in %1$s</string>
+    <string name="less_than_minute">weniger als 1 Min.</string>
+    <string name="dur_days">%1$d T.</string>
+    <string name="dur_hours">%1$d Std.</string>
+    <string name="dur_minutes">%1$d Min.</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="every_day">Täglich</string>
+    <string name="weekdays">Werktags</string>
+    <string name="weekend">Wochenende</string>
+    <string name="enter_time">Uhrzeit eintippen</string>
+    <string name="delete_digit">Ziffer löschen</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="alarm_name">Name</string>
+    <string name="none">Keiner</string>
+    <string name="sound">Ton</string>
+    <string name="vibrate">Vibrieren</string>
+    <string name="snooze_interval">Schlummerdauer</string>
+    <plurals name="minutes_unit">
+        <item quantity="one">Minute</item>
+        <item quantity="other">Minuten</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <string name="delete">Löschen</string>
+    <string name="save">Speichern</string>
+    <string name="default_sound">Standard</string>
+    <string name="default_sound_named">Standard (%1$s)</string>
+    <string name="hint_notifications">Benachrichtigungen sind aus. Ohne sie kann ein Wecker nicht über dem Sperrbildschirm klingeln.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="hint_full_screen">Erlaube Vollbild-Benachrichtigungen, damit ein klingelnder Wecker den ganzen Bildschirm füllt.</string>
+    <string name="allow">Erlauben</string>
+    <string name="hint_xiaomi">Damit Wecker auf Xiaomi zuverlässig klingeln, fehlt noch:</string>
+    <string name="xiaomi_autostart">Autostart</string>
+    <string name="xiaomi_battery">Akku: keine Beschränkungen</string>
+    <string name="xiaomi_lock_screen">Andere Berechtigungen: Auf Sperrbildschirm anzeigen</string>
+    <string name="xiaomi_background_popup">Andere Berechtigungen: Pop-up-Fenster im Hintergrund</string>
+    <string name="open_autostart">Autostart</string>
+    <string name="open_permissions">Berechtigungen</string>
+    <string name="open_battery">Akku</string>
+    <string name="delete_alarm">Wecker löschen</string>
+    <string name="swipe_to_dismiss">Zum Beenden wischen</string>
+    <string name="done">Erledigt</string>
+    <string name="add_alarm">Wecker hinzufügen</string>
+    <string name="alarm_deleted">Wecker gelöscht</string>
+    <string name="undo">Rückgängig</string>
+    <string name="no_alarms">Noch keine Wecker</string>
+    <string name="no_alarms_hint">Tippe auf +, um einen zu stellen.</string>
+    <string name="timer_with_label">Timer: %1$s</string>
+    <string name="dur_seconds">%1$d Sek.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="paused_at">Pausiert bei %1$s</string>
+    <!-- Statusleisten-Chip eines pausierten Timers, höchstens ~7 Zeichen -->
+    <string name="timer_chip_paused">Pause</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="start">Starten</string>
+    <string name="new_timer">Neuer Timer</string>
+    <string name="quick_minutes">%1$d Min.</string>
+    <string name="unit_h">h</string>
+    <string name="unit_m">m</string>
+    <string name="unit_s">s</string>
+    <string name="stop_watch">Anhalten</string>
+    <string name="lap">Runde</string>
+    <string name="lap_n">Runde %1$d</string>
+    <plurals name="lap_count">
+        <item quantity="one">%d Runde</item>
+        <item quantity="other">%d Runden</item>
+    </plurals>
+    <string name="timer_name_add">Name hinzufügen</string>
+    <string name="timer_name_hint">z. B. Pizza</string>
+    <string name="add_timer">Timer hinzufügen</string>
+    <string name="rename">Umbenennen</string>
+    <plurals name="timers_running">
+        <item quantity="one">%d Timer</item>
+        <item quantity="other">%d Timer</item>
+    </plurals>
+
+    <string name="info">Info</string>
+    <string name="back">Zurück</string>
+    <string name="version">Version %1$s</string>
+    <string name="info_text">Wecker, Timer und Stoppuhr. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
+    <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
+    <string name="developed_by">Entwickelt von Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/de/</string>
+    <string name="help">Hilfe</string>
+    <string name="changelog">Changelog</string>
+    <string name="recommend">clearclock weiterempfehlen</string>
+    <string name="support">clearclock unterstützen</string>
+</resources>

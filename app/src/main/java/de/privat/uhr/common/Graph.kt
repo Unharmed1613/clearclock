@@ -1,0 +1,59 @@
+package de.privat.uhr.common
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import de.privat.uhr.alarm.data.AlarmRepository
+import de.privat.uhr.alarm.data.AppDatabase
+import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
+import de.privat.uhr.stopwatch.StopwatchRepository
+import de.privat.uhr.timer.AndroidTimerEffects
+import de.privat.uhr.timer.TimerRepository
+import de.privat.uhr.timer.LegacyTimer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import java.io.File
+import java.time.ZonedDateTime
+
+/** Minimaler Service-Locator (Spec: keine DI-Bibliothek). */
+object Graph {
+    lateinit var app: Context
+        private set
+
+    fun init(context: Context) {
+        app = context.applicationContext
+    }
+
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /**
+     * Geräteschutz-Speicher: auch vor dem ersten Entsperren nach einem Neustart lesbar (Direct Boot),
+     * damit Wecker nach einem nächtlichen Update-Neustart trotzdem klingeln.
+     */
+    val storage: Context by lazy {
+        app.createDeviceProtectedStorageContext().also { de ->
+            // Einmalige Übernahme aus dem bisherigen (erst nach Entsperren lesbaren) Speicher.
+            runCatching { de.moveDatabaseFrom(app, AppDatabase.NAME) }
+            runCatching {
+                val old = File(app.filesDir, PREFS_FILE)
+                val new = File(de.filesDir, PREFS_FILE)
+                // renameTo scheitert zwischen CE- und DE-Speicher (verschiedene Verschlüsselung) → kopieren.
+                if (old.exists() && !new.exists()) { old.copyTo(new); old.delete() }
+            }
+        }
+    }
+    val prefs: DataStore<Preferences> by lazy {
+        PreferenceDataStoreFactory.create(scope = scope) { File(storage.filesDir, PREFS_FILE) }
+    }
+    val db by lazy { AppDatabase.create(storage) }
+    val alarmScheduler by lazy { AndroidAlarmScheduler(app) }
+    val timer by lazy { TimerRepository(db.timerDao(), AndroidTimerEffects(app)) }
+    val stopwatch by lazy { StopwatchRepository(app) }
+    private const val PREFS_FILE = "datastore/prefs.preferences_pb"
+    val alarms by lazy { AlarmRepository(db.alarmDao(), alarmScheduler) { ZonedDateTime.now() } }
+
+    /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */
+    suspend fun importLegacyTimer() = LegacyTimer.takeOver(app, prefs, timer)
+}

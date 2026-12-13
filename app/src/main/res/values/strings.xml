@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">clearclock</string>
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+
+    <string name="channel_ring">Ringing alarms and timers</string>
+    <string name="channel_alarm_info">Alarm info</string>
+    <string name="channel_timer">Running timer</string>
+    <string name="channel_stopwatch">Running stopwatch</string>
+
+    <string name="snooze">Snooze</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="stop">Stop</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Time\'s up</string>
+    <string name="missed_alarm">Missed alarm %1$s</string>
+    <string name="snoozed_until">Snoozed until %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="one">Snooze %d min</item>
+        <item quantity="other">Snooze %d min</item>
+    </plurals>
+    <string name="rings_in">Rings in %1$s</string>
+    <string name="next_alarm_in">Next alarm in %1$s</string>
+    <string name="less_than_minute">less than 1 min</string>
+    <string name="dur_days">%1$d d</string>
+    <string name="dur_hours">%1$d h</string>
+    <string name="dur_minutes">%1$d min</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="every_day">Every day</string>
+    <string name="weekdays">Weekdays</string>
+    <string name="weekend">Weekends</string>
+    <string name="enter_time">Type a time</string>
+    <string name="delete_digit">Delete digit</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="alarm_name">Name</string>
+    <string name="none">None</string>
+    <string name="sound">Sound</string>
+    <string name="vibrate">Vibrate</string>
+    <string name="snooze_interval">Snooze length</string>
+    <plurals name="minutes_unit">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="default_sound">Default</string>
+    <string name="default_sound_named">Default (%1$s)</string>
+    <string name="hint_notifications">Notifications are off. Without them, alarms can’t ring over the lock screen.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="hint_full_screen">Allow full-screen alerts so a ringing alarm fills the screen.</string>
+    <string name="allow">Allow</string>
+    <string name="hint_xiaomi">For reliable alarms on Xiaomi, still missing:</string>
+    <string name="xiaomi_autostart">Autostart</string>
+    <string name="xiaomi_battery">Battery: no restrictions</string>
+    <string name="xiaomi_lock_screen">Other permissions: Show on Lock screen</string>
+    <string name="xiaomi_background_popup">Other permissions: Display pop-up windows while running in the background</string>
+    <string name="open_autostart">Autostart</string>
+    <string name="open_permissions">Permissions</string>
+    <string name="open_battery">Battery</string>
+    <string name="delete_alarm">Delete alarm</string>
+    <string name="swipe_to_dismiss">Swipe to dismiss</string>
+    <string name="done">Done</string>
+    <string name="add_alarm">Add alarm</string>
+    <string name="alarm_deleted">Alarm deleted</string>
+    <string name="undo">Undo</string>
+    <string name="no_alarms">No alarms yet</string>
+    <string name="no_alarms_hint">Tap + to set one.</string>
+    <string name="timer_with_label">Timer: %1$s</string>
+    <string name="dur_seconds">%1$d s</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="paused_at">Paused at %1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">Paused</string>
+    <string name="reset">Reset</string>
+    <string name="start">Start</string>
+    <string name="new_timer">New timer</string>
+    <string name="quick_minutes">%1$d min</string>
+    <string name="unit_h">h</string>
+    <string name="unit_m">m</string>
+    <string name="unit_s">s</string>
+    <string name="stop_watch">Stop</string>
+    <string name="lap">Lap</string>
+    <string name="lap_n">Lap %1$d</string>
+    <plurals name="lap_count">
+        <item quantity="one">%d lap</item>
+        <item quantity="other">%d laps</item>
+    </plurals>
+    <string name="timer_name_add">Add name</string>
+    <string name="timer_name_hint">e.g. Pizza</string>
+    <string name="add_timer">Add timer</string>
+    <string name="rename">Rename</string>
+    <plurals name="timers_running">
+        <item quantity="one">%d timer</item>
+        <item quantity="other">%d timers</item>
+    </plurals>
+
+    <string name="info">Info</string>
+    <string name="back">Back</string>
+    <string name="version">Version %1$s</string>
+    <string name="info_text">Alarms, timers and a stopwatch. No ads, no account and no internet access.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="developed_by">Developed by Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/</string>
+    <string name="help">Help</string>
+    <string name="changelog">Changelog</string>
+    <string name="recommend">Recommend clearclock</string>
+    <string name="support">Support clearclock</string>
+</resources>
