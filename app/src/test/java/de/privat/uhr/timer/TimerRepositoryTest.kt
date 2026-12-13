@@ -112,4 +112,22 @@ class TimerRepositoryTest {
         assertEquals(1, all.size)
         assertEquals(now + 500_000, fx.scheduled[all[0].id])
     }
+
+    @Test fun resyncSchedulesRunningTimersAgain() = runTest {
+        val running = repo.add(300_000, "Pizza")
+        val paused = repo.add(60_000, "")
+        repo.pause(paused)
+        fx.scheduled.clear(); fx.shown.clear()
+        now += 10_000
+        repo.resync()
+        assertEquals(mapOf(running to now - 10_000 + 300_000), fx.scheduled)
+        assertEquals(setOf(running, paused), fx.shown.keys)
+    }
+
+    @Test fun resyncDoesNotCancelATimerThatEndsRightNow() = runTest {
+        val a = repo.add(60_000, "")
+        now += 60_000
+        repo.resync()
+        assertTrue(a in fx.scheduled)
+    }
 }

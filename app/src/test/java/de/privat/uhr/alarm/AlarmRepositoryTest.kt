@@ -102,4 +102,49 @@ class AlarmRepositoryTest {
         assertEquals(listOf(id), missed)
         assertFalse(dao.get(id)!!.enabled)
     }
+
+    /** Opening the app, for example after a restore from Google backup: the list is there, the system alarms are not. */
+    private suspend fun openApp(rung: MutableList<Long> = mutableListOf(), missed: MutableList<Long> = mutableListOf()) =
+        RescheduleAll(repo, onRingNow = { rung += it }, onMissed = { missed += it.id }, whileAppOpens = true)()
+
+    @Test fun openingTheAppSchedulesRestoredAlarms() = runTest {
+        val on = repo.upsert(AlarmEntity(hour = 9, minute = 0))
+        val off = repo.upsert(AlarmEntity(hour = 10, minute = 0))
+        repo.setEnabled(off, false)
+        scheduler.scheduled.clear()
+        openApp()
+        assertEquals(mapOf(on to at(9, 0)), scheduler.scheduled)
+    }
+
+    @Test fun openingTheAppMovesLongMissedRepeatingAlarmToNextDay() = runTest {
+        val id = repo.upsert(AlarmEntity(hour = 9, minute = 0, days = 0b1111111))
+        scheduler.scheduled.clear()
+        now = now.withHour(12)
+        val missed = mutableListOf<Long>()
+        openApp(missed = missed)
+        assertEquals(listOf(id), missed)
+        assertEquals(at(9, 0) + 86_400_000, scheduler.scheduled[id])
+    }
+
+    @Test fun openingTheAppLeavesAnAlarmAloneThatGoesOffRightNow() = runTest {
+        val id = repo.upsert(AlarmEntity(hour = 9, minute = 0))
+        val before = dao.get(id)
+        val rung = mutableListOf<Long>()
+        scheduler.scheduled.clear()
+        for (moment in listOf(now.withHour(8).withMinute(59).withSecond(58), now.withHour(9), now.withHour(9).withSecond(30))) {
+            now = moment
+            openApp(rung = rung)
+        }
+        assertEquals(emptyList<Long>(), rung)
+        assertEquals(emptyMap<Long, Long>(), scheduler.scheduled)
+        assertEquals(before, dao.get(id))
+    }
+
+    @Test fun openingTheAppRingsForAnAlarmLostMinutesAgo() = runTest {
+        val id = repo.upsert(AlarmEntity(hour = 9, minute = 0))
+        now = now.withHour(9).withMinute(5)
+        val rung = mutableListOf<Long>()
+        openApp(rung = rung)
+        assertEquals(listOf(id), rung)
+    }
 }

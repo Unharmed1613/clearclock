@@ -34,4 +34,13 @@ class StopwatchStateTest {
         assertEquals(StopwatchState.IDLE, running.afterBootBroadcast(savedBootCount = null, bootCount = 8))
         assertEquals(StopwatchState.IDLE, running.afterBootBroadcast(savedBootCount = null, bootCount = null))
     }
+
+    @Test fun openingTheAppKeepsTheStopwatchWithinOneBoot() =
+        assertEquals(running, running.afterAppOpened(savedBootCount = 7, bootCount = 7))
+    @Test fun openingTheAppResetsAStopwatchFromAnotherBootOrPhone() =
+        assertEquals(StopwatchState.IDLE, running.afterAppOpened(savedBootCount = 7, bootCount = 8))
+    @Test fun openingTheAppKeepsTheStopwatchIfTheBootCountIsUnknown() {
+        assertEquals(running, running.afterAppOpened(savedBootCount = null, bootCount = 8))
+        assertEquals(running, running.afterAppOpened(savedBootCount = 7, bootCount = null))
+    }
 }

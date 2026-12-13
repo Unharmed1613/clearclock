@@ -6,9 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
+import de.privat.uhr.alarm.schedule.rescheduleAlarms
+import de.privat.uhr.common.Graph
 import de.privat.uhr.ui.AppNav
 import de.privat.uhr.ui.Destination
 import de.privat.uhr.ui.theme.UhrTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     /** Tab, der durch Antippen einer Benachrichtigung angefordert wurde. */
@@ -20,6 +23,20 @@ class MainActivity : ComponentActivity() {
         requestedTab.value = tabFrom(intent)
         setContent {
             UhrTheme { AppNav(requested = requestedTab.value, onRequestHandled = { requestedTab.value = null }) }
+        }
+    }
+
+    /**
+     * Alarms and timers can exist without the system alarms behind them: after a restore from Google backup on a new
+     * phone, or after a force stop. Only newer Android versions send a boot broadcast then, so set them again whenever
+     * the app comes to the front.
+     */
+    override fun onStart() {
+        super.onStart()
+        Graph.scope.launch {
+            rescheduleAlarms(applicationContext, whileAppOpens = true)
+            Graph.timer.resync()
+            Graph.stopwatch.onAppOpened()
         }
     }
 

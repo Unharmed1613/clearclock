@@ -62,10 +62,13 @@ class TimerRepository(
         fx.show(dao.getAll(), clock())
     }
 
-    /** Nach Neustart/App-Update: alle Alarme und Benachrichtigungen wiederherstellen. */
+    /**
+     * Nach Neustart/App-Update und beim Öffnen der App: alle Alarme und Benachrichtigungen wiederherstellen.
+     * An expired timer is not cancelled: its alarm may be on its way at this very moment.
+     */
     suspend fun resync() = mutex.withLock {
         val now = clock()
-        dao.getAll().forEach { schedule(it, now) }
+        dao.getAll().filterNot { it.state.isRinging(now) }.forEach { schedule(it, now) }
         fx.show(dao.getAll(), now)
     }
 

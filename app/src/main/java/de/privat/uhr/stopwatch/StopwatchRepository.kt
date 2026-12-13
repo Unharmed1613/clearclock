@@ -31,6 +31,9 @@ class StopwatchRepository(private val context: Context) {
         if (bootBroadcast) state.afterBootBroadcast(savedBootCount, bootCount()) else state
     }
 
+    /** The app came to the front: brings back a lost notification and drops a state from another boot or phone. */
+    suspend fun onAppOpened() = updateWithBootCount { state, savedBootCount -> state.afterAppOpened(savedBootCount, bootCount()) }
+
     private suspend fun update(f: (StopwatchState) -> StopwatchState) = updateWithBootCount { state, _ -> f(state) }
 
     private suspend fun updateWithBootCount(f: (StopwatchState, Int?) -> StopwatchState) = mutex.withLock {

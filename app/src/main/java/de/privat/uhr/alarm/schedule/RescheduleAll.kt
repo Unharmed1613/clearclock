@@ -1,7 +1,10 @@
 package de.privat.uhr.alarm.schedule
 
+import android.content.Context
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.alarm.data.AlarmRepository
+import de.privat.uhr.alarm.ring.AlarmNotifications
+import de.privat.uhr.common.Graph
 import de.privat.uhr.core.alarm.MissedDecision
 import de.privat.uhr.core.alarm.decideMissed
 import java.time.Instant
@@ -9,17 +12,22 @@ import java.time.Instant
 /**
  * Nach Neustart oder Uhrzeit-/Zeitzonenwechsel: alle aktiven Wecker neu planen.
  * Wecker, deren geplanter Zeitpunkt verstrichen ist, gelten als verpasst (Spec: ≤ 30 Min. nachklingeln).
+ *
+ * [whileAppOpens]: an alarm that goes off at this very moment is left alone. Its ringing has started or is about to,
+ * and scheduling it again would stop it or ring twice.
  */
 class RescheduleAll(
     private val repo: AlarmRepository,
     private val onRingNow: (Long) -> Unit,
     private val onMissed: (AlarmEntity) -> Unit,
+    private val whileAppOpens: Boolean = false,
 ) {
     suspend operator fun invoke() {
         val now = repo.now()
         val nowMs = now.toInstant().toEpochMilli()
         for (a in repo.getAll().filter { it.enabled }) {
             val last = a.lastScheduledAt
+            if (whileAppOpens && last != null && last - nowMs in -GOING_OFF_MS..ABOUT_TO_GO_OFF_MS) continue
             if (last != null && last <= nowMs) {
                 val scheduled = Instant.ofEpochMilli(last).atZone(now.zone)
                 when (decideMissed(scheduled, now)) {
@@ -34,4 +42,18 @@ class RescheduleAll(
             }
         }
     }
+
+    private companion object {
+        const val GOING_OFF_MS = 60_000L
+        const val ABOUT_TO_GO_OFF_MS = 5_000L
+    }
 }
+
+/** Runs [RescheduleAll] with the real alarms and notifications. */
+suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) = RescheduleAll(
+    Graph.alarms,
+    // Kein Foreground-Service direkt aus BOOT_COMPLETED (Android 15) → in 2 s über AlarmManager klingeln.
+    onRingNow = { id -> Graph.alarmScheduler.schedule(id, System.currentTimeMillis() + 2_000) },
+    onMissed = { a -> AlarmNotifications.showMissed(context, a) },
+    whileAppOpens = whileAppOpens,
+)()

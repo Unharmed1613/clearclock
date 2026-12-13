@@ -26,6 +26,10 @@ data class StopwatchState(
     fun afterBootBroadcast(savedBootCount: Int?, bootCount: Int?) =
         if (bootCount != null && savedBootCount == bootCount) this else IDLE
 
+    /** The app came to the front: reset only a state that is known to be from another boot, or from another phone (backup). */
+    fun afterAppOpened(savedBootCount: Int?, bootCount: Int?) =
+        if (savedBootCount != null && bootCount != null && savedBootCount != bootCount) IDLE else this
+
     fun lapDurations(): List<Long> = laps.mapIndexed { i, total -> total - (laps.getOrNull(i - 1) ?: 0L) }
 
     fun fastestLapIndex(): Int? = lapDurations().takeIf { it.size >= 2 }?.let { d -> d.indices.minBy { d[it] } }
