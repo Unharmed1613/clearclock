@@ -5,7 +5,7 @@ clearclock – Alarm & Timer
 Alarms, timers and a stopwatch. Simple, reliable, no ads, no internet.
 
 === Full description (max. 4000) ===
-A clean clock app that does three things well: wake you up, count down and keep time. No ads, no account, no internet access – everything stays on your phone.
+A clean clock app that does three things well: wake you up, count down and keep time. No ads, no account, no internet access.
 
 ALARM
 • Set the time with the wheel or just type it in

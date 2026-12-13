@@ -109,6 +109,7 @@
     <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
     <string name="developed_by">Entwickelt von Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/de/</string>
+    <string name="feedback">Feedback senden</string>
     <string name="help">Hilfe</string>
     <string name="changelog">Changelog</string>
     <string name="recommend">clearclock weiterempfehlen</string>

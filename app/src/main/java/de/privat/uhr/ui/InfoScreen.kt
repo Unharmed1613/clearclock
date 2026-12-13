@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import de.privat.uhr.R
 
 // Links open in the browser, so the app itself still needs no internet permission.
-private const val PRIVACY_URL = "https://timogenzen.de/apps/uhr/privacy-policy.html"
+private const val PRIVACY_URL = "https://clearclock.eu/privacy.html"
 
 /** Pages of clearclock.eu, below the language folder in R.string.website_url. Same names as on clearnotes.eu. */
 private val PAGES = listOf(
@@ -89,6 +90,9 @@ fun InfoScreen(onBack: () -> Unit) {
                 textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 24.dp),
             )
             val websiteUrl = stringResource(R.string.website_url)
+            FilledTonalButton(onClick = { open(websiteUrl + "feedback.html") }, modifier = Modifier.padding(bottom = 16.dp)) {
+                Text(stringResource(R.string.feedback))
+            }
             PAGES.forEach { (label, page) ->
                 TextButton(onClick = { open(websiteUrl + page) }) { Text(stringResource(label)) }
             }

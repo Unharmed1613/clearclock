@@ -11,7 +11,7 @@ The app does not collect any personal data. It has no internet access, contains 
 Timo Genzen
 Fritz-Reuter-Weg 3
 28790 Schwanewede, Germany
-Email: hallo@timogenzen.de
+Email: privacy@clearclock.eu
 
 ## What the app stores
 
@@ -63,4 +63,4 @@ If the app changes in a way that affects privacy, I will update this policy. The
 
 ## Contact
 
-For privacy questions, contact me at hallo@timogenzen.de.
+For privacy questions, contact me at privacy@clearclock.eu.

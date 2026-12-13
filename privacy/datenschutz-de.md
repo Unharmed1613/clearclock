@@ -11,7 +11,7 @@ Die App erhebt keine personenbezogenen Daten. Sie hat keinen Zugriff auf das Int
 Timo Genzen
 Fritz-Reuter-Weg 3
 28790 Schwanewede
-E-Mail: hallo@timogenzen.de
+E-Mail: privacy@clearclock.eu
 
 ## Welche Daten die App speichert
 
@@ -63,4 +63,4 @@ Wenn sich die App so ändert, dass dies den Datenschutz betrifft, passe ich dies
 
 ## Kontakt
 
-Bei Fragen zum Datenschutz erreichst du mich unter hallo@timogenzen.de.
+Bei Fragen zum Datenschutz erreichst du mich unter privacy@clearclock.eu.

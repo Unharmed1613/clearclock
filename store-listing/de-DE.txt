@@ -5,7 +5,7 @@ clearclock – Wecker & Timer
 Wecker, Timer und Stoppuhr – einfach, zuverlässig, ohne Werbung und Internet.
 
 === Vollständige Beschreibung (max. 4000) ===
-Eine aufgeräumte Uhr-App, die drei Dinge richtig gut macht: wecken, herunterzählen und Zeit stoppen. Ohne Werbung, ohne Konto, ohne Internetzugriff – alles bleibt auf deinem Handy.
+Eine aufgeräumte Uhr-App, die drei Dinge richtig gut macht: wecken, herunterzählen und Zeit stoppen. Ohne Werbung, ohne Konto, ohne Internetzugriff.
 
 WECKER
 • Uhrzeit am Rad einstellen oder einfach eintippen

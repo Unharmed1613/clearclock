@@ -1,0 +1,20 @@
+<de-DE>
+Die erste öffentliche Version von clearclock:
+• Wecker mit eigenem Namen, Ton, Vibration und Schlummerdauer
+• Mehrere Timer gleichzeitig, mit Schnellstart und +1:00
+• Stoppuhr mit Runden, schnellste und langsamste markiert
+• Laufende Timer und Stoppuhr als Benachrichtigung, auch auf dem Sperrbildschirm
+• Ohne Werbung, ohne Konto und ohne Internetzugriff
+
+Fehler gefunden oder eine Idee? Oben rechts auf (i) tippen, dann „Feedback senden“.
+</de-DE>
+<en-US>
+The first public version of clearclock:
+• Alarms with their own name, sound, vibration and snooze length
+• Several timers at once, with quick start and +1:00
+• Stopwatch with laps, fastest and slowest marked
+• Running timers and stopwatch as a notification, also on the lock screen
+• No ads, no account and no internet access
+
+Found a bug or have an idea? Tap (i) at the top right, then "Send feedback".
+</en-US>
