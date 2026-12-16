@@ -1,11 +1,5 @@
 package de.privat.uhr.alarm.ui
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.SwipeToDismissBox
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -52,6 +46,7 @@ import de.privat.uhr.R
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.formatDurationShort
 import de.privat.uhr.ui.ScreenHeader
+import de.privat.uhr.ui.SwipeToDelete
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Duration
@@ -112,7 +107,7 @@ fun AlarmScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: AlarmView
                 item { EmptyAlarms() }
             }
             items(list.orEmpty(), key = { it.id }) { a ->
-                SwipeToDelete(onDelete = { deleteWithUndo(a) }, modifier = Modifier.animateItem()) {
+                SwipeToDelete(onDelete = { deleteWithUndo(a) }, stringResource(R.string.delete_alarm), Modifier.animateItem()) {
                     AlarmCard(
                         alarm = a,
                         nextTrigger = vm.nextTriggerMillis(a),
@@ -165,33 +160,4 @@ private fun EmptyAlarms() {
         Text(stringResource(R.string.no_alarms), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.no_alarms_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.outline)
     }
-}
-
-/** Karte in beide Richtungen wegwischen → löschen (mit „Rückgängig“ in der Snackbar). */
-@Composable
-private fun SwipeToDelete(onDelete: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val state = rememberSwipeToDismissBoxState()
-    SwipeToDismissBox(
-        state = state,
-        modifier = modifier,
-        onDismiss = { onDelete() },
-        backgroundContent = {
-            val direction = state.dismissDirection
-            if (direction == SwipeToDismissBoxValue.Settled) return@SwipeToDismissBox
-            val toStart = direction == SwipeToDismissBoxValue.EndToStart
-            Box(
-                Modifier.fillMaxSize()
-                    .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(36.dp))
-                    .padding(horizontal = 28.dp),
-                contentAlignment = if (toStart) Alignment.CenterEnd else Alignment.CenterStart,
-            ) {
-                Icon(
-                    Icons.Outlined.Delete,
-                    contentDescription = stringResource(R.string.delete_alarm),
-                    tint = MaterialTheme.colorScheme.onErrorContainer,
-                )
-            }
-        },
-        content = { content() },
-    )
 }

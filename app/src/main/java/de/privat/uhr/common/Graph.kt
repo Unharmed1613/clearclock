@@ -11,6 +11,7 @@ import de.privat.uhr.stopwatch.StopwatchRepository
 import de.privat.uhr.timer.AndroidTimerEffects
 import de.privat.uhr.timer.TimerRepository
 import de.privat.uhr.timer.LegacyTimer
+import de.privat.uhr.worldclock.WorldClockRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,6 +52,7 @@ object Graph {
     val alarmScheduler by lazy { AndroidAlarmScheduler(app) }
     val timer by lazy { TimerRepository(db.timerDao(), AndroidTimerEffects(app)) }
     val stopwatch by lazy { StopwatchRepository(app) }
+    val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"
     val alarms by lazy { AlarmRepository(db.alarmDao(), alarmScheduler) { ZonedDateTime.now() } }
 
