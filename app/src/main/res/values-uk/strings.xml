@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_alarm">Будильник</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундомір</string>
+
+    <string name="channel_ring">Сигнали будильників і таймерів</string>
+    <string name="channel_alarm_info">Відомості про будильники</string>
+    <string name="channel_timer">Запущений таймер</string>
+    <string name="channel_stopwatch">Запущений секундомір</string>
+
+    <string name="snooze">Відкласти</string>
+    <string name="dismiss">Вимкнути</string>
+    <string name="stop">Зупинити</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Час вийшов</string>
+    <string name="missed_alarm">Пропущено будильник %1$s</string>
+    <string name="snoozed_until">Відкладено до %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="one">Відкласти на %d\u00A0хв</item>
+        <item quantity="few">Відкласти на %d\u00A0хв</item>
+        <item quantity="many">Відкласти на %d\u00A0хв</item>
+        <item quantity="other">Відкласти на %d\u00A0хв</item>
+    </plurals>
+    <string name="rings_in">Спрацює через %1$s</string>
+    <string name="next_alarm_in">Наступний будильник через %1$s</string>
+    <string name="less_than_minute">1 хв</string>
+    <string name="dur_days">%1$d д</string>
+    <string name="dur_hours">%1$d год</string>
+    <string name="dur_minutes">%1$d хв</string>
+    <string name="today">Сьогодні</string>
+    <string name="tomorrow">Завтра</string>
+    <string name="every_day">Щодня</string>
+    <string name="weekdays">У будні</string>
+    <string name="weekend">У вихідні</string>
+    <string name="enter_time">Ввести час</string>
+    <string name="delete_digit">Видалити цифру</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Скасувати</string>
+    <string name="alarm_name">Назва</string>
+    <string name="none">Немає</string>
+    <string name="sound">Звук</string>
+    <string name="vibrate">Вібрація</string>
+    <string name="snooze_interval">На скільки відкладати</string>
+    <!-- The number stands next to it on the wheel -->
+    <plurals name="minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">хвилина</item>
+        <item quantity="few">хвилини</item>
+        <item quantity="many">хвилин</item>
+        <item quantity="other">хвилини</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d хвилина</item>
+        <item quantity="few">%d хвилини</item>
+        <item quantity="many">%d хвилин</item>
+        <item quantity="other">%d хвилини</item>
+    </plurals>
+    <string name="delete">Видалити</string>
+    <string name="save">Зберегти</string>
+    <string name="default_sound">За умовчанням</string>
+    <string name="default_sound_named">За умовчанням (%1$s)</string>
+    <string name="hint_notifications">Сповіщення вимкнено. Без них будильник не зможе спрацювати поверх заблокованого екрана.</string>
+    <string name="open_settings">Відкрити налаштування</string>
+    <string name="hint_full_screen">Дозвольте повноекранні сповіщення, щоб будильник, який спрацював, займав увесь екран.</string>
+    <string name="allow">Дозволити</string>
+    <string name="hint_xiaomi">Для надійної роботи будильників на Xiaomi залишилося налаштувати:</string>
+    <string name="xiaomi_autostart">Автозапуск</string>
+    <string name="xiaomi_battery">Батарея: без обмежень</string>
+    <string name="xiaomi_lock_screen">Інші дозволи: показ на екрані блокування</string>
+    <string name="xiaomi_background_popup">Інші дозволи: показ спливних вікон у фоновому режимі</string>
+    <string name="open_autostart">Автозапуск</string>
+    <string name="open_permissions">Дозволи</string>
+    <string name="open_battery">Батарея</string>
+    <string name="delete_alarm">Видалити будильник</string>
+    <string name="swipe_to_dismiss">Проведіть, щоб вимкнути</string>
+    <string name="done">Готово</string>
+    <string name="add_alarm">Додати будильник</string>
+    <string name="alarm_deleted">Будильник видалено</string>
+    <string name="undo">Відновити</string>
+    <string name="no_alarms">Будильників ще немає</string>
+    <string name="no_alarms_hint">Натисніть +, щоб додати.</string>
+    <string name="timer_with_label">Таймер: %1$s</string>
+    <string name="dur_seconds">%1$d с</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Продовжити</string>
+    <string name="paused_at">Пауза: %1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">Пауза</string>
+    <string name="reset">Скинути</string>
+    <string name="start">Почати</string>
+    <string name="new_timer">Новий таймер</string>
+    <string name="quick_minutes">%1$d хв</string>
+    <string name="unit_h">г</string>
+    <string name="unit_m">х</string>
+    <string name="unit_s">с</string>
+    <string name="stop_watch">Зупинити</string>
+    <string name="lap">Коло</string>
+    <string name="lap_n">Коло %1$d</string>
+    <string name="lap_time">Час кола</string>
+    <string name="lap_total">Усього</string>
+    <plurals name="lap_count">
+        <item quantity="one">%d коло</item>
+        <item quantity="few">%d кола</item>
+        <item quantity="many">%d кіл</item>
+        <item quantity="other">%d кола</item>
+    </plurals>
+    <string name="timer_name_add">Додати назву</string>
+    <string name="timer_name_hint">наприклад, Піца</string>
+    <string name="add_timer">Додати таймер</string>
+    <string name="rename">Перейменувати</string>
+    <plurals name="timers_running">
+        <item quantity="one">%d таймер</item>
+        <item quantity="few">%d таймери</item>
+        <item quantity="many">%d таймерів</item>
+        <item quantity="other">%d таймера</item>
+    </plurals>
+
+    <string name="info">Інформація</string>
+    <string name="back">Назад</string>
+    <string name="version">Версія %1$s</string>
+    <string name="info_text">Будильники, таймери й секундомір. Без реклами, без облікового запису та без доступу до інтернету.</string>
+    <string name="privacy_policy">Політика конфіденційності (англійською)</string>
+    <string name="developed_by">Розробник: Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/uk/</string>
+    <string name="feedback">Надіслати відгук</string>
+    <string name="help">Довідка</string>
+    <string name="changelog">Історія змін</string>
+    <string name="recommend">Порекомендувати clearclock</string>
+    <string name="support">Підтримати clearclock</string>
+</resources>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_alarm">闹钟</string>
+    <string name="tab_timer">计时器</string>
+    <string name="tab_stopwatch">秒表</string>
+
+    <string name="channel_ring">正在响铃的闹钟和计时器</string>
+    <string name="channel_alarm_info">闹钟信息</string>
+    <string name="channel_timer">正在运行的计时器</string>
+    <string name="channel_stopwatch">正在运行的秒表</string>
+
+    <string name="snooze">稍后提醒</string>
+    <string name="dismiss">关闭</string>
+    <string name="stop">停止</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">时间到</string>
+    <string name="missed_alarm">错过的闹钟 %1$s</string>
+    <string name="snoozed_until">已推迟到 %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="other">%d 分钟后提醒</item>
+    </plurals>
+    <string name="rings_in">%1$s后响铃</string>
+    <string name="next_alarm_in">下一个闹钟：%1$s后</string>
+    <string name="less_than_minute">不到 1 分钟</string>
+    <string name="dur_days">%1$d 天</string>
+    <string name="dur_hours">%1$d 小时</string>
+    <string name="dur_minutes">%1$d 分钟</string>
+    <string name="today">今天</string>
+    <string name="tomorrow">明天</string>
+    <string name="every_day">每天</string>
+    <string name="weekdays">周一至周五</string>
+    <string name="weekend">周末</string>
+    <string name="enter_time">输入时间</string>
+    <string name="delete_digit">删除数字</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="alarm_name">名称</string>
+    <string name="none">无</string>
+    <string name="sound">铃声</string>
+    <string name="vibrate">振动</string>
+    <string name="snooze_interval">稍后提醒间隔</string>
+    <!-- The number stands next to it on the wheel -->
+    <plurals name="minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="other">分钟</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <string name="delete">删除</string>
+    <string name="save">保存</string>
+    <string name="default_sound">默认</string>
+    <string name="default_sound_named">默认（%1$s）</string>
+    <string name="hint_notifications">通知已关闭。没有通知权限，闹钟无法在锁定屏幕上响铃。</string>
+    <string name="open_settings">打开设置</string>
+    <string name="hint_full_screen">请允许全屏通知，让响铃的闹钟占满整个屏幕。</string>
+    <string name="allow">允许</string>
+    <string name="hint_xiaomi">为确保闹钟在小米手机上可靠响铃，还需设置：</string>
+    <string name="xiaomi_autostart">自启动</string>
+    <string name="xiaomi_battery">电池：无限制</string>
+    <string name="xiaomi_lock_screen">其他权限：锁屏显示</string>
+    <string name="xiaomi_background_popup">其他权限：后台弹出界面</string>
+    <string name="open_autostart">自启动</string>
+    <string name="open_permissions">权限</string>
+    <string name="open_battery">电池</string>
+    <string name="delete_alarm">删除闹钟</string>
+    <string name="swipe_to_dismiss">滑动即可关闭</string>
+    <string name="done">完成</string>
+    <string name="add_alarm">添加闹钟</string>
+    <string name="alarm_deleted">闹钟已删除</string>
+    <string name="undo">撤消</string>
+    <string name="no_alarms">还没有闹钟</string>
+    <string name="no_alarms_hint">点按 + 添加闹钟。</string>
+    <string name="timer_with_label">计时器：%1$s</string>
+    <string name="dur_seconds">%1$d 秒</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="paused_at">已暂停：%1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">已暂停</string>
+    <string name="reset">重置</string>
+    <string name="start">开始</string>
+    <string name="new_timer">新计时器</string>
+    <string name="quick_minutes">%1$d 分钟</string>
+    <string name="unit_h">时</string>
+    <string name="unit_m">分</string>
+    <string name="unit_s">秒</string>
+    <string name="stop_watch">停止</string>
+    <string name="lap">计次</string>
+    <string name="lap_n">计次 %1$d</string>
+    <string name="lap_time">单圈用时</string>
+    <string name="lap_total">总计</string>
+    <plurals name="lap_count">
+        <item quantity="other">%d 次计次</item>
+    </plurals>
+    <string name="timer_name_add">添加名称</string>
+    <string name="timer_name_hint">例如：披萨</string>
+    <string name="add_timer">添加计时器</string>
+    <string name="rename">重命名</string>
+    <plurals name="timers_running">
+        <item quantity="other">%d 个计时器</item>
+    </plurals>
+
+    <string name="info">关于</string>
+    <string name="back">返回</string>
+    <string name="version">版本 %1$s</string>
+    <string name="info_text">闹钟、计时器和秒表。没有广告，无需账号，不访问互联网。</string>
+    <string name="privacy_policy">隐私权政策（英文）</string>
+    <string name="developed_by">开发者：Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/zh-hans/</string>
+    <string name="feedback">发送反馈</string>
+    <string name="help">帮助</string>
+    <string name="changelog">更新日志</string>
+    <string name="recommend">推荐 clearclock</string>
+    <string name="support">支持 clearclock</string>
+</resources>

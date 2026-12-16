@@ -12,3 +12,5 @@ apk/
 !keystore/debug.keystore
 keystore.properties
 keystore/*.properties
+.superpowers/
+captures/

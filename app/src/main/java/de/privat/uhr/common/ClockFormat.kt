@@ -1,5 +1,7 @@
 package de.privat.uhr.common
 
+import de.privat.uhr.core.format.clock12hPattern
+import de.privat.uhr.core.format.withLocalDigits
 import android.content.Context
 import android.text.format.DateFormat
 import java.time.LocalTime
@@ -10,8 +12,9 @@ fun is24h(context: Context): Boolean = DateFormat.is24HourFormat(context)
 
 /** Uhrzeit passend zur Systemeinstellung (24 h oder 12 h mit AM/PM). */
 fun formatClock(context: Context, hour: Int, minute: Int): String {
-    val pattern = if (is24h(context)) "HH:mm" else "h:mm a"
-    return LocalTime.of(hour, minute).format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault()))
+    val locale = Locale.getDefault()
+    val pattern = if (is24h(context)) "HH:mm" else clock12hPattern(locale)
+    return LocalTime.of(hour, minute).format(DateTimeFormatter.ofPattern(pattern, locale)).withLocalDigits(locale)
 }
 
 fun formatClockMillis(context: Context, epochMillis: Long): String {

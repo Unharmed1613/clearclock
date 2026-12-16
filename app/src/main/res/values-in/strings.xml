@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+
+    <string name="channel_ring">Alarm dan timer yang berbunyi</string>
+    <string name="channel_alarm_info">Info alarm</string>
+    <string name="channel_timer">Timer berjalan</string>
+    <string name="channel_stopwatch">Stopwatch berjalan</string>
+
+    <string name="snooze">Tunda</string>
+    <string name="dismiss">Matikan</string>
+    <string name="stop">Berhenti</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Waktu habis</string>
+    <string name="missed_alarm">Alarm terlewat %1$s</string>
+    <string name="snoozed_until">Ditunda hingga %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="other">Tunda %d mnt</item>
+    </plurals>
+    <string name="rings_in">Berbunyi dalam %1$s</string>
+    <string name="next_alarm_in">Alarm berikutnya dalam %1$s</string>
+    <string name="less_than_minute">kurang dari 1 mnt</string>
+    <string name="dur_days">%1$d hr</string>
+    <string name="dur_hours">%1$d jam</string>
+    <string name="dur_minutes">%1$d mnt</string>
+    <string name="today">Hari ini</string>
+    <string name="tomorrow">Besok</string>
+    <string name="every_day">Setiap hari</string>
+    <string name="weekdays">Senin–Jumat</string>
+    <string name="weekend">Akhir pekan</string>
+    <string name="enter_time">Ketik waktu</string>
+    <string name="delete_digit">Hapus angka</string>
+    <string name="ok">Oke</string>
+    <string name="cancel">Batal</string>
+    <string name="alarm_name">Nama</string>
+    <string name="none">Tidak ada</string>
+    <string name="sound">Suara</string>
+    <string name="vibrate">Getar</string>
+    <string name="snooze_interval">Durasi tunda</string>
+    <!-- The number stands next to it on the wheel -->
+    <plurals name="minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="other">menit</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%d menit</item>
+    </plurals>
+    <string name="delete">Hapus</string>
+    <string name="save">Simpan</string>
+    <string name="default_sound">Default</string>
+    <string name="default_sound_named">Default (%1$s)</string>
+    <string name="hint_notifications">Notifikasi nonaktif. Tanpa notifikasi, alarm tidak dapat berbunyi di layar kunci.</string>
+    <string name="open_settings">Buka setelan</string>
+    <string name="hint_full_screen">Izinkan notifikasi layar penuh agar alarm yang berbunyi memenuhi layar.</string>
+    <string name="allow">Izinkan</string>
+    <string name="hint_xiaomi">Agar alarm andal di Xiaomi, masih perlu diatur:</string>
+    <string name="xiaomi_autostart">Mulai otomatis</string>
+    <string name="xiaomi_battery">Baterai: tanpa pembatasan</string>
+    <string name="xiaomi_lock_screen">Izin lainnya: tampilkan di layar kunci</string>
+    <string name="xiaomi_background_popup">Izin lainnya: tampilkan jendela pop-up saat berjalan di latar belakang</string>
+    <string name="open_autostart">Mulai otomatis</string>
+    <string name="open_permissions">Izin</string>
+    <string name="open_battery">Baterai</string>
+    <string name="delete_alarm">Hapus alarm</string>
+    <string name="swipe_to_dismiss">Geser untuk mematikan</string>
+    <string name="done">Selesai</string>
+    <string name="add_alarm">Tambah alarm</string>
+    <string name="alarm_deleted">Alarm dihapus</string>
+    <string name="undo">Urungkan</string>
+    <string name="no_alarms">Belum ada alarm</string>
+    <string name="no_alarms_hint">Ketuk + untuk menyetel alarm.</string>
+    <string name="timer_with_label">Timer: %1$s</string>
+    <string name="dur_seconds">%1$d dtk</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="paused_at">Dijeda pada %1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">Jeda</string>
+    <string name="reset">Reset</string>
+    <string name="start">Mulai</string>
+    <string name="new_timer">Timer baru</string>
+    <string name="quick_minutes">%1$d mnt</string>
+    <string name="unit_h">j</string>
+    <string name="unit_m">m</string>
+    <string name="unit_s">d</string>
+    <string name="stop_watch">Berhenti</string>
+    <string name="lap">Putaran</string>
+    <string name="lap_n">Putaran %1$d</string>
+    <string name="lap_time">Waktu putaran</string>
+    <string name="lap_total">Total</string>
+    <plurals name="lap_count">
+        <item quantity="other">%d putaran</item>
+    </plurals>
+    <string name="timer_name_add">Tambah nama</string>
+    <string name="timer_name_hint">mis. Pizza</string>
+    <string name="add_timer">Tambah timer</string>
+    <string name="rename">Ganti nama</string>
+    <plurals name="timers_running">
+        <item quantity="other">%d timer</item>
+    </plurals>
+
+    <string name="info">Info</string>
+    <string name="back">Kembali</string>
+    <string name="version">Versi %1$s</string>
+    <string name="info_text">Alarm, timer, dan stopwatch. Tanpa iklan, tanpa akun, dan tanpa akses internet.</string>
+    <string name="privacy_policy">Kebijakan privasi (bahasa Inggris)</string>
+    <string name="developed_by">Dikembangkan oleh Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/id/</string>
+    <string name="feedback">Kirim masukan</string>
+    <string name="help">Bantuan</string>
+    <string name="changelog">Log perubahan</string>
+    <string name="recommend">Rekomendasikan clearclock</string>
+    <string name="support">Dukung clearclock</string>
+</resources>

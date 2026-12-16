@@ -89,6 +89,8 @@
     <string name="stop_watch">Anhalten</string>
     <string name="lap">Runde</string>
     <string name="lap_n">Runde %1$d</string>
+    <string name="lap_time">Rundenzeit</string>
+    <string name="lap_total">Gesamt</string>
     <plurals name="lap_count">
         <item quantity="one">%d Runde</item>
         <item quantity="other">%d Runden</item>

@@ -90,6 +90,8 @@
     <string name="stop_watch">Stop</string>
     <string name="lap">Lap</string>
     <string name="lap_n">Lap %1$d</string>
+    <string name="lap_time">Lap time</string>
+    <string name="lap_total">Total</string>
     <plurals name="lap_count">
         <item quantity="one">%d lap</item>
         <item quantity="other">%d laps</item>

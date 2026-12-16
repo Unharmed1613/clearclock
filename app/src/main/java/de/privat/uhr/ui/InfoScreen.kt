@@ -94,12 +94,12 @@ fun InfoScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.feedback))
             }
             PAGES.forEach { (label, page) ->
-                TextButton(onClick = { open(websiteUrl + page) }) { Text(stringResource(label)) }
+                TextButton(onClick = { open(websiteUrl + page) }) { Text(stringResource(label), textAlign = TextAlign.Center) }
             }
             WEBSITES.forEach { site ->
                 TextButton(onClick = { open("https://$site") }) { Text(site) }
             }
-            TextButton(onClick = { open(PRIVACY_URL) }) { Text(stringResource(R.string.privacy_policy)) }
+            TextButton(onClick = { open(PRIVACY_URL) }) { Text(stringResource(R.string.privacy_policy), textAlign = TextAlign.Center) }
             TextButton(onClick = { open(DEVELOPER_URL) }) { Text(stringResource(R.string.developed_by)) }
         }
     }

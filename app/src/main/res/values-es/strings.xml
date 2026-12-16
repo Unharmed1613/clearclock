@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_alarm">Alarma</string>
+    <string name="tab_timer">Temporizador</string>
+    <string name="tab_stopwatch">Cronómetro</string>
+
+    <string name="channel_ring">Alarmas y temporizadores que suenan</string>
+    <string name="channel_alarm_info">Información de alarmas</string>
+    <string name="channel_timer">Temporizador en curso</string>
+    <string name="channel_stopwatch">Cronómetro en curso</string>
+
+    <string name="snooze">Posponer</string>
+    <string name="dismiss">Descartar</string>
+    <string name="stop">Detener</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Tiempo agotado</string>
+    <string name="missed_alarm">Alarma perdida: %1$s</string>
+    <string name="snoozed_until">Pospuesta hasta: %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="one">Posponer %d min</item>
+        <item quantity="many">Posponer %d min</item>
+        <item quantity="other">Posponer %d min</item>
+    </plurals>
+    <string name="rings_in">Suena en %1$s</string>
+    <string name="next_alarm_in">Próxima alarma en %1$s</string>
+    <string name="less_than_minute">menos de 1 min</string>
+    <string name="dur_days">%1$d d</string>
+    <string name="dur_hours">%1$d h</string>
+    <string name="dur_minutes">%1$d min</string>
+    <string name="today">Hoy</string>
+    <string name="tomorrow">Mañana</string>
+    <string name="every_day">Todos los días</string>
+    <string name="weekdays">De lunes a viernes</string>
+    <string name="weekend">Fines de semana</string>
+    <string name="enter_time">Escribir la hora</string>
+    <string name="delete_digit">Borrar dígito</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="alarm_name">Nombre</string>
+    <string name="none">Ninguno</string>
+    <string name="sound">Sonido</string>
+    <string name="vibrate">Vibración</string>
+    <string name="snooze_interval">Tiempo para posponer</string>
+    <!-- The number stands next to it on the wheel -->
+    <plurals name="minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">minuto</item>
+        <item quantity="many">minutos</item>
+        <item quantity="other">minutos</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <string name="delete">Eliminar</string>
+    <string name="save">Guardar</string>
+    <string name="default_sound">Predeterminado</string>
+    <string name="default_sound_named">Predeterminado (%1$s)</string>
+    <string name="hint_notifications">Las notificaciones están desactivadas. Sin ellas, las alarmas no pueden sonar sobre la pantalla de bloqueo.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="hint_full_screen">Permite las notificaciones a pantalla completa para que una alarma que suena ocupe toda la pantalla.</string>
+    <string name="allow">Permitir</string>
+    <string name="hint_xiaomi">Para que las alarmas sean fiables en Xiaomi, aún falta:</string>
+    <string name="xiaomi_autostart">Inicio automático</string>
+    <string name="xiaomi_battery">Batería: sin restricciones</string>
+    <string name="xiaomi_lock_screen">Otros permisos: mostrar en la pantalla de bloqueo</string>
+    <string name="xiaomi_background_popup">Otros permisos: mostrar ventanas emergentes en segundo plano</string>
+    <string name="open_autostart">Inicio automático</string>
+    <string name="open_permissions">Permisos</string>
+    <string name="open_battery">Batería</string>
+    <string name="delete_alarm">Eliminar alarma</string>
+    <string name="swipe_to_dismiss">Desliza para descartar</string>
+    <string name="done">Listo</string>
+    <string name="add_alarm">Añadir alarma</string>
+    <string name="alarm_deleted">Alarma eliminada</string>
+    <string name="undo">Deshacer</string>
+    <string name="no_alarms">Aún no hay alarmas</string>
+    <string name="no_alarms_hint">Toca + para crear una.</string>
+    <string name="timer_with_label">Temporizador: %1$s</string>
+    <string name="dur_seconds">%1$d s</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Reanudar</string>
+    <string name="paused_at">En pausa: %1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">Pausa</string>
+    <string name="reset">Restablecer</string>
+    <string name="start">Iniciar</string>
+    <string name="new_timer">Nuevo temporizador</string>
+    <string name="quick_minutes">%1$d min</string>
+    <string name="unit_h">h</string>
+    <string name="unit_m">m</string>
+    <string name="unit_s">s</string>
+    <string name="stop_watch">Detener</string>
+    <string name="lap">Vuelta</string>
+    <string name="lap_n">Vuelta %1$d</string>
+    <string name="lap_time">Tiempo de vuelta</string>
+    <string name="lap_total">Total</string>
+    <plurals name="lap_count">
+        <item quantity="one">%d vuelta</item>
+        <item quantity="many">%d vueltas</item>
+        <item quantity="other">%d vueltas</item>
+    </plurals>
+    <string name="timer_name_add">Añadir nombre</string>
+    <string name="timer_name_hint">p. ej., Pizza</string>
+    <string name="add_timer">Añadir temporizador</string>
+    <string name="rename">Cambiar nombre</string>
+    <plurals name="timers_running">
+        <item quantity="one">%d temporizador</item>
+        <item quantity="many">%d temporizadores</item>
+        <item quantity="other">%d temporizadores</item>
+    </plurals>
+
+    <string name="info">Información</string>
+    <string name="back">Atrás</string>
+    <string name="version">Versión %1$s</string>
+    <string name="info_text">Alarmas, temporizadores y cronómetro. Sin anuncios, sin cuenta y sin acceso a Internet.</string>
+    <string name="privacy_policy">Política de privacidad (en inglés)</string>
+    <string name="developed_by">Desarrollado por Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/es/</string>
+    <string name="feedback">Enviar comentarios</string>
+    <string name="help">Ayuda</string>
+    <string name="changelog">Novedades</string>
+    <string name="recommend">Recomendar clearclock</string>
+    <string name="support">Apoyar clearclock</string>
+</resources>

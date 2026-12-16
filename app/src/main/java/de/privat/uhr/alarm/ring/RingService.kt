@@ -1,5 +1,6 @@
 package de.privat.uhr.alarm.ring
 
+import de.privat.uhr.core.format.withLocalDigits
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
@@ -212,7 +213,7 @@ class RingService : Service() {
                 b.addAction(0, getString(R.string.dismiss), action(ACTION_DISMISS))
             }
             RingInfo.Kind.TIMER -> {
-                b.addAction(0, getString(R.string.plus_one_minute), TimerRingHooks.plusMinuteIntent(this))
+                b.addAction(0, getString(R.string.plus_one_minute).withLocalDigits(), TimerRingHooks.plusMinuteIntent(this))
                 b.addAction(0, getString(R.string.stop), action(ACTION_DISMISS))
             }
         }

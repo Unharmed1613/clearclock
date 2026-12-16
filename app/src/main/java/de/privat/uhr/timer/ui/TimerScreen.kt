@@ -1,5 +1,10 @@
 package de.privat.uhr.timer.ui
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.text.style.TextDirection
+import de.privat.uhr.core.format.withLocalDigits
 import androidx.compose.animation.AnimatedContent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.aspectRatio
@@ -152,6 +157,8 @@ private fun TimerInput(d: TimerDigits, name: String, vm: TimerViewModel) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
         val rowGap = 12.dp
         val keySize = minOf(76.dp, (maxHeight - rowGap * 3) / 4)
+        // Number pads keep 1 2 3 from left to right in every language.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Column(verticalArrangement = Arrangement.spacedBy(rowGap)) {
             keys.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -170,12 +177,13 @@ private fun TimerInput(d: TimerDigits, name: String, vm: TimerViewModel) {
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 if (k == "<") Icon(Icons.AutoMirrored.Rounded.Backspace, stringResource(R.string.delete_digit))
-                                else Text(k, style = MaterialTheme.typography.headlineMedium)
+                                else Text(k.withLocalDigits(), style = MaterialTheme.typography.headlineMedium)
                             }
                         }
                     }
                 }
             }
+        }
         }
         }
         Spacer(Modifier.height(16.dp))
@@ -189,10 +197,13 @@ private fun TimerInput(d: TimerDigits, name: String, vm: TimerViewModel) {
     }
 }
 
+/** Left-to-right mark: keeps hours, minutes and seconds in this order next to Arabic unit letters. */
+private const val LRM = "\u200E"
+
 /** „01h 30m 00s“ – eingetippte Ziffern kräftig, Platzhalter-Nullen blass. */
 @Composable
 private fun DigitsDisplay(d: TimerDigits, modifier: Modifier = Modifier) {
-    val padded = d.digits.padStart(6, '0')
+    val padded = d.digits.padStart(6, '0').withLocalDigits()
     val typedFrom = 6 - d.digits.length
     val strong = MaterialTheme.colorScheme.onSurface
     val faint = MaterialTheme.colorScheme.outlineVariant
@@ -203,15 +214,17 @@ private fun DigitsDisplay(d: TimerDigits, modifier: Modifier = Modifier) {
                 for (i in g * 2 until g * 2 + 2) {
                     withStyle(SpanStyle(color = if (i >= typedFrom) strong else faint)) { append(padded[i]) }
                 }
+                append(LRM)
                 withStyle(SpanStyle(fontSize = 22.sp, color = if (g * 2 + 1 >= typedFrom) MaterialTheme.colorScheme.primary else faint)) {
                     // Schmales Leerzeichen in Einheitengröße, damit h/m/s nicht an der Ziffer kleben.
                     append(" ")
                     append(units[g])
+                    append(LRM)
                 }
                 if (g < 2) append(" ")
             }
         },
-        style = digitsStyle(60, FontWeight.Medium),
+        style = digitsStyle(60, FontWeight.Medium).copy(textDirection = TextDirection.Ltr),
         modifier = modifier,
     )
 }
@@ -227,7 +240,7 @@ private fun rememberNow(t: TimerEntity): Long {
 private fun TimerButtons(t: TimerEntity, ringing: Boolean, vm: TimerViewModel, size: Modifier) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         FilledTonalButton(onClick = { vm.plusMinute(t.id) }, modifier = size.widthIn(min = 120.dp)) {
-            Text(stringResource(R.string.plus_one_minute), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.plus_one_minute).withLocalDigits(), style = MaterialTheme.typography.titleLarge)
         }
         if (ringing) {
             Button(onClick = { vm.delete(t.id) }, modifier = size) {

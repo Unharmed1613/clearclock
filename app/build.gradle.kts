@@ -6,6 +6,11 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Machine-specific settings: SDK path, where the signing key and the Play bundles live.
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+
 android {
     namespace = "de.privat.uhr"
     compileSdk {
@@ -17,8 +22,8 @@ android {
         applicationId = "eu.clearclock.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.3"
+        versionCode = 13
+        versionName = "1.5"
     }
 
     signingConfigs {
@@ -29,13 +34,15 @@ android {
             keyPassword = "android"
         }
         // Google Play expects this key for uploads too, so the bundle and the APK share it.
-        // Key and password stay local and out of Git. Without them release builds are left unsigned.
-        val releaseProps = rootProject.file("keystore/app-signing.properties")
-        if (releaseProps.exists()) {
+        // Key and password are kept outside the repo: appSigning.keystoreProperties in local.properties
+        // names the file with storeFile (relative to that file), passwords and alias.
+        // Without that entry release builds are left unsigned.
+        val releaseProps = localProperties.getProperty("appSigning.keystoreProperties")?.let { file(it) }
+        if (releaseProps != null && releaseProps.exists()) {
             val p = Properties()
             releaseProps.inputStream().use { p.load(it) }
             create("release") {
-                storeFile = rootProject.file(p.getProperty("storeFile"))
+                storeFile = releaseProps.resolveSibling(p.getProperty("storeFile"))
                 storePassword = p.getProperty("storePassword")
                 keyAlias = p.getProperty("keyAlias")
                 keyPassword = p.getProperty("keyPassword")
@@ -44,7 +51,11 @@ android {
     }
 
     buildTypes {
-        debug { signingConfig = signingConfigs.getByName("debug") }
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+            // Own package id, so the debug build installs next to the Play Store version.
+            applicationIdSuffix = ".debug"
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             // R8 shrinks and obfuscates; the mapping file ends up inside the app bundle.
@@ -60,6 +71,9 @@ android {
     }
 
     buildFeatures { compose = true }
+
+    // Lists the languages from res/values-* in the system's per-app language settings (Android 13+).
+    androidResources { generateLocaleConfig = true }
 
     testOptions { unitTests.isReturnDefaultValues = true }
 }
@@ -89,7 +103,7 @@ dependencies {
     testImplementation(libs.coroutines.test)
 }
 
-// Copy the finished APK back into the project folder (apk/clearclock-debug.apk).
+// Copy the finished APK to apk/clearclock-debug.apk (ignored by Git).
 val copyApk = tasks.register<Copy>("copyApk") {
     from(layout.buildDirectory.dir("outputs/apk/debug")) { include("*.apk") }
     into(rootProject.layout.projectDirectory.dir("apk"))
@@ -105,10 +119,11 @@ val copyReleaseApk = tasks.register<Copy>("copyReleaseApk") {
 }
 tasks.matching { it.name == "assembleRelease" }.configureEach { finalizedBy(copyReleaseApk) }
 
-// Place the Play Store app bundle next to the APKs.
+// Copy the Play Store app bundle to playStore.bundleDir from local.properties, else to apk/,
+// named with version name and code (clearclock-1.5-13.aab).
 val copyReleaseBundle = tasks.register<Copy>("copyReleaseBundle") {
     from(layout.buildDirectory.dir("outputs/bundle/release")) { include("*.aab") }
-    into(rootProject.layout.projectDirectory.dir("apk"))
-    rename { "clearclock-release.aab" }
+    into(localProperties.getProperty("playStore.bundleDir")?.let { file(it) } ?: rootProject.file("apk"))
+    rename { "clearclock-${android.defaultConfig.versionName}-${android.defaultConfig.versionCode}.aab" }
 }
 tasks.matching { it.name == "bundleRelease" }.configureEach { finalizedBy(copyReleaseBundle) }

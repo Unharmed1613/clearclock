@@ -1,5 +1,7 @@
 package de.privat.uhr.timer
 
+import java.util.Locale
+import de.privat.uhr.core.format.withLocalDigits
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -63,7 +65,7 @@ object TimerNotification {
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setRequestPromotedOngoing(true)
-            .setSortKey("%020d".format(t.createdAt))
+            .setSortKey("%020d".format(Locale.ROOT, t.createdAt))
         if (grouped) b.setGroup(GROUP)
         if (t.label.isNotBlank()) b.setSubText(timerLabel(context, t.durationMillis))
 
@@ -75,14 +77,14 @@ object TimerNotification {
                     .setShowWhen(true)
                     .setStyle(progressStyle(s, now))
                     .addAction(0, context.getString(R.string.pause), action(context, TimerReceiver.ACTION_PAUSE, t.id))
-                    .addAction(0, context.getString(R.string.plus_one_minute), action(context, TimerReceiver.ACTION_PLUS, t.id))
+                    .addAction(0, context.getString(R.string.plus_one_minute).withLocalDigits(), action(context, TimerReceiver.ACTION_PLUS, t.id))
                     .addAction(0, context.getString(R.string.delete), action(context, TimerReceiver.ACTION_DELETE, t.id))
             }
             s.isRunning -> {
                 b.setContentText(context.getString(R.string.timer_done))
                     .setUsesChronometer(true)
                     .setWhen(s.endAtEpochMillis!!)
-                    .addAction(0, context.getString(R.string.plus_one_minute), action(context, TimerReceiver.ACTION_PLUS, t.id))
+                    .addAction(0, context.getString(R.string.plus_one_minute).withLocalDigits(), action(context, TimerReceiver.ACTION_PLUS, t.id))
                     .addAction(0, context.getString(R.string.stop), action(context, TimerReceiver.ACTION_DELETE, t.id))
             }
             else -> {

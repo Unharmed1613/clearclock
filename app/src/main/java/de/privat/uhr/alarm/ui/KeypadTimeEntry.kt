@@ -1,5 +1,9 @@
 package de.privat.uhr.alarm.ui
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
+import de.privat.uhr.core.format.withLocalDigits
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +27,8 @@ import de.privat.uhr.R
 @Composable
 fun TimeNumberPad(onDigit: (Int) -> Unit, onBackspace: () -> Unit, modifier: Modifier = Modifier) {
     val rows = listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9), listOf(-1, 0, -2))
+    // Number pads keep 1 2 3 from left to right in every language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(
         modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -37,12 +43,13 @@ fun TimeNumberPad(onDigit: (Int) -> Unit, onBackspace: () -> Unit, modifier: Mod
                             Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = stringResource(R.string.delete_digit))
                         }
                         else -> FilledTonalIconButton(onClick = { onDigit(k) }, modifier = Modifier.size(KeySize)) {
-                            Text("$k", style = MaterialTheme.typography.headlineMedium)
+                            Text("$k".withLocalDigits(), style = MaterialTheme.typography.headlineMedium)
                         }
                     }
                 }
             }
         }
+    }
     }
 }
 

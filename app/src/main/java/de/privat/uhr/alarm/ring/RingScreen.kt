@@ -1,5 +1,8 @@
 package de.privat.uhr.alarm.ring
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import de.privat.uhr.core.format.withLocalDigits
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.semantics.semantics
@@ -60,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.privat.uhr.R
 import de.privat.uhr.common.formatClockMillis
+import de.privat.uhr.common.is24h
 import de.privat.uhr.ui.theme.digitsStyle
 import kotlinx.coroutines.delay
 
@@ -95,7 +99,11 @@ fun RingScreen(
             )
         }
         Spacer(Modifier.height(40.dp))
-        Text(formatClockMillis(context, now), style = digitsStyle(88, FontWeight.Medium), color = colors.onSurface)
+        // With AM/PM the time is too wide for one line at full size.
+        Text(
+            formatClockMillis(context, now), style = digitsStyle(if (is24h(context)) 88 else 64, FontWeight.Medium),
+            color = colors.onSurface, textAlign = TextAlign.Center,
+        )
         Text(
             info.title, style = MaterialTheme.typography.headlineSmall, color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
@@ -115,14 +123,14 @@ fun RingScreen(
                     Button(onClick = onSnooze, modifier = Modifier.fillMaxWidth().height(128.dp)) {
                         Text(
                             pluralStringResource(R.plurals.snooze_for, info.snoozeMinutes, info.snoozeMinutes),
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center,
                         )
                     }
                 }
             }
             RingInfo.Kind.TIMER -> {
                 FilledTonalButton(onClick = onPlusMinute, modifier = big) {
-                    Text(stringResource(R.string.plus_one_minute), style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.plus_one_minute).withLocalDigits(), style = MaterialTheme.typography.titleLarge)
                 }
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = onDismiss, modifier = big) {
@@ -134,7 +142,7 @@ fun RingScreen(
     }
 }
 
-/** Griff ganz nach rechts ziehen → [onDismiss]. Loslassen vorher → federt zurück. */
+/** Drag the handle to the far end (right, or left in right-to-left languages) → [onDismiss]. Letting go earlier springs back. */
 @Composable
 private fun SwipeToDismissSlider(label: String, onDismiss: () -> Unit) {
     val colors = MaterialTheme.colorScheme
@@ -170,6 +178,7 @@ private fun SwipeToDismissSlider(label: String, onDismiss: () -> Unit) {
                 .draggable(
                     orientation = Orientation.Horizontal,
                     enabled = !done,
+                    reverseDirection = LocalLayoutDirection.current == LayoutDirection.Rtl,
                     state = rememberDraggableState { d -> offset = (offset + d).coerceIn(0f, maxOffset) },
                     onDragStopped = {
                         if (offset >= maxOffset * 0.85f) {

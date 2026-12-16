@@ -1,5 +1,12 @@
 package de.privat.uhr.alarm.ui
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
+import java.text.DateFormatSymbols
+import de.privat.uhr.core.format.withLocalDigits
 import de.privat.uhr.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.background
@@ -63,13 +70,17 @@ fun WheelTimePicker(
 ) {
     val current by rememberUpdatedState(hour to minute)
     val colors = MaterialTheme.colorScheme
+    val editTime = stringResource(R.string.enter_time)
+    val amPm = DateFormatSymbols.getInstance(LocalConfiguration.current.locales[0]).amPmStrings
+    // Times read hours : minutes from left to right, in Arabic too.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Box(modifier.fillMaxWidth().height(ItemHeight * 3), contentAlignment = Alignment.Center) {
         // Auswahl-Band
         Box(
             Modifier.fillMaxWidth().height(ItemHeight)
                 .background(if (invalid) colors.errorContainer else colors.primaryContainer, RoundedCornerShape(28.dp))
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onTapCenter)
-                .semantics { contentDescription = "edit time" },
+                .semantics { contentDescription = editTime },
         )
         Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
             if (is24h) {
@@ -78,7 +89,7 @@ fun WheelTimePicker(
                 }
             } else {
                 val h12 = (hour % 12).let { if (it == 0) 12 else it }
-                Wheel(count = 12, value = h12 - 1, label = { "${it + 1}" }, width = 112.dp, onTapCenter = onTapCenter) { idx ->
+                Wheel(count = 12, value = h12 - 1, label = { "${it + 1}".withLocalDigits() }, width = 112.dp, onTapCenter = onTapCenter) { idx ->
                     val pm = current.first >= 12
                     val h = (idx + 1) % 12 + if (pm) 12 else 0
                     onChange(h, current.second)
@@ -89,12 +100,13 @@ fun WheelTimePicker(
                 onChange(current.first, it)
             }
             if (!is24h) {
-                Wheel(count = 2, value = if (hour >= 12) 1 else 0, label = { if (it == 0) "AM" else "PM" }, width = 72.dp, loop = false, small = true, onTapCenter = onTapCenter) { pm ->
+                Wheel(count = 2, value = if (hour >= 12) 1 else 0, label = { amPm[it] }, width = 72.dp, loop = false, small = true, onTapCenter = onTapCenter) { pm ->
                     val h = current.first % 12 + if (pm == 1) 12 else 0
                     onChange(h, current.second)
                 }
             }
         }
+    }
     }
 }
 
@@ -105,7 +117,7 @@ fun SnoozeWheelPicker(minutes: Int, max: Int, onChange: (Int) -> Unit, modifier:
     Box(modifier.fillMaxWidth().height(ItemHeight * 3), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxWidth().height(ItemHeight).background(colors.primaryContainer, RoundedCornerShape(28.dp)))
         Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Wheel(count = max, value = (minutes - 1).coerceIn(0, max - 1), label = { "${it + 1}" }, width = 112.dp, onTapCenter = {}) {
+            Wheel(count = max, value = (minutes - 1).coerceIn(0, max - 1), label = { "${it + 1}".withLocalDigits() }, width = 112.dp, onTapCenter = {}) {
                 onChange(it + 1)
             }
             Text(

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tab_alarm">Sveglia</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Cronometro</string>
+
+    <string name="channel_ring">Sveglie e timer che suonano</string>
+    <string name="channel_alarm_info">Informazioni sulle sveglie</string>
+    <string name="channel_timer">Timer in corso</string>
+    <string name="channel_stopwatch">Cronometro in corso</string>
+
+    <string name="snooze">Posticipa</string>
+    <string name="dismiss">Disattiva</string>
+    <string name="stop">Ferma</string>
+    <string name="plus_one_minute">+1:00</string>
+    <string name="timer_done">Tempo scaduto</string>
+    <string name="missed_alarm">Sveglia persa %1$s</string>
+    <string name="snoozed_until">Posticipata alle %1$s</string>
+    <plurals name="snooze_for">
+        <item quantity="one">Posticipa di %d min</item>
+        <item quantity="many">Posticipa di %d min</item>
+        <item quantity="other">Posticipa di %d min</item>
+    </plurals>
+    <string name="rings_in">Suona tra %1$s</string>
+    <string name="next_alarm_in">Prossima sveglia tra %1$s</string>
+    <string name="less_than_minute">meno di 1 min</string>
+    <string name="dur_days">%1$d g</string>
+    <string name="dur_hours">%1$d h</string>
+    <string name="dur_minutes">%1$d min</string>
+    <string name="today">Oggi</string>
+    <string name="tomorrow">Domani</string>
+    <string name="every_day">Ogni giorno</string>
+    <string name="weekdays">Da lunedì a venerdì</string>
+    <string name="weekend">Fine settimana</string>
+    <string name="enter_time">Digita l’ora</string>
+    <string name="delete_digit">Elimina cifra</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="alarm_name">Nome</string>
+    <string name="none">Nessuno</string>
+    <string name="sound">Suono</string>
+    <string name="vibrate">Vibrazione</string>
+    <string name="snooze_interval">Durata del posticipo</string>
+    <!-- The number stands next to it on the wheel -->
+    <plurals name="minutes_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">minuto</item>
+        <item quantity="many">minuti</item>
+        <item quantity="other">minuti</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minuti</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
+    <string name="delete">Elimina</string>
+    <string name="save">Salva</string>
+    <string name="default_sound">Predefinito</string>
+    <string name="default_sound_named">Predefinito (%1$s)</string>
+    <string name="hint_notifications">Le notifiche sono disattivate. Senza notifiche le sveglie non possono suonare sulla schermata di blocco.</string>
+    <string name="open_settings">Apri impostazioni</string>
+    <string name="hint_full_screen">Consenti le notifiche a schermo intero, così una sveglia che suona occupa tutto lo schermo.</string>
+    <string name="allow">Consenti</string>
+    <string name="hint_xiaomi">Per sveglie affidabili su Xiaomi manca ancora:</string>
+    <string name="xiaomi_autostart">Avvio automatico</string>
+    <string name="xiaomi_battery">Batteria: nessuna restrizione</string>
+    <string name="xiaomi_lock_screen">Altre autorizzazioni: mostra nella schermata di blocco</string>
+    <string name="xiaomi_background_popup">Altre autorizzazioni: mostra finestre pop-up in background</string>
+    <string name="open_autostart">Avvio automatico</string>
+    <string name="open_permissions">Autorizzazioni</string>
+    <string name="open_battery">Batteria</string>
+    <string name="delete_alarm">Elimina sveglia</string>
+    <string name="swipe_to_dismiss">Scorri per disattivare</string>
+    <string name="done">Fatto</string>
+    <string name="add_alarm">Aggiungi sveglia</string>
+    <string name="alarm_deleted">Sveglia eliminata</string>
+    <string name="undo">Annulla</string>
+    <string name="no_alarms">Nessuna sveglia</string>
+    <string name="no_alarms_hint">Tocca + per impostarne una.</string>
+    <string name="timer_with_label">Timer: %1$s</string>
+    <string name="dur_seconds">%1$d s</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Riprendi</string>
+    <string name="paused_at">In pausa: %1$s</string>
+    <!-- Status bar chip of a paused timer, at most ~7 characters -->
+    <string name="timer_chip_paused">Pausa</string>
+    <string name="reset">Azzera</string>
+    <string name="start">Avvia</string>
+    <string name="new_timer">Nuovo timer</string>
+    <string name="quick_minutes">%1$d min</string>
+    <string name="unit_h">h</string>
+    <string name="unit_m">m</string>
+    <string name="unit_s">s</string>
+    <string name="stop_watch">Ferma</string>
+    <string name="lap">Giro</string>
+    <string name="lap_n">Giro %1$d</string>
+    <string name="lap_time">Tempo giro</string>
+    <string name="lap_total">Totale</string>
+    <plurals name="lap_count">
+        <item quantity="one">%d giro</item>
+        <item quantity="many">%d giri</item>
+        <item quantity="other">%d giri</item>
+    </plurals>
+    <string name="timer_name_add">Aggiungi nome</string>
+    <string name="timer_name_hint">ad es. Pizza</string>
+    <string name="add_timer">Aggiungi timer</string>
+    <string name="rename">Rinomina</string>
+    <plurals name="timers_running">
+        <item quantity="one">%d timer</item>
+        <item quantity="many">%d timer</item>
+        <item quantity="other">%d timer</item>
+    </plurals>
+
+    <string name="info">Info</string>
+    <string name="back">Indietro</string>
+    <string name="version">Versione %1$s</string>
+    <string name="info_text">Sveglie, timer e cronometro. Senza pubblicità, senza account e senza accesso a Internet.</string>
+    <string name="privacy_policy">Informativa sulla privacy (in inglese)</string>
+    <string name="developed_by">Sviluppato da Timo Genzen</string>
+    <string name="website_url">https://clearclock.eu/it/</string>
+    <string name="feedback">Invia feedback</string>
+    <string name="help">Guida</string>
+    <string name="changelog">Novità</string>
+    <string name="recommend">Consiglia clearclock</string>
+    <string name="support">Sostieni clearclock</string>
+</resources>
