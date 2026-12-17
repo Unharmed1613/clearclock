@@ -1,6 +1,8 @@
 package de.privat.uhr.common
 
+import android.content.ComponentName
 import android.content.Context
+import android.service.quicksettings.TileService
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -10,6 +12,7 @@ import de.privat.uhr.bedtime.AndroidBedtimeEventScheduler
 import de.privat.uhr.bedtime.BedtimeDnd
 import de.privat.uhr.bedtime.BedtimeEngine
 import de.privat.uhr.bedtime.BedtimeRepository
+import de.privat.uhr.bedtime.BedtimeTileService
 import de.privat.uhr.bedtime.DataStoreWrittenEffects
 import de.privat.uhr.core.bedtime.nextWake
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
@@ -67,7 +70,16 @@ object Graph {
     /** The app's Do Not Disturb mode; the bedtime tab reads its access state. */
     val bedtimeDnd by lazy { BedtimeDnd.create(app, bedtime, DataStoreWrittenEffects(prefs)) }
     val bedtimeEngine by lazy {
-        BedtimeEngine(bedtime, alarms, bedtimeDnd, AndroidBedtimeEventScheduler(app)) { ZonedDateTime.now() }
+        BedtimeEngine(
+            bedtime, alarms, bedtimeDnd, AndroidBedtimeEventScheduler(app),
+            onSynced = {
+                // Can throw on some devices; the tile then refreshes the next time it is shown.
+                try {
+                    TileService.requestListeningState(app, ComponentName(app, BedtimeTileService::class.java))
+                } catch (_: Exception) {
+                }
+            },
+        ) { ZonedDateTime.now() }
     }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */

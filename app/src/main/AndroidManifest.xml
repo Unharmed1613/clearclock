@@ -59,6 +59,19 @@
             android:foregroundServiceType="mediaPlayback"
             android:directBootAware="true" />
 
+        <service
+            android:name=".bedtime.BedtimeTileService"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:icon="@drawable/ic_bedtime"
+            android:label="@string/tab_bedtime"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+
         <receiver android:name=".alarm.ring.AlarmReceiver" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".timer.TimerReceiver" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".stopwatch.StopwatchReceiver" android:exported="false" />

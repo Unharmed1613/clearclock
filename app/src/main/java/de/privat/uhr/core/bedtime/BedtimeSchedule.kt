@@ -142,3 +142,12 @@ fun needsChargingHint(levelPercent: Int, charging: Boolean): Boolean =
 /** A reminder that fires more than 5 minutes late is dropped. */
 fun shouldShowReminder(plannedMillis: Long, nowMillis: Long): Boolean =
     nowMillis - plannedMillis <= LATE_REMINDER_LIMIT_MILLIS
+
+enum class TileState { ACTIVE, INACTIVE, UNAVAILABLE }
+
+/** State of the Quick Settings tile: unavailable when off or when tonight is paused. */
+fun BedtimeConfig.tileState(now: ZonedDateTime): TileState = when {
+    !enabled || isPaused(eveningForStartNow(now)) -> TileState.UNAVAILABLE
+    activeNight(now) != null -> TileState.ACTIVE
+    else -> TileState.INACTIVE
+}
