@@ -2,6 +2,7 @@ package de.privat.uhr.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.Bedtime
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.filled.HourglassFull
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -27,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import de.privat.uhr.R
 import de.privat.uhr.alarm.ui.AlarmScreen
 import de.privat.uhr.bedtime.ui.BedtimeScreen
@@ -69,7 +72,7 @@ fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}) {
                         selected = selected,
                         onClick = { current = d },
                         icon = { Icon(if (selected) d.selectedIcon else d.icon, contentDescription = null) },
-                        label = { Text(stringResource(d.label)) },
+                        label = { TabLabel(stringResource(d.label)) },
                     )
                 }
             }
@@ -84,4 +87,16 @@ fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}) {
             Destination.BEDTIME -> BedtimeScreen(onInfo, m)
         }
     }
+}
+
+/** Five tabs share the bar: keep each label on one line and shrink it when a long word or a large font would wrap it. */
+@Composable
+private fun TabLabel(text: String) {
+    val max = LocalTextStyle.current.fontSize
+    Text(
+        text,
+        maxLines = 1,
+        softWrap = false,
+        autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = max, stepSize = 0.5.sp),
+    )
 }
