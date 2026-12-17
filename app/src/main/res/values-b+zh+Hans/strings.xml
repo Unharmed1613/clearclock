@@ -192,4 +192,17 @@
     <string name="bedtime_sunrise">日出</string>
     <string name="bedtime_sunrise_desc">闹钟响起前屏幕逐渐变亮</string>
     <string name="sunrise_stop">停止日出</string>
+    <string name="mood_question">你现在感觉怎么样？</string>
+    <string name="mood_1">很差</string>
+    <string name="mood_2">差</string>
+    <string name="mood_3">一般</string>
+    <string name="mood_4">好</string>
+    <string name="mood_5">很好</string>
+    <string name="mood_skip">跳过</string>
+    <string name="bedtime_ask_mood">询问我的感受</string>
+    <string name="bedtime_ask_mood_desc">在起床闹钟之后。回答仅在此手机上保存七天。</string>
+    <string name="mood_delete">删除回答</string>
+    <string name="mood_delete_confirm">删除所有心情回答？</string>
+    <string name="mood_week">你的一周</string>
+    <string name="mood_average">平均</string>
 </resources>

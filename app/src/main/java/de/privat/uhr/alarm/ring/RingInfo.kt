@@ -11,6 +11,8 @@ data class RingInfo(
     val timerIds: List<Long> = emptyList(),
     /** The instant that is ringing now (bedtime alarms: wake or snooze time); null for timers and placeholders. */
     val dueAtMillis: Long? = null,
+    /** After dismissing on the ring screen, ask "How do you feel right now?" (bedtime alarm, question on). */
+    val askMood: Boolean = false,
 ) {
     enum class Kind { ALARM, TIMER }
 }

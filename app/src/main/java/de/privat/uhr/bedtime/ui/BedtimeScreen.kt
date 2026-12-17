@@ -34,6 +34,8 @@ import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.outlined.WbTwilight
+import androidx.compose.material.icons.outlined.SentimentSatisfied
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -122,6 +124,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
     val alarm by vm.alarm.collectAsStateWithLifecycle()
     val access by vm.dndAccess.collectAsStateWithLifecycle()
     val ruleId by vm.ruleId.collectAsStateWithLifecycle()
+    val week by vm.week.collectAsStateWithLifecycle()
     val now = rememberMinuteNow()
     var editing by remember { mutableStateOf<Editing?>(null) }
 
@@ -150,6 +153,9 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
                 )
             }
         }
+        week?.takeIf { c.askMood && it.values.any { v -> v != null } }?.let { w ->
+            item { Section(stringResource(R.string.mood_week)) { MoodReviewCard(w) } }
+        }
         item {
             Section(stringResource(R.string.bedtime_reminders)) {
                 RemindersRows(c, onFirst = vm::setReminder1, onSecond = vm::setReminder2)
@@ -172,6 +178,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
                         onSunrise = vm::setSunrise,
                         onSunriseMinutes = vm::setSunriseMinutes,
                     )
+                    MoodRows(c, onAskMood = vm::setAskMood, onDelete = { vm.deleteMoods() })
                 }
             }
         }
@@ -572,6 +579,22 @@ private fun WakeAlarmRows(
             label = { reminderText(it) },
             onDismiss = { sunriseDialog = false },
             onPick = { sunriseDialog = false; onSunriseMinutes(it) },
+        )
+    }
+}
+
+/** The mood question after the alarm, and deleting its answers after a confirm. */
+@Composable
+private fun MoodRows(c: BedtimeConfig, onAskMood: (Boolean) -> Unit, onDelete: () -> Unit) {
+    var confirm by rememberSaveable { mutableStateOf(false) }
+    SwitchRow(Icons.Outlined.SentimentSatisfied, stringResource(R.string.bedtime_ask_mood), c.askMood, stringResource(R.string.bedtime_ask_mood_desc), onAskMood)
+    SettingRow(Icons.Outlined.DeleteOutline, stringResource(R.string.mood_delete)) { confirm = true }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            text = { Text(stringResource(R.string.mood_delete_confirm)) },
+            confirmButton = { TextButton(onClick = { confirm = false; onDelete() }) { Text(stringResource(R.string.delete)) } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

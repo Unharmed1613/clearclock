@@ -207,4 +207,17 @@
     <string name="bedtime_sunrise">Світанок</string>
     <string name="bedtime_sunrise_desc">Екран поступово світлішає перед будильником</string>
     <string name="sunrise_stop">Зупинити світанок</string>
+    <string name="mood_question">Як ви зараз почуваєтеся?</string>
+    <string name="mood_1">Дуже погано</string>
+    <string name="mood_2">Погано</string>
+    <string name="mood_3">Нормально</string>
+    <string name="mood_4">Добре</string>
+    <string name="mood_5">Дуже добре</string>
+    <string name="mood_skip">Пропустити</string>
+    <string name="bedtime_ask_mood">Питати про самопочуття</string>
+    <string name="bedtime_ask_mood_desc">Після будильника. Відповіді зберігаються на цьому телефоні сім днів.</string>
+    <string name="mood_delete">Видалити відповіді</string>
+    <string name="mood_delete_confirm">Видалити всі відповіді про самопочуття?</string>
+    <string name="mood_week">Ваш тиждень</string>
+    <string name="mood_average">У середньому</string>
 </resources>

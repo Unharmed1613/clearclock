@@ -217,4 +217,17 @@
     <string name="bedtime_sunrise">شروق الشمس</string>
     <string name="bedtime_sunrise_desc">تزداد الشاشة سطوعًا ببطء قبل المنبه</string>
     <string name="sunrise_stop">إيقاف الشروق</string>
+    <string name="mood_question">كيف تشعر الآن؟</string>
+    <string name="mood_1">سيئ جدًا</string>
+    <string name="mood_2">سيئ</string>
+    <string name="mood_3">لا بأس</string>
+    <string name="mood_4">جيد</string>
+    <string name="mood_5">جيد جدًا</string>
+    <string name="mood_skip">تخطي</string>
+    <string name="bedtime_ask_mood">اسألني عن شعوري</string>
+    <string name="bedtime_ask_mood_desc">بعد منبه الاستيقاظ. تبقى الإجابات على هذا الهاتف لمدة سبعة أيام.</string>
+    <string name="mood_delete">حذف الإجابات</string>
+    <string name="mood_delete_confirm">حذف جميع إجابات الحالة المزاجية؟</string>
+    <string name="mood_week">أسبوعك</string>
+    <string name="mood_average">المتوسط</string>
 </resources>

@@ -202,4 +202,17 @@
     <string name="bedtime_sunrise">Lever du soleil</string>
     <string name="bedtime_sunrise_desc">L\'écran s\'éclaire peu à peu avant l\'alarme</string>
     <string name="sunrise_stop">Arrêter le lever du soleil</string>
+    <string name="mood_question">Comment vous sentez-vous en ce moment ?</string>
+    <string name="mood_1">Très mal</string>
+    <string name="mood_2">Mal</string>
+    <string name="mood_3">Moyen</string>
+    <string name="mood_4">Bien</string>
+    <string name="mood_5">Très bien</string>
+    <string name="mood_skip">Passer</string>
+    <string name="bedtime_ask_mood">Demander comment je me sens</string>
+    <string name="bedtime_ask_mood_desc">Après le réveil. Les réponses restent sept jours sur ce téléphone.</string>
+    <string name="mood_delete">Supprimer les réponses</string>
+    <string name="mood_delete_confirm">Supprimer toutes les réponses sur l’humeur ?</string>
+    <string name="mood_week">Votre semaine</string>
+    <string name="mood_average">Moyenne</string>
 </resources>

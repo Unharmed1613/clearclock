@@ -196,4 +196,17 @@
     <string name="bedtime_sunrise">Sonnenaufgang</string>
     <string name="bedtime_sunrise_desc">Der Bildschirm wird vor dem Wecker langsam heller</string>
     <string name="sunrise_stop">Sonnenaufgang beenden</string>
+    <string name="mood_question">Wie fühlst du dich gerade?</string>
+    <string name="mood_1">Sehr schlecht</string>
+    <string name="mood_2">Schlecht</string>
+    <string name="mood_3">Okay</string>
+    <string name="mood_4">Gut</string>
+    <string name="mood_5">Sehr gut</string>
+    <string name="mood_skip">Überspringen</string>
+    <string name="bedtime_ask_mood">Fragen, wie es mir geht</string>
+    <string name="bedtime_ask_mood_desc">Nach dem Wecker. Die Antworten bleiben sieben Tage auf diesem Handy.</string>
+    <string name="mood_delete">Antworten löschen</string>
+    <string name="mood_delete_confirm">Alle Antworten zur Stimmung löschen?</string>
+    <string name="mood_week">Deine Woche</string>
+    <string name="mood_average">Schnitt</string>
 </resources>

@@ -202,4 +202,17 @@
     <string name="bedtime_sunrise">Amanecer</string>
     <string name="bedtime_sunrise_desc">La pantalla se ilumina poco a poco antes de la alarma</string>
     <string name="sunrise_stop">Detener amanecer</string>
+    <string name="mood_question">¿Cómo te sientes ahora?</string>
+    <string name="mood_1">Muy mal</string>
+    <string name="mood_2">Mal</string>
+    <string name="mood_3">Regular</string>
+    <string name="mood_4">Bien</string>
+    <string name="mood_5">Muy bien</string>
+    <string name="mood_skip">Omitir</string>
+    <string name="bedtime_ask_mood">Preguntar cómo me siento</string>
+    <string name="bedtime_ask_mood_desc">Después de la alarma. Las respuestas se quedan en este teléfono durante siete días.</string>
+    <string name="mood_delete">Borrar respuestas</string>
+    <string name="mood_delete_confirm">¿Borrar todas las respuestas sobre el ánimo?</string>
+    <string name="mood_week">Tu semana</string>
+    <string name="mood_average">Media</string>
 </resources>

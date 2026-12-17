@@ -202,4 +202,17 @@
     <string name="bedtime_sunrise">Alba</string>
     <string name="bedtime_sunrise_desc">Lo schermo si illumina piano prima della sveglia</string>
     <string name="sunrise_stop">Ferma l\'alba</string>
+    <string name="mood_question">Come ti senti adesso?</string>
+    <string name="mood_1">Molto male</string>
+    <string name="mood_2">Male</string>
+    <string name="mood_3">Così così</string>
+    <string name="mood_4">Bene</string>
+    <string name="mood_5">Molto bene</string>
+    <string name="mood_skip">Salta</string>
+    <string name="bedtime_ask_mood">Chiedi come mi sento</string>
+    <string name="bedtime_ask_mood_desc">Dopo la sveglia. Le risposte restano su questo telefono per sette giorni.</string>
+    <string name="mood_delete">Elimina risposte</string>
+    <string name="mood_delete_confirm">Eliminare tutte le risposte sull’umore?</string>
+    <string name="mood_week">La tua settimana</string>
+    <string name="mood_average">Media</string>
 </resources>

@@ -14,6 +14,7 @@ import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.DisplayEffects
 import de.privat.uhr.core.bedtime.NightSetting
 import de.privat.uhr.core.bedtime.NightTimes
+import de.privat.uhr.core.bedtime.WeekReview
 import de.privat.uhr.core.bedtime.ownTimes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,6 +33,10 @@ class BedtimeViewModel(
 ) : ViewModel() {
     /** Null until loaded. */
     val config: StateFlow<BedtimeConfig?> = repo.config
+
+    /** The mood answers of the last seven mornings; null until loaded. */
+    val week: StateFlow<WeekReview?> = Graph.mood.week()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The bedtime wake-up alarm row; the alarm tab's card reads the same row. */
     val alarm: StateFlow<AlarmEntity?> = alarms.alarms
@@ -94,6 +99,8 @@ class BedtimeViewModel(
         engine.setModeLead(minutes)
         _ruleId.value = repo.zenRuleId()
     }
+    fun setAskMood(on: Boolean) = change { it.copy(askMood = on) }
+    fun deleteMoods() = viewModelScope.launch { Graph.mood.deleteAll() }
     fun setSunrise(on: Boolean) = change { it.copy(sunrise = on) }
     fun setSunriseMinutes(minutes: Int) = change { it.copy(sunriseMinutes = minutes) }
     fun setEffects(effects: DisplayEffects) = change { it.copy(effects = effects) }

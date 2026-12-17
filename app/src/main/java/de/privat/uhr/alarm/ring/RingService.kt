@@ -147,10 +147,21 @@ class RingService : Service() {
             timeText = if (dueAt != null) formatClockMillis(this, dueAt) else formatClock(this, a.hour, a.minute),
             snoozeMinutes = a.snoozeMinutes,
             dueAtMillis = dueAt,
+            askMood = a.kind == AlarmEntity.KIND_BEDTIME && askMood(),
         )
         inSession(s) { startRinging(info, a.ringtoneUri?.let(Uri::parse), a.vibrate) }
         // The next morning's sunrise depends on the moved row; never awaited, ringing does not wait for it.
         if (a.kind == AlarmEntity.KIND_BEDTIME) syncBedtimeLater()
+    }
+
+    /** A failing read only drops the question, never the ringing. */
+    private suspend fun askMood(): Boolean = try {
+        Graph.bedtime.load().askMood
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "reading the mood setting failed", e)
+        false
     }
 
     private fun syncBedtimeLater() {

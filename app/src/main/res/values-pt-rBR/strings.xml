@@ -202,4 +202,17 @@
     <string name="bedtime_sunrise">Nascer do sol</string>
     <string name="bedtime_sunrise_desc">A tela clareia aos poucos antes do alarme</string>
     <string name="sunrise_stop">Parar nascer do sol</string>
+    <string name="mood_question">Como você está se sentindo agora?</string>
+    <string name="mood_1">Muito mal</string>
+    <string name="mood_2">Mal</string>
+    <string name="mood_3">Mais ou menos</string>
+    <string name="mood_4">Bem</string>
+    <string name="mood_5">Muito bem</string>
+    <string name="mood_skip">Pular</string>
+    <string name="bedtime_ask_mood">Perguntar como me sinto</string>
+    <string name="bedtime_ask_mood_desc">Depois do alarme. As respostas ficam neste celular por sete dias.</string>
+    <string name="mood_delete">Apagar respostas</string>
+    <string name="mood_delete_confirm">Apagar todas as respostas sobre o humor?</string>
+    <string name="mood_week">Sua semana</string>
+    <string name="mood_average">Média</string>
 </resources>

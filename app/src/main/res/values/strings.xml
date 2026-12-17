@@ -197,4 +197,17 @@
     <string name="bedtime_sunrise">Sunrise</string>
     <string name="bedtime_sunrise_desc">The screen slowly gets brighter before the alarm</string>
     <string name="sunrise_stop">Stop sunrise</string>
+    <string name="mood_question">How do you feel right now?</string>
+    <string name="mood_1">Very bad</string>
+    <string name="mood_2">Bad</string>
+    <string name="mood_3">Okay</string>
+    <string name="mood_4">Good</string>
+    <string name="mood_5">Very good</string>
+    <string name="mood_skip">Skip</string>
+    <string name="bedtime_ask_mood">Ask how I feel</string>
+    <string name="bedtime_ask_mood_desc">After the wake-up alarm. Answers stay on this phone for seven days.</string>
+    <string name="mood_delete">Delete answers</string>
+    <string name="mood_delete_confirm">Delete all mood answers?</string>
+    <string name="mood_week">Your week</string>
+    <string name="mood_average">Average</string>
 </resources>

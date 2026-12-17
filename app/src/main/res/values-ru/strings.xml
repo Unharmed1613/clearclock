@@ -207,4 +207,17 @@
     <string name="bedtime_sunrise">Рассвет</string>
     <string name="bedtime_sunrise_desc">Экран постепенно становится ярче перед будильником</string>
     <string name="sunrise_stop">Остановить рассвет</string>
+    <string name="mood_question">Как вы себя сейчас чувствуете?</string>
+    <string name="mood_1">Очень плохо</string>
+    <string name="mood_2">Плохо</string>
+    <string name="mood_3">Нормально</string>
+    <string name="mood_4">Хорошо</string>
+    <string name="mood_5">Очень хорошо</string>
+    <string name="mood_skip">Пропустить</string>
+    <string name="bedtime_ask_mood">Спрашивать о самочувствии</string>
+    <string name="bedtime_ask_mood_desc">После будильника. Ответы хранятся на этом телефоне семь дней.</string>
+    <string name="mood_delete">Удалить ответы</string>
+    <string name="mood_delete_confirm">Удалить все ответы о самочувствии?</string>
+    <string name="mood_week">Ваша неделя</string>
+    <string name="mood_average">В среднем</string>
 </resources>

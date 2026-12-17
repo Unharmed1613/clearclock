@@ -197,4 +197,17 @@
     <string name="bedtime_sunrise">सूर्योदय</string>
     <string name="bedtime_sunrise_desc">अलार्म से पहले स्क्रीन धीरे-धीरे रोशन होती है</string>
     <string name="sunrise_stop">सूर्योदय रोकें</string>
+    <string name="mood_question">आप अभी कैसा महसूस कर रहे हैं?</string>
+    <string name="mood_1">बहुत बुरा</string>
+    <string name="mood_2">बुरा</string>
+    <string name="mood_3">ठीक-ठाक</string>
+    <string name="mood_4">अच्छा</string>
+    <string name="mood_5">बहुत अच्छा</string>
+    <string name="mood_skip">छोड़ें</string>
+    <string name="bedtime_ask_mood">पूछें कि मेरा मन कैसा है</string>
+    <string name="bedtime_ask_mood_desc">जागने के अलार्म के बाद। जवाब सात दिन तक इसी फ़ोन पर रहते हैं।</string>
+    <string name="mood_delete">जवाब मिटाएँ</string>
+    <string name="mood_delete_confirm">मूड के सभी जवाब मिटाएँ?</string>
+    <string name="mood_week">आपका हफ़्ता</string>
+    <string name="mood_average">औसत</string>
 </resources>

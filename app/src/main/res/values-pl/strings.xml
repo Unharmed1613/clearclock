@@ -207,4 +207,17 @@
     <string name="bedtime_sunrise">Wschód słońca</string>
     <string name="bedtime_sunrise_desc">Ekran powoli się rozjaśnia przed alarmem</string>
     <string name="sunrise_stop">Zatrzymaj wschód słońca</string>
+    <string name="mood_question">Jak się teraz czujesz?</string>
+    <string name="mood_1">Bardzo źle</string>
+    <string name="mood_2">Źle</string>
+    <string name="mood_3">Tak sobie</string>
+    <string name="mood_4">Dobrze</string>
+    <string name="mood_5">Bardzo dobrze</string>
+    <string name="mood_skip">Pomiń</string>
+    <string name="bedtime_ask_mood">Pytaj, jak się czuję</string>
+    <string name="bedtime_ask_mood_desc">Po budziku. Odpowiedzi zostają na tym telefonie przez siedem dni.</string>
+    <string name="mood_delete">Usuń odpowiedzi</string>
+    <string name="mood_delete_confirm">Usunąć wszystkie odpowiedzi o samopoczuciu?</string>
+    <string name="mood_week">Twój tydzień</string>
+    <string name="mood_average">Średnio</string>
 </resources>

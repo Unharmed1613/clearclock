@@ -197,4 +197,17 @@
     <string name="bedtime_sunrise">Zonsopkomst</string>
     <string name="bedtime_sunrise_desc">Het scherm wordt voor de wekker langzaam lichter</string>
     <string name="sunrise_stop">Zonsopkomst stoppen</string>
+    <string name="mood_question">Hoe voel je je nu?</string>
+    <string name="mood_1">Heel slecht</string>
+    <string name="mood_2">Slecht</string>
+    <string name="mood_3">Gaat wel</string>
+    <string name="mood_4">Goed</string>
+    <string name="mood_5">Heel goed</string>
+    <string name="mood_skip">Overslaan</string>
+    <string name="bedtime_ask_mood">Vragen hoe ik me voel</string>
+    <string name="bedtime_ask_mood_desc">Na de wekker. De antwoorden blijven zeven dagen op deze telefoon.</string>
+    <string name="mood_delete">Antwoorden wissen</string>
+    <string name="mood_delete_confirm">Alle antwoorden over je stemming wissen?</string>
+    <string name="mood_week">Jouw week</string>
+    <string name="mood_average">Gemiddeld</string>
 </resources>

@@ -192,4 +192,17 @@
     <string name="bedtime_sunrise">Matahari terbit</string>
     <string name="bedtime_sunrise_desc">Layar perlahan makin terang sebelum alarm</string>
     <string name="sunrise_stop">Hentikan matahari terbit</string>
+    <string name="mood_question">Bagaimana perasaanmu sekarang?</string>
+    <string name="mood_1">Sangat buruk</string>
+    <string name="mood_2">Buruk</string>
+    <string name="mood_3">Biasa saja</string>
+    <string name="mood_4">Baik</string>
+    <string name="mood_5">Sangat baik</string>
+    <string name="mood_skip">Lewati</string>
+    <string name="bedtime_ask_mood">Tanyakan perasaanku</string>
+    <string name="bedtime_ask_mood_desc">Setelah alarm bangun. Jawaban disimpan di ponsel ini selama tujuh hari.</string>
+    <string name="mood_delete">Hapus jawaban</string>
+    <string name="mood_delete_confirm">Hapus semua jawaban suasana hati?</string>
+    <string name="mood_week">Minggumu</string>
+    <string name="mood_average">Rata-rata</string>
 </resources>
