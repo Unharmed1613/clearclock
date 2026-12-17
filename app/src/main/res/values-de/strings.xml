@@ -3,7 +3,7 @@
     <string name="tab_alarm">Wecker</string>
     <string name="tab_bedtime">Schlafenszeit</string>
     <string name="bedtime_rule_name">Schlafenszeit (clearclock)</string>
-    <string name="bedtime_condition_summary">Schlafenszeit ist an</string>
+    <string name="bedtime_condition_summary">Schlafenszeit ist aktiv</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stoppuhr</string>
 
@@ -18,8 +18,8 @@
     <string name="bedtime_start_now">Jetzt starten</string>
     <string name="bedtime_skip_tonight">Heute aussetzen</string>
     <string name="bedtime_schedule">Schlafplan</string>
-    <string name="bedtime_intro">Schlafens- und Weckzeit für jede Nacht, Erinnerungen vor dem Schlafengehen, Nicht stören und ein Wecker.</string>
-    <string name="bedtime_active_until">Schlafenszeit ist an bis %1$s</string>
+    <string name="bedtime_intro">Schlafens- und Weckzeit für jede Nacht, Erinnerungen vor dem Schlafengehen, „Bitte nicht stören“ und ein Wecker.</string>
+    <string name="bedtime_active_until">Schlafenszeit läuft bis %1$s</string>
     <string name="bedtime_end_tonight">Für heute beenden</string>
     <string name="bedtime_every_night">Jede Nacht</string>
     <string name="bedtime_range">%1$s → %2$s</string>
@@ -35,9 +35,9 @@
     <string name="bedtime_reminder_second">Zweite Erinnerung</string>
     <string name="bedtime_before">%1$s vorher</string>
     <string name="bedtime_off">Aus</string>
-    <string name="bedtime_dnd">Nicht stören</string>
+    <string name="bedtime_dnd">Bitte nicht stören</string>
     <string name="bedtime_dnd_hint">Von der Schlafenszeit bis zum Aufwachen</string>
-    <string name="bedtime_dnd_no_access">Für Nicht stören braucht die App Zugriff. Erinnerungen und Wecker funktionieren auch ohne.</string>
+    <string name="bedtime_dnd_no_access">Für „Bitte nicht stören“ braucht die App Zugriff. Erinnerungen und Wecker funktionieren auch ohne.</string>
     <string name="bedtime_dnd_grant">Zugriff erlauben</string>
     <string name="bedtime_mode_settings">Modus-Einstellungen</string>
     <string name="bedtime_effects">Anzeige während der Schlafenszeit</string>
@@ -49,7 +49,7 @@
     <string name="bedtime_no_wake">Kein Wecker geplant</string>
     <string name="bedtime_pause">Pause</string>
     <string name="bedtime_pause_until">Pausieren bis …</string>
-    <string name="bedtime_pause_hint">Keine Erinnerungen, kein Nicht stören und kein Wecker bis zum gewählten Morgen.</string>
+    <string name="bedtime_pause_hint">Keine Erinnerungen, kein „Bitte nicht stören“ und kein Wecker bis zum gewählten Morgen.</string>
     <string name="bedtime_paused_until">Pausiert bis %1$s</string>
     <string name="bedtime_end_pause">Pause beenden</string>
     <string name="bedtime_pause_pick">Erster Morgen mit Wecker</string>

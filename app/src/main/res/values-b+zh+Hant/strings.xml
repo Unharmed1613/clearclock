@@ -20,7 +20,7 @@
     <string name="bedtime_schedule">睡眠時間表</string>
     <string name="bedtime_intro">為每晚設定就寢和起床時間，睡前提醒、零打擾模式和起床鬧鐘。</string>
     <string name="bedtime_active_until">就寢時間已開啟，直到 %1$s</string>
-    <string name="bedtime_end_tonight">今晚結束</string>
+    <string name="bedtime_end_tonight">結束今晚</string>
     <string name="bedtime_every_night">每晚</string>
     <string name="bedtime_range">%1$s → %2$s</string>
     <string name="bedtime_changed">已變更</string>

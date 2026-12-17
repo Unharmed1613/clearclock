@@ -42,7 +42,7 @@
     <string name="bedtime_mode_settings">मोड सेटिंग</string>
     <string name="bedtime_effects">सोने के समय में डिस्प्ले</string>
     <string name="bedtime_effect_grayscale">ग्रेस्केल</string>
-    <string name="bedtime_effect_dim">वॉलपेपर को धीमा करें</string>
+    <string name="bedtime_effect_dim">वॉलपेपर की रोशनी कम करें</string>
     <string name="bedtime_effect_dark">गहरी थीम</string>
     <string name="bedtime_effect_aod">हमेशा चालू डिस्प्ले बंद</string>
     <string name="bedtime_alarm">जागने का अलार्म</string>
