@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.alarm.data.AppDatabase
+import de.privat.uhr.bedtime.BedtimeRepository
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
 import de.privat.uhr.stopwatch.StopwatchRepository
 import de.privat.uhr.timer.AndroidTimerEffects
@@ -51,6 +52,7 @@ object Graph {
     val db by lazy { AppDatabase.create(storage) }
     val alarmScheduler by lazy { AndroidAlarmScheduler(app) }
     val timer by lazy { TimerRepository(db.timerDao(), AndroidTimerEffects(app)) }
+    val bedtime by lazy { BedtimeRepository(db.bedtimeDao()) }
     val stopwatch by lazy { StopwatchRepository(app) }
     val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"

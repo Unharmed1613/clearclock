@@ -6,18 +6,22 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import de.privat.uhr.bedtime.data.BedtimeDao
+import de.privat.uhr.bedtime.data.BedtimeNightEntity
+import de.privat.uhr.bedtime.data.BedtimeSettingsEntity
 import de.privat.uhr.timer.data.TimerDao
 import de.privat.uhr.timer.data.TimerEntity
 
-@Database(entities = [AlarmEntity::class, TimerEntity::class], version = 2, exportSchema = false)
+@Database(entities = [AlarmEntity::class, TimerEntity::class, BedtimeSettingsEntity::class, BedtimeNightEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
     abstract fun timerDao(): TimerDao
+    abstract fun bedtimeDao(): BedtimeDao
 
     companion object {
         const val NAME = "uhr.db"
         fun create(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, NAME).addMigrations(MIGRATION_1_2).build()
+            Room.databaseBuilder(context, AppDatabase::class.java, NAME).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
 
         /** v2: mehrere Timer (vorher ein einzelner Timer im DataStore). */
         private val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -26,6 +30,25 @@ abstract class AppDatabase : RoomDatabase() {
                     "CREATE TABLE IF NOT EXISTS `timers` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
                         "`label` TEXT NOT NULL, `durationMillis` INTEGER NOT NULL, `totalMillis` INTEGER NOT NULL, " +
                         "`endAtEpochMillis` INTEGER, `pausedRemainingMillis` INTEGER, `createdAt` INTEGER NOT NULL)",
+                )
+            }
+        }
+
+        /** v3: bedtime settings, one row per weekday, and the kind of an alarm (normal or bedtime). */
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `alarms` ADD COLUMN `kind` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `bedtime_settings` (`id` INTEGER NOT NULL, `enabled` INTEGER NOT NULL, " +
+                        "`bedMinute` INTEGER NOT NULL, `wakeMinute` INTEGER NOT NULL, `reminder1` INTEGER, `reminder2` INTEGER, " +
+                        "`dnd` INTEGER NOT NULL, `grayscale` INTEGER NOT NULL, `dimWallpaper` INTEGER NOT NULL, " +
+                        "`darkTheme` INTEGER NOT NULL, `aodOff` INTEGER NOT NULL, `pauseUntilEpochDay` INTEGER, " +
+                        "`skippedEpochDay` INTEGER, `startedEarlyAtMillis` INTEGER, `endedByHandEpochDay` INTEGER, " +
+                        "`zenRuleId` TEXT, `filterSetByUs` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+                )
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `bedtime_nights` (`dayOfWeek` INTEGER NOT NULL, `bedOn` INTEGER NOT NULL, " +
+                        "`alarmOn` INTEGER NOT NULL, `ownBedMinute` INTEGER, `ownWakeMinute` INTEGER, PRIMARY KEY(`dayOfWeek`))",
                 )
             }
         }
