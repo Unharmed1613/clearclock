@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Будильник</string>
     <string name="tab_bedtime">Сон</string>
+    <string name="nav_bedtime">Сон</string>
     <string name="bedtime_rule_name">Режим сна (clearclock)</string>
     <string name="bedtime_condition_summary">Режим сна включён</string>
     <string name="tab_timer">Таймер</string>
@@ -76,6 +77,7 @@
     <string name="today">Сегодня</string>
     <string name="tomorrow">Завтра</string>
     <string name="tab_world_clock">Мировое время</string>
+    <string name="nav_world_clock">Мировое время</string>
     <string name="add_city">Добавить город</string>
     <string name="search_city">Город или страна</string>
     <string name="clear_search">Очистить поиск</string>

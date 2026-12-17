@@ -2,6 +2,7 @@
 <resources>
     <string name="tab_alarm">Wecker</string>
     <string name="tab_bedtime">Schlafenszeit</string>
+    <string name="nav_bedtime">Schlaf</string>
     <string name="bedtime_rule_name">Schlafenszeit (clearclock)</string>
     <string name="bedtime_condition_summary">Schlafenszeit ist aktiv</string>
     <string name="tab_timer">Timer</string>
@@ -74,6 +75,7 @@
     <string name="today">Heute</string>
     <string name="tomorrow">Morgen</string>
     <string name="tab_world_clock">Weltzeituhr</string>
+    <string name="nav_world_clock">Weltzeit</string>
     <string name="add_city">Stadt hinzufügen</string>
     <string name="search_city">Stadt oder Land</string>
     <string name="clear_search">Suche leeren</string>

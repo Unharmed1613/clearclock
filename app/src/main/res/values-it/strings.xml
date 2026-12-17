@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Sveglia</string>
     <string name="tab_bedtime">Riposo</string>
+    <string name="nav_bedtime">Riposo</string>
     <string name="bedtime_rule_name">Ora di dormire (clearclock)</string>
     <string name="bedtime_condition_summary">Ora di dormire attiva</string>
     <string name="tab_timer">Timer</string>
@@ -75,6 +76,7 @@
     <string name="today">Oggi</string>
     <string name="tomorrow">Domani</string>
     <string name="tab_world_clock">Orologio mondiale</string>
+    <string name="nav_world_clock">Orologio mondiale</string>
     <string name="add_city">Aggiungi città</string>
     <string name="search_city">Città o paese</string>
     <string name="clear_search">Cancella ricerca</string>

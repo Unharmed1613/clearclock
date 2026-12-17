@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">المنبّه</string>
     <string name="tab_bedtime">وقت النوم</string>
+    <string name="nav_bedtime">وقت النوم</string>
     <string name="bedtime_rule_name">وقت النوم (clearclock)</string>
     <string name="bedtime_condition_summary">وقت النوم مفعّل</string>
     <string name="tab_timer">المؤقّت</string>
@@ -78,6 +79,7 @@
     <string name="today">اليوم</string>
     <string name="tomorrow">غدًا</string>
     <string name="tab_world_clock">الساعة العالمية</string>
+    <string name="nav_world_clock">الساعة العالمية</string>
     <string name="add_city">إضافة مدينة</string>
     <string name="search_city">مدينة أو بلد</string>
     <string name="clear_search">مسح البحث</string>

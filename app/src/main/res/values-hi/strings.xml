@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">अलार्म</string>
     <string name="tab_bedtime">नींद</string>
+    <string name="nav_bedtime">नींद</string>
     <string name="bedtime_rule_name">सोने का समय (clearclock)</string>
     <string name="bedtime_condition_summary">सोने का समय चालू है</string>
     <string name="tab_timer">टाइमर</string>
@@ -74,6 +75,7 @@
     <string name="today">आज</string>
     <string name="tomorrow">कल</string>
     <string name="tab_world_clock">विश्व घड़ी</string>
+    <string name="nav_world_clock">विश्व घड़ी</string>
     <string name="add_city">शहर जोड़ें</string>
     <string name="search_city">शहर या देश</string>
     <string name="clear_search">खोज साफ़ करें</string>

@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Alarm</string>
     <string name="tab_bedtime">Tidur</string>
+    <string name="nav_bedtime">Tidur</string>
     <string name="bedtime_rule_name">Waktu tidur (clearclock)</string>
     <string name="bedtime_condition_summary">Waktu tidur aktif</string>
     <string name="tab_timer">Timer</string>
@@ -73,6 +74,7 @@
     <string name="today">Hari ini</string>
     <string name="tomorrow">Besok</string>
     <string name="tab_world_clock">Jam dunia</string>
+    <string name="nav_world_clock">Jam dunia</string>
     <string name="add_city">Tambahkan kota</string>
     <string name="search_city">Kota atau negara</string>
     <string name="clear_search">Hapus penelusuran</string>

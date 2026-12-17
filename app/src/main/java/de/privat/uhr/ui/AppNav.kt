@@ -43,12 +43,12 @@ enum class Destination(
     val selectedIcon: ImageVector,
 ) {
     ALARM(R.string.tab_alarm, Icons.Outlined.Alarm, Icons.Filled.Alarm),
-    WORLD_CLOCK(R.string.tab_world_clock, Icons.Outlined.Public, Icons.Filled.Public),
+    WORLD_CLOCK(R.string.nav_world_clock, Icons.Outlined.Public, Icons.Filled.Public),
     STOPWATCH(R.string.tab_stopwatch, Icons.Outlined.Timer, Icons.Filled.Timer),
     TIMER(R.string.tab_timer, Icons.Outlined.HourglassEmpty, Icons.Filled.HourglassFull),
 
     /** Name must stay "BEDTIME": notifications and the zen rule open it through MainActivity.TAB_BEDTIME. */
-    BEDTIME(R.string.tab_bedtime, Icons.Outlined.Bedtime, Icons.Filled.Bedtime),
+    BEDTIME(R.string.nav_bedtime, Icons.Outlined.Bedtime, Icons.Filled.Bedtime),
 }
 
 @Composable

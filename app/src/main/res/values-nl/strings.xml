@@ -2,6 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Wekker</string>
     <string name="tab_bedtime">Bedtijd</string>
+    <string name="nav_bedtime">Bedtijd</string>
     <string name="bedtime_rule_name">Bedtijd (clearclock)</string>
     <string name="bedtime_condition_summary">Bedtijd staat aan</string>
     <string name="tab_timer">Timer</string>
@@ -74,6 +75,7 @@
     <string name="today">Vandaag</string>
     <string name="tomorrow">Morgen</string>
     <string name="tab_world_clock">Wereldklok</string>
+    <string name="nav_world_clock">Wereldklok</string>
     <string name="add_city">Stad toevoegen</string>
     <string name="search_city">Stad of land</string>
     <string name="clear_search">Zoekopdracht wissen</string>
