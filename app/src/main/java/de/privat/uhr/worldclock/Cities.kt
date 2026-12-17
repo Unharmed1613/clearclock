@@ -4,6 +4,7 @@ import android.icu.text.Collator
 import android.icu.text.TimeZoneNames
 import android.icu.util.TimeZone
 import android.icu.util.ULocale
+import android.os.Build
 import java.time.ZoneId
 import java.util.Locale
 
@@ -21,7 +22,7 @@ object Cities {
         val names = TimeZoneNames.getInstance(ULocale.forLocale(locale))
         val english = TimeZoneNames.getInstance(ULocale.ENGLISH)
         val collator = Collator.getInstance(ULocale.forLocale(locale))
-        return TimeZone.getAvailableIDs(TimeZone.SystemTimeZoneType.CANONICAL_LOCATION, null, null)
+        return zoneIds()
             .filter { isUsable(it) }
             .map { id ->
                 val name = cityName(names, id)
@@ -37,6 +38,21 @@ object Cities {
         val name = cityName(TimeZoneNames.getInstance(ULocale.forLocale(locale)), zoneId)
         return City(zoneId, name, countryName(zoneId, locale), name)
     }
+
+    /** One canonical time zone per place. Android 8 and 8.1 lack the filtered list, so it is built from all zones there. */
+    private fun zoneIds(): List<String> =
+        if (Build.VERSION.SDK_INT >= 28) TimeZone.getAvailableIDs(TimeZone.SystemTimeZoneType.CANONICAL_LOCATION, null, null).toList()
+        else canonicalLocationsFromAll()
+
+    /**
+     * Same result as CANONICAL_LOCATION: canonical IDs only (no aliases such as Europe/Kiev next to Europe/Kyiv) that
+     * belong to a country (region 001 is Etc/GMT+1 and the like, without a place).
+     */
+    internal fun canonicalLocationsFromAll(): List<String> =
+        TimeZone.getAvailableIDs().filter { id ->
+            TimeZone.getCanonicalID(id) == id &&
+                runCatching { TimeZone.getRegion(id) }.getOrNull().let { it != null && it != UNKNOWN_REGION }
+        }
 
     /** java.time has to know the zone too, or its time cannot be shown. */
     fun isUsable(zoneId: String): Boolean = runCatching { ZoneId.of(zoneId) }.isSuccess
