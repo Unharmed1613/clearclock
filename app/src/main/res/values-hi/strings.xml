@@ -97,6 +97,10 @@
     <string name="start">शुरू करें</string>
     <string name="new_timer">नया टाइमर</string>
     <string name="quick_minutes">%1$d मिनट</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">समय बदलें</string>
+    <string name="quick_edit_minutes">मिनट</string>
+    <string name="quick_edit_range">1 से %1$d मिनट</string>
     <string name="unit_h">घं</string>
     <string name="unit_m">मि</string>
     <string name="unit_s">से</string>

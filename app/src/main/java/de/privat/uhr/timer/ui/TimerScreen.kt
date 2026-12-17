@@ -17,12 +17,28 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import de.privat.uhr.timer.data.TimerEntity
 import de.privat.uhr.timer.timerTitle
 import de.privat.uhr.timer.TimerSound
+import de.privat.uhr.timer.TimerQuickTimes
+import de.privat.uhr.core.timer.QuickTimes
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import de.privat.uhr.common.rememberRingtonePicker
 import de.privat.uhr.common.ringtoneTitle
 import androidx.compose.material.icons.outlined.MusicNote
@@ -39,6 +55,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -140,16 +157,17 @@ private fun TimerInput(d: TimerDigits, name: String, vm: TimerViewModel) {
             }
         }
         if (naming) NameDialog(name, onDismiss = { naming = false }) { vm.setName(it); naming = false }
+        val quick by TimerQuickTimes.minutes.collectAsStateWithLifecycle(QuickTimes.DEFAULT)
+        var editingSlot by remember { mutableStateOf<Int?>(null) }
         Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(3, 5, 30, 60).forEach { m ->
-                // Standard-Padding (24 dp) lässt bei vier Buttons nebeneinander keinen Platz für „10 Min.“.
-                FilledTonalButton(
-                    onClick = { vm.startQuick(m) },
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                    modifier = Modifier.weight(1f).height(52.dp),
-                ) {
-                    Text(stringResource(R.string.quick_minutes, m), style = MaterialTheme.typography.titleMedium, maxLines = 1, softWrap = false)
-                }
+            quick.forEachIndexed { slot, m ->
+                QuickButton(m, onClick = { vm.startQuick(m) }, onEdit = { editingSlot = slot }, modifier = Modifier.weight(1f))
+            }
+        }
+        editingSlot?.let { slot ->
+            QuickTimeDialog(quick[slot], onDismiss = { editingSlot = null }) {
+                scope.launch { TimerQuickTimes.set(slot, it) }
+                editingSlot = null
             }
         }
         val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0", "<")
@@ -324,6 +342,78 @@ private fun EditableTitle(text: String, style: TextStyle, color: Color, modifier
         Spacer(Modifier.width(8.dp))
         Icon(Icons.Rounded.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
     }
+}
+
+/**
+ * Quick-start button: tapping the time starts the timer, the pencil changes the time
+ * (a long press on the time does too). The pencil is its own touch target.
+ */
+@Composable
+private fun QuickButton(minutes: Int, onClick: () -> Unit, onEdit: () -> Unit, modifier: Modifier = Modifier) {
+    val haptics = LocalHapticFeedback.current
+    Surface(
+        shape = ButtonDefaults.shape,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = modifier.height(52.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.weight(1f).fillMaxHeight().combinedClickable(
+                    onClickLabel = stringResource(R.string.start),
+                    onLongClickLabel = stringResource(R.string.quick_edit),
+                    onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); onEdit() },
+                    onClick = onClick,
+                ).padding(start = 12.dp, end = 2.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                // Shrinks for long values like "999 min" instead of cutting them off.
+                val style = MaterialTheme.typography.titleMedium
+                Text(
+                    stringResource(R.string.quick_minutes, minutes), style = style, maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize),
+                )
+            }
+            Box(
+                Modifier.width(44.dp).fillMaxHeight().clickable(onClick = onEdit),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Rounded.Edit, contentDescription = stringResource(R.string.quick_edit),
+                    tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuickTimeDialog(initial: Int, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
+    // Old value selected and keyboard open, so typing replaces it right away.
+    var field by remember { initial.toString().let { mutableStateOf(TextFieldValue(it, TextRange(0, it.length))) } }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    val minutes = field.text.toIntOrNull()?.takeIf { it in 1..QuickTimes.MAX_MINUTES }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.quick_edit)) },
+        text = {
+            OutlinedTextField(
+                value = field,
+                onValueChange = { v -> field = if (v.text.all(Char::isDigit) && v.text.length <= 3) v else field },
+                singleLine = true,
+                label = { Text(stringResource(R.string.quick_edit_minutes)) },
+                supportingText = { Text(stringResource(R.string.quick_edit_range, QuickTimes.MAX_MINUTES)) },
+                isError = minutes == null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { minutes?.let(onConfirm) }),
+                textStyle = LocalTextStyle.current.copy(textAlign = TextAlign.Center),
+                modifier = Modifier.focusRequester(focus),
+            )
+        },
+        confirmButton = { TextButton(onClick = { minutes?.let(onConfirm) }, enabled = minutes != null) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

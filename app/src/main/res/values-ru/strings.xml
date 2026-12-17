@@ -103,6 +103,10 @@
     <string name="start">Старт</string>
     <string name="new_timer">Новый таймер</string>
     <string name="quick_minutes">%1$d мин</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">Изменить время</string>
+    <string name="quick_edit_minutes">Минуты</string>
+    <string name="quick_edit_range">От 1 до %1$d минут</string>
     <string name="unit_h">ч</string>
     <string name="unit_m">м</string>
     <string name="unit_s">с</string>

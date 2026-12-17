@@ -94,6 +94,10 @@
     <string name="start">开始</string>
     <string name="new_timer">新计时器</string>
     <string name="quick_minutes">%1$d 分钟</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">更改时间</string>
+    <string name="quick_edit_minutes">分钟</string>
+    <string name="quick_edit_range">1 到 %1$d 分钟</string>
     <string name="unit_h">时</string>
     <string name="unit_m">分</string>
     <string name="unit_s">秒</string>

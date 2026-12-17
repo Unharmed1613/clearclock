@@ -109,6 +109,10 @@
     <string name="start">بدء</string>
     <string name="new_timer">مؤقّت جديد</string>
     <string name="quick_minutes">%1$d د</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">تغيير المدة</string>
+    <string name="quick_edit_minutes">الدقائق</string>
+    <string name="quick_edit_range">من 1 إلى %1$d دقيقة</string>
     <string name="unit_h">س</string>
     <string name="unit_m">د</string>
     <string name="unit_s">ث</string>

@@ -94,6 +94,10 @@
     <string name="start">Mulai</string>
     <string name="new_timer">Timer baru</string>
     <string name="quick_minutes">%1$d mnt</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">Ubah waktu</string>
+    <string name="quick_edit_minutes">Menit</string>
+    <string name="quick_edit_range">1 sampai %1$d menit</string>
     <string name="unit_h">j</string>
     <string name="unit_m">m</string>
     <string name="unit_s">d</string>

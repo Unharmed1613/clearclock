@@ -97,6 +97,10 @@
     <string name="start">Start</string>
     <string name="new_timer">New timer</string>
     <string name="quick_minutes">%1$d min</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">Change time</string>
+    <string name="quick_edit_minutes">Minutes</string>
+    <string name="quick_edit_range">1 to %1$d minutes</string>
     <string name="unit_h">h</string>
     <string name="unit_m">m</string>
     <string name="unit_s">s</string>

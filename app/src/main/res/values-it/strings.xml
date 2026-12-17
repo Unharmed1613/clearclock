@@ -100,6 +100,10 @@
     <string name="start">Avvia</string>
     <string name="new_timer">Nuovo timer</string>
     <string name="quick_minutes">%1$d min</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">Cambia durata</string>
+    <string name="quick_edit_minutes">Minuti</string>
+    <string name="quick_edit_range">Da 1 a %1$d minuti</string>
     <string name="unit_h">h</string>
     <string name="unit_m">m</string>
     <string name="unit_s">s</string>

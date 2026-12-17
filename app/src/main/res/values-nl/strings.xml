@@ -97,6 +97,10 @@
     <string name="start">Starten</string>
     <string name="new_timer">Nieuwe timer</string>
     <string name="quick_minutes">%1$d min</string>
+    <!-- Long press on a quick-start button of the timer -->
+    <string name="quick_edit">Tijd wijzigen</string>
+    <string name="quick_edit_minutes">Minuten</string>
+    <string name="quick_edit_range">1 tot %1$d minuten</string>
     <string name="unit_h">u</string>
     <string name="unit_m">m</string>
     <string name="unit_s">s</string>
