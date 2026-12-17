@@ -169,7 +169,7 @@
     <string name="info">Info</string>
     <string name="back">Zurück</string>
     <string name="version">Version %1$s</string>
-    <string name="info_text">Wecker, Timer, Stoppuhr und Weltzeituhr. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
+    <string name="info_text">Wecker, Timer, Stoppuhr, Weltzeituhr und Schlafplan. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
     <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
     <string name="developed_by">Entwickelt von Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/de/</string>

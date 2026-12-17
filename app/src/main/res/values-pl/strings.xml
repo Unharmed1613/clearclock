@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Alarm</string>
+    <string name="tab_bedtime">Pora snu</string>
+    <string name="bedtime_rule_name">Pora snu (clearclock)</string>
+    <string name="bedtime_condition_summary">Pora snu jest włączona</string>
     <string name="tab_timer">Minutnik</string>
     <string name="tab_stopwatch">Stoper</string>
 
@@ -8,6 +11,48 @@
     <string name="channel_alarm_info">Informacje o alarmach</string>
     <string name="channel_timer">Działający minutnik</string>
     <string name="channel_stopwatch">Działający stoper</string>
+    <string name="channel_bedtime">Pora snu</string>
+    <string name="bedtime_reminder_1">Czas na wieczorną rutynę. Pora snu o %s.</string>
+    <string name="bedtime_reminder_2">Pora snu za %s.</string>
+    <string name="bedtime_charge_hint">Podłącz telefon do ładowarki.</string>
+    <string name="bedtime_start_now">Rozpocznij teraz</string>
+    <string name="bedtime_skip_tonight">Pomiń dziś</string>
+    <string name="bedtime_schedule">Harmonogram snu</string>
+    <string name="bedtime_intro">Pora snu i pobudki na każdą noc, przypomnienia przed snem, tryb Nie przeszkadzać i alarm pobudki.</string>
+    <string name="bedtime_active_until">Pora snu włączona do %1$s</string>
+    <string name="bedtime_end_tonight">Zakończ na dziś</string>
+    <string name="bedtime_every_night">Każdej nocy</string>
+    <string name="bedtime_range">%1$s → %2$s</string>
+    <string name="bedtime_changed">Zmieniono</string>
+    <string name="bedtime_night_bed">Pora snu tej nocy</string>
+    <string name="bedtime_night_alarm">Alarm pobudki tego ranka</string>
+    <string name="bedtime_edit_bed">Pora snu</string>
+    <string name="bedtime_edit_wake">Pobudka</string>
+    <string name="bedtime_sleep_for">%1$s snu</string>
+    <string name="bedtime_use_default">Użyj domyślnych</string>
+    <string name="bedtime_reminders">Przypomnienia</string>
+    <string name="bedtime_reminder_first">Pierwsze przypomnienie</string>
+    <string name="bedtime_reminder_second">Drugie przypomnienie</string>
+    <string name="bedtime_before">%1$s wcześniej</string>
+    <string name="bedtime_off">Wył.</string>
+    <string name="bedtime_dnd">Nie przeszkadzać</string>
+    <string name="bedtime_dnd_hint">Od pory snu do pobudki</string>
+    <string name="bedtime_dnd_no_access">Tryb Nie przeszkadzać wymaga dostępu. Przypomnienia i alarm pobudki działają bez niego.</string>
+    <string name="bedtime_dnd_grant">Przyznaj dostęp</string>
+    <string name="bedtime_mode_settings">Ustawienia trybu</string>
+    <string name="bedtime_effects">Ekran w porze snu</string>
+    <string name="bedtime_effect_grayscale">Skala szarości</string>
+    <string name="bedtime_effect_dim">Przyciemnij tapetę</string>
+    <string name="bedtime_effect_dark">Ciemny motyw</string>
+    <string name="bedtime_effect_aod">Wyłącz ekran zawsze włączony</string>
+    <string name="bedtime_alarm">Alarm pobudki</string>
+    <string name="bedtime_no_wake">Brak zaplanowanego alarmu pobudki</string>
+    <string name="bedtime_pause">Wstrzymaj</string>
+    <string name="bedtime_pause_until">Wstrzymaj do…</string>
+    <string name="bedtime_pause_hint">Bez przypomnień, trybu Nie przeszkadzać i alarmu pobudki do wybranego ranka.</string>
+    <string name="bedtime_paused_until">Wstrzymano do %1$s</string>
+    <string name="bedtime_end_pause">Zakończ wstrzymanie</string>
+    <string name="bedtime_pause_pick">Pierwszy ranek znów z alarmem</string>
 
     <string name="snooze">Drzemka</string>
     <string name="dismiss">Wyłącz</string>
@@ -135,7 +180,7 @@
     <string name="info">Informacje</string>
     <string name="back">Wstecz</string>
     <string name="version">Wersja %1$s</string>
-    <string name="info_text">Alarmy, minutniki, stoper i zegar światowy. Bez reklam, bez konta i bez dostępu do internetu.</string>
+    <string name="info_text">Alarmy, minutniki, stoper, zegar światowy i harmonogram snu. Bez reklam, bez konta i bez dostępu do internetu.</string>
     <string name="privacy_policy">Polityka prywatności (po angielsku)</string>
     <string name="developed_by">Twórca: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/pl/</string>

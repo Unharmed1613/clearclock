@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">Sveglia</string>
+    <string name="tab_bedtime">Riposo</string>
+    <string name="bedtime_rule_name">Ora di dormire (clearclock)</string>
+    <string name="bedtime_condition_summary">Ora di dormire attiva</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Cronometro</string>
 
@@ -8,6 +11,48 @@
     <string name="channel_alarm_info">Informazioni sulle sveglie</string>
     <string name="channel_timer">Timer in corso</string>
     <string name="channel_stopwatch">Cronometro in corso</string>
+    <string name="channel_bedtime">Ora di dormire</string>
+    <string name="bedtime_reminder_1">È ora di iniziare la routine serale. Ora di dormire alle %s.</string>
+    <string name="bedtime_reminder_2">Ora di dormire tra %s.</string>
+    <string name="bedtime_charge_hint">Metti il telefono in carica.</string>
+    <string name="bedtime_start_now">Inizia ora</string>
+    <string name="bedtime_skip_tonight">Salta stanotte</string>
+    <string name="bedtime_schedule">Programma del sonno</string>
+    <string name="bedtime_intro">Un orario per dormire e svegliarsi per ogni notte, promemoria prima di dormire, Non disturbare e una sveglia.</string>
+    <string name="bedtime_active_until">Ora di dormire attiva fino alle %1$s</string>
+    <string name="bedtime_end_tonight">Termina per stanotte</string>
+    <string name="bedtime_every_night">Ogni notte</string>
+    <string name="bedtime_range">%1$s → %2$s</string>
+    <string name="bedtime_changed">Modificato</string>
+    <string name="bedtime_night_bed">Ora di dormire questa notte</string>
+    <string name="bedtime_night_alarm">Sveglia questa mattina</string>
+    <string name="bedtime_edit_bed">Ora di dormire</string>
+    <string name="bedtime_edit_wake">Sveglia</string>
+    <string name="bedtime_sleep_for">%1$s di sonno</string>
+    <string name="bedtime_use_default">Usa predefinito</string>
+    <string name="bedtime_reminders">Promemoria</string>
+    <string name="bedtime_reminder_first">Primo promemoria</string>
+    <string name="bedtime_reminder_second">Secondo promemoria</string>
+    <string name="bedtime_before">%1$s prima</string>
+    <string name="bedtime_off">Off</string>
+    <string name="bedtime_dnd">Non disturbare</string>
+    <string name="bedtime_dnd_hint">Dall’ora di dormire fino alla sveglia</string>
+    <string name="bedtime_dnd_no_access">Non disturbare richiede l’accesso. I promemoria e la sveglia funzionano anche senza.</string>
+    <string name="bedtime_dnd_grant">Concedi accesso</string>
+    <string name="bedtime_mode_settings">Impostazioni modalità</string>
+    <string name="bedtime_effects">Schermo durante l’ora di dormire</string>
+    <string name="bedtime_effect_grayscale">Scala di grigi</string>
+    <string name="bedtime_effect_dim">Scurisci lo sfondo</string>
+    <string name="bedtime_effect_dark">Tema scuro</string>
+    <string name="bedtime_effect_aod">Display sempre attivo disattivato</string>
+    <string name="bedtime_alarm">Sveglia</string>
+    <string name="bedtime_no_wake">Nessuna sveglia programmata</string>
+    <string name="bedtime_pause">Pausa</string>
+    <string name="bedtime_pause_until">Pausa fino a…</string>
+    <string name="bedtime_pause_hint">Nessun promemoria, Non disturbare o sveglia fino alla mattina scelta.</string>
+    <string name="bedtime_paused_until">In pausa fino al %1$s</string>
+    <string name="bedtime_end_pause">Termina pausa</string>
+    <string name="bedtime_pause_pick">Prima mattina di nuovo con la sveglia</string>
 
     <string name="snooze">Posticipa</string>
     <string name="dismiss">Disattiva</string>
@@ -130,7 +175,7 @@
     <string name="info">Info</string>
     <string name="back">Indietro</string>
     <string name="version">Versione %1$s</string>
-    <string name="info_text">Sveglie, timer, cronometro e orologio mondiale. Senza pubblicità, senza account e senza accesso a Internet.</string>
+    <string name="info_text">Sveglie, timer, cronometro, orologio mondiale e programma del sonno. Senza pubblicità, senza account e senza accesso a Internet.</string>
     <string name="privacy_policy">Informativa sulla privacy (in inglese)</string>
     <string name="developed_by">Sviluppato da Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/it/</string>

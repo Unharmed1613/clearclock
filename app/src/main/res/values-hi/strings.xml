@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="tab_alarm">अलार्म</string>
+    <string name="tab_bedtime">नींद</string>
+    <string name="bedtime_rule_name">सोने का समय (clearclock)</string>
+    <string name="bedtime_condition_summary">सोने का समय चालू है</string>
     <string name="tab_timer">टाइमर</string>
     <string name="tab_stopwatch">स्टॉपवॉच</string>
 
@@ -8,6 +11,48 @@
     <string name="channel_alarm_info">अलार्म की जानकारी</string>
     <string name="channel_timer">चल रहा टाइमर</string>
     <string name="channel_stopwatch">चल रही स्टॉपवॉच</string>
+    <string name="channel_bedtime">सोने का समय</string>
+    <string name="bedtime_reminder_1">शाम की दिनचर्या शुरू करने का समय। %s बजे सोने का समय।</string>
+    <string name="bedtime_reminder_2">%s में सोने का समय।</string>
+    <string name="bedtime_charge_hint">फ़ोन को चार्जर पर लगाएं।</string>
+    <string name="bedtime_start_now">अभी शुरू करें</string>
+    <string name="bedtime_skip_tonight">आज रात छोड़ें</string>
+    <string name="bedtime_schedule">नींद का शेड्यूल</string>
+    <string name="bedtime_intro">हर रात के लिए सोने और जागने का समय, सोने से पहले रिमाइंडर, परेशान न करें और जागने का अलार्म।</string>
+    <string name="bedtime_active_until">सोने का समय %1$s तक चालू है</string>
+    <string name="bedtime_end_tonight">आज रात के लिए बंद करें</string>
+    <string name="bedtime_every_night">हर रात</string>
+    <string name="bedtime_range">%1$s → %2$s</string>
+    <string name="bedtime_changed">बदला गया</string>
+    <string name="bedtime_night_bed">इस रात सोने का समय</string>
+    <string name="bedtime_night_alarm">इस सुबह जागने का अलार्म</string>
+    <string name="bedtime_edit_bed">सोने का समय</string>
+    <string name="bedtime_edit_wake">जागना</string>
+    <string name="bedtime_sleep_for">%1$s की नींद</string>
+    <string name="bedtime_use_default">डिफ़ॉल्ट इस्तेमाल करें</string>
+    <string name="bedtime_reminders">रिमाइंडर</string>
+    <string name="bedtime_reminder_first">पहला रिमाइंडर</string>
+    <string name="bedtime_reminder_second">दूसरा रिमाइंडर</string>
+    <string name="bedtime_before">%1$s पहले</string>
+    <string name="bedtime_off">बंद</string>
+    <string name="bedtime_dnd">परेशान न करें</string>
+    <string name="bedtime_dnd_hint">सोने के समय से जागने के समय तक</string>
+    <string name="bedtime_dnd_no_access">परेशान न करें के लिए ऐक्सेस चाहिए। रिमाइंडर और जागने का अलार्म इसके बिना भी काम करते हैं।</string>
+    <string name="bedtime_dnd_grant">ऐक्सेस दें</string>
+    <string name="bedtime_mode_settings">मोड सेटिंग</string>
+    <string name="bedtime_effects">सोने के समय में डिस्प्ले</string>
+    <string name="bedtime_effect_grayscale">ग्रेस्केल</string>
+    <string name="bedtime_effect_dim">वॉलपेपर को धीमा करें</string>
+    <string name="bedtime_effect_dark">गहरी थीम</string>
+    <string name="bedtime_effect_aod">हमेशा चालू डिस्प्ले बंद</string>
+    <string name="bedtime_alarm">जागने का अलार्म</string>
+    <string name="bedtime_no_wake">जागने का कोई अलार्म तय नहीं है</string>
+    <string name="bedtime_pause">रोकें</string>
+    <string name="bedtime_pause_until">… तक रोकें</string>
+    <string name="bedtime_pause_hint">चुनी गई सुबह तक न रिमाइंडर, न परेशान न करें, न जागने का अलार्म।</string>
+    <string name="bedtime_paused_until">%1$s तक रुका है</string>
+    <string name="bedtime_end_pause">रोकना खत्म करें</string>
+    <string name="bedtime_pause_pick">अलार्म वाली पहली सुबह</string>
 
     <string name="snooze">स्नूज़ करें</string>
     <string name="dismiss">बंद करें</string>
@@ -125,7 +170,7 @@
     <string name="info">जानकारी</string>
     <string name="back">वापस जाएं</string>
     <string name="version">वर्शन %1$s</string>
-    <string name="info_text">अलार्म, टाइमर, स्टॉपवॉच और विश्व घड़ी। न विज्ञापन, न खाता, न इंटरनेट ऐक्सेस।</string>
+    <string name="info_text">अलार्म, टाइमर, स्टॉपवॉच, विश्व घड़ी और नींद का शेड्यूल। न विज्ञापन, न खाता, न इंटरनेट ऐक्सेस।</string>
     <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
     <string name="developed_by">डेवलपर: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/hi/</string>
