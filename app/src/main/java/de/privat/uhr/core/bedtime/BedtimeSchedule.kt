@@ -78,11 +78,16 @@ fun BedtimeConfig.isPaused(evening: LocalDate): Boolean {
     return evening.plusDays(1).isBefore(until)
 }
 
+/** Evenings worth scanning: 10 days from yesterday, moved forward to the end of a long pause. */
+private fun BedtimeConfig.candidateEvenings(now: ZonedDateTime): List<LocalDate> {
+    var first = now.toLocalDate().minusDays(1)
+    pauseUntil?.minusDays(2)?.let { if (it.isAfter(first)) first = it }
+    return (0L..9L).map { first.plusDays(it) }
+}
+
 fun BedtimeConfig.nextWake(now: ZonedDateTime): ZonedDateTime? {
     if (!enabled) return null
-    val today = now.toLocalDate()
-    return (-1L..8L)
-        .map { today.plusDays(it) }
+    return candidateEvenings(now)
         .filter { setting(this, it).alarmOn && !isPaused(it) }
         .map { window(it, now.zone).wakeAt }
         .filter { it.isAfter(now) }
@@ -114,11 +119,12 @@ fun BedtimeConfig.activeNight(now: ZonedDateTime): NightWindow? {
 
 fun BedtimeConfig.nextEvents(now: ZonedDateTime): BedtimeEvents {
     if (!enabled) return BedtimeEvents(null, null, null, null)
-    val today = now.toLocalDate()
     val startedEvening = startedEarlyAt?.let { eveningForStartNow(it) }
-    val nights = (-1L..8L)
-        .map { today.plusDays(it) }
-        .filter { setting(this, it).bedOn && !isPaused(it) && skipped != it && startedEvening != it }
+    val nights = candidateEvenings(now)
+        .filter {
+            setting(this, it).bedOn && !isPaused(it) &&
+                skipped != it && startedEvening != it && endedByHand != it
+        }
         .map { window(it, now.zone) }
 
     fun earliest(times: List<ZonedDateTime>): ZonedDateTime? = times.filter { it.isAfter(now) }.minOrNull()

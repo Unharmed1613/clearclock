@@ -138,4 +138,18 @@ class BedtimeScheduleTest {
         assertFalse(shouldShowReminder(planned, planned + 6 * 60_000))
         assertTrue(shouldShowReminder(planned, planned - 1))
     }
+
+    @Test fun longPauseStillFindsFirstMorningAfter() {
+        val cfg = base.copy(pauseUntil = LocalDate.of(2027, 1, 11))
+        val now = at("2026-12-14T12:00")
+        assertEquals(at("2027-01-11T07:00"), cfg.nextWake(now))
+        assertEquals(at("2027-01-10T23:00"), cfg.nextEvents(now).start)
+    }
+
+    @Test fun endedByHandNightHasNoLaterEvents() {
+        val cfg = base.copy(endedByHand = LocalDate.of(2026, 12, 14))
+        val e = cfg.nextEvents(at("2026-12-14T15:00"))
+        assertEquals(at("2026-12-15T22:00"), e.reminder1)
+        assertEquals(at("2026-12-15T23:00"), e.start)
+    }
 }
