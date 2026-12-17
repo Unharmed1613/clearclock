@@ -10,6 +10,7 @@ import de.privat.uhr.bedtime.AndroidBedtimeEventScheduler
 import de.privat.uhr.bedtime.BedtimeDnd
 import de.privat.uhr.bedtime.BedtimeEngine
 import de.privat.uhr.bedtime.BedtimeRepository
+import de.privat.uhr.bedtime.DataStoreWrittenEffects
 import de.privat.uhr.core.bedtime.nextWake
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
 import de.privat.uhr.stopwatch.StopwatchRepository
@@ -64,7 +65,7 @@ object Graph {
         AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> (bedtime.config.value ?: bedtime.load()).nextWake(now) }) { ZonedDateTime.now() }
     }
     val bedtimeEngine by lazy {
-        BedtimeEngine(bedtime, alarms, BedtimeDnd.create(app, bedtime), AndroidBedtimeEventScheduler(app)) { ZonedDateTime.now() }
+        BedtimeEngine(bedtime, alarms, BedtimeDnd.create(app, bedtime, DataStoreWrittenEffects(prefs)), AndroidBedtimeEventScheduler(app)) { ZonedDateTime.now() }
     }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */
