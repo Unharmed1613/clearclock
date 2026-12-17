@@ -14,6 +14,7 @@ import de.privat.uhr.bedtime.BedtimeEngine
 import de.privat.uhr.bedtime.BedtimeRepository
 import de.privat.uhr.bedtime.BedtimeTileService
 import de.privat.uhr.bedtime.DataStoreWrittenEffects
+import de.privat.uhr.bedtime.MoodRepository
 import de.privat.uhr.core.bedtime.nextWake
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
 import de.privat.uhr.stopwatch.StopwatchRepository
@@ -61,6 +62,8 @@ object Graph {
     val alarmScheduler by lazy { AndroidAlarmScheduler(app) }
     val timer by lazy { TimerRepository(db.timerDao(), AndroidTimerEffects(app)) }
     val bedtime by lazy { BedtimeRepository(db.bedtimeDao()) }
+    /** Mood answers after the bedtime alarm, kept for seven days. */
+    val mood by lazy { MoodRepository(db.moodDao()) { ZonedDateTime.now() } }
     val stopwatch by lazy { StopwatchRepository(app) }
     val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"

@@ -11,5 +11,7 @@ class UhrApp : Application() {
         Graph.init(this)
         Notifications.createChannels(this)
         Graph.scope.launch { Graph.importLegacyTimer() }
+        // Mood answers are kept for seven days only, also when no new answer comes in.
+        Graph.scope.launch { runCatching { Graph.mood.prune() } }
     }
 }
