@@ -185,7 +185,7 @@
     <string name="info">Informacje</string>
     <string name="back">Wstecz</string>
     <string name="version">Wersja %1$s</string>
-    <string name="info_text">Alarmy, minutniki, stoper, zegar światowy i harmonogram snu. Bez reklam, bez konta i bez dostępu do internetu.</string>
+    <string name="info_text">Alarmy, minutniki, stoper, zegar światowy i harmonogram snu ze wschodem słońca, pytaniem o samopoczucie i cyklami snu. Bez reklam, bez konta i bez dostępu do internetu.</string>
     <string name="privacy_policy">Polityka prywatności (po angielsku)</string>
     <string name="developed_by">Twórca: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/pl/</string>

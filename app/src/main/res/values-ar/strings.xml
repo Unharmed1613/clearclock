@@ -195,7 +195,7 @@
     <string name="info">معلومات</string>
     <string name="back">رجوع</string>
     <string name="version">الإصدار %1$s</string>
-    <string name="info_text">منبّهات ومؤقّتات وساعة إيقاف وساعة عالمية وجدول نوم. بلا إعلانات ولا حساب ولا اتصال بالإنترنت.</string>
+    <string name="info_text">منبّهات ومؤقّتات وساعة إيقاف وساعة عالمية وجدول نوم مع شروق الشمس وسؤال عن المزاج ودورات النوم. بلا إعلانات ولا حساب ولا اتصال بالإنترنت.</string>
     <string name="privacy_policy">سياسة الخصوصية (بالإنجليزية)</string>
     <string name="developed_by">تطوير Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/ar/</string>

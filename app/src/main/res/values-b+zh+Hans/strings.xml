@@ -170,7 +170,7 @@
     <string name="info">关于</string>
     <string name="back">返回</string>
     <string name="version">版本 %1$s</string>
-    <string name="info_text">闹钟、计时器、秒表、世界时钟和睡眠时间表。没有广告，无需账号，不访问互联网。</string>
+    <string name="info_text">闹钟、计时器、秒表、世界时钟和带日出、心情询问和睡眠周期的睡眠时间表。没有广告，无需账号，不访问互联网。</string>
     <string name="privacy_policy">隐私权政策（英文）</string>
     <string name="developed_by">开发者：Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/zh-hans/</string>

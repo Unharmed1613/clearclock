@@ -175,7 +175,7 @@
     <string name="info">जानकारी</string>
     <string name="back">वापस जाएं</string>
     <string name="version">वर्शन %1$s</string>
-    <string name="info_text">अलार्म, टाइमर, स्टॉपवॉच, विश्व घड़ी और नींद का शेड्यूल। न विज्ञापन, न खाता, न इंटरनेट ऐक्सेस।</string>
+    <string name="info_text">अलार्म, टाइमर, स्टॉपवॉच, विश्व घड़ी और सूर्योदय, मूड सवाल और नींद चक्रों के साथ नींद का शेड्यूल। न विज्ञापन, न खाता, न इंटरनेट ऐक्सेस।</string>
     <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
     <string name="developed_by">डेवलपर: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/hi/</string>

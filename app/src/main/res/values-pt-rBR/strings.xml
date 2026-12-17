@@ -180,7 +180,7 @@
     <string name="info">Informações</string>
     <string name="back">Voltar</string>
     <string name="version">Versão %1$s</string>
-    <string name="info_text">Alarmes, timers, cronômetro, relógio mundial e programação de sono. Sem anúncios, sem conta e sem acesso à Internet.</string>
+    <string name="info_text">Alarmes, timers, cronômetro, relógio mundial e programação de sono com nascer do sol, pergunta de humor e ciclos de sono. Sem anúncios, sem conta e sem acesso à Internet.</string>
     <string name="privacy_policy">Política de Privacidade (em inglês)</string>
     <string name="developed_by">Desenvolvido por Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/pt-br/</string>

@@ -175,7 +175,7 @@
     <string name="info">Info</string>
     <string name="back">Terug</string>
     <string name="version">Versie %1$s</string>
-    <string name="info_text">Wekkers, timers, een stopwatch, een wereldklok en een slaapschema. Zonder advertenties, zonder account en zonder internettoegang.</string>
+    <string name="info_text">Wekkers, timers, een stopwatch, een wereldklok en een slaapschema met zonsopkomst, stemmingsvraag en slaapcycli. Zonder advertenties, zonder account en zonder internettoegang.</string>
     <string name="privacy_policy">Privacybeleid (Engels)</string>
     <string name="developed_by">Ontwikkeld door Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/nl/</string>
