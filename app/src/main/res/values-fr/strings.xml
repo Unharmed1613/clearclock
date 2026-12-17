@@ -79,7 +79,7 @@
     <string name="today">Aujourd’hui</string>
     <string name="tomorrow">Demain</string>
     <string name="tab_world_clock">Horloge mondiale</string>
-    <string name="nav_world_clock">Horloge mondiale</string>
+    <string name="nav_world_clock">Horloge</string>
     <string name="add_city">Ajouter une ville</string>
     <string name="search_city">Ville ou pays</string>
     <string name="clear_search">Effacer la recherche</string>

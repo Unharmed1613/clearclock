@@ -80,7 +80,7 @@
     <string name="today">Сегодня</string>
     <string name="tomorrow">Завтра</string>
     <string name="tab_world_clock">Мировое время</string>
-    <string name="nav_world_clock">Мировое время</string>
+    <string name="nav_world_clock">Часы</string>
     <string name="add_city">Добавить город</string>
     <string name="search_city">Город или страна</string>
     <string name="clear_search">Очистить поиск</string>
