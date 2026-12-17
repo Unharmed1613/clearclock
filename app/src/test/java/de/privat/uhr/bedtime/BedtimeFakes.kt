@@ -25,7 +25,10 @@ class FakeDnd(var access: Boolean = true) : BedtimeDnd {
     /** Makes the next setActive(true) throw, like a failing system call. */
     var failNextActivation = false
     override fun hasAccess() = access
+    /** Effects of the last setActive call. */
+    var lastEffects: DisplayEffects? = null
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
+        lastEffects = effects
         if (active && failNextActivation) {
             failNextActivation = false
             throw IllegalArgumentException("rule limit reached")

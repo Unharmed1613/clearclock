@@ -7,12 +7,13 @@ import android.content.Intent
 import android.os.Build
 import java.time.ZonedDateTime
 
-/** The four bedtime events; one pending system alarm per kind, keyed by [requestCode]. */
+/** The bedtime events; one pending system alarm per kind, keyed by [requestCode]. */
 enum class BedtimeEvent(val requestCode: Int, val action: String) {
     REMINDER_1(3001, BedtimeReceiver.ACTION_REMINDER_1),
     REMINDER_2(3002, BedtimeReceiver.ACTION_REMINDER_2),
     START(3003, BedtimeReceiver.ACTION_START),
     END(3004, BedtimeReceiver.ACTION_END),
+    SUNRISE(3005, BedtimeReceiver.ACTION_SUNRISE),
 }
 
 interface BedtimeEventScheduler {

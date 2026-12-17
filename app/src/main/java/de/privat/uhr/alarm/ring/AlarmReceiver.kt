@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
+import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.Graph
 import de.privat.uhr.common.Notifications
 import de.privat.uhr.common.launchAsync
@@ -20,6 +21,8 @@ class AlarmReceiver : BroadcastReceiver() {
             }
             ACTION_DISMISS_SNOOZED -> launchAsync {
                 Graph.alarms.dismissSnooze(id)
+                // The bedtime alarm's next sunrise was dropped while it snoozed; plan it again.
+                if (Graph.alarms.get(id)?.kind == AlarmEntity.KIND_BEDTIME) Graph.bedtimeEngine.sync()
                 NotificationManagerCompat.from(context).cancel(Notifications.idSnoozed(id))
             }
         }

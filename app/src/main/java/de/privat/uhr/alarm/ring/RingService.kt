@@ -149,6 +149,12 @@ class RingService : Service() {
             dueAtMillis = dueAt,
         )
         inSession(s) { startRinging(info, a.ringtoneUri?.let(Uri::parse), a.vibrate) }
+        // The next morning's sunrise depends on the moved row; never awaited, ringing does not wait for it.
+        if (a.kind == AlarmEntity.KIND_BEDTIME) syncBedtimeLater()
+    }
+
+    private fun syncBedtimeLater() {
+        Graph.scope.launch { Graph.bedtimeEngine.sync() }
     }
 
     private fun startRinging(info: RingInfo, uri: Uri?, vibrate: Boolean) {
@@ -164,6 +170,8 @@ class RingService : Service() {
 
     private suspend fun snooze(id: Long, s: Int) {
         Graph.alarms.snooze(id)
+        // A snoozing bedtime alarm has no sunrise; the sync drops it (and plans it again once ringing is over).
+        if (Graph.alarms.get(id)?.kind == AlarmEntity.KIND_BEDTIME) syncBedtimeLater()
         Graph.alarms.get(id)?.let { AlarmNotifications.showSnoozed(this, it) }
         inSession(s) { finishRinging() }
     }

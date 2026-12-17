@@ -32,6 +32,8 @@ class AlarmViewModel(
     fun setEnabled(id: Long, enabled: Boolean) = viewModelScope.launch {
         repo.setEnabled(id, enabled)
         clearSnoozeNotice(id)
+        // The bedtime card's switch also decides the sunrise before it.
+        if (repo.get(id)?.kind == AlarmEntity.KIND_BEDTIME) Graph.bedtimeEngine.sync()
     }
 
     /** Speichert und liefert den geplanten Zeitpunkt zurück (für die Snackbar). */

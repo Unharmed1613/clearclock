@@ -4,6 +4,9 @@ import android.util.Log
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.activeNight
+import de.privat.uhr.core.bedtime.effectsNow
+import de.privat.uhr.core.bedtime.sunriseStart
+import de.privat.uhr.core.bedtime.sunriseWake
 import de.privat.uhr.core.bedtime.eveningForStartNow
 import de.privat.uhr.core.bedtime.keepModeRunning
 import de.privat.uhr.core.bedtime.nextEvents
@@ -12,6 +15,7 @@ import de.privat.uhr.core.bedtime.withModeLead
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
 
@@ -80,6 +84,31 @@ class BedtimeEngine(
         syncLocked()
     }
 
+    /**
+     * The sunrise event fired: marks this morning's sunrise as handled (never a second one) and syncs, which ends the
+     * display effects. Returns the wake time it leads to, or null for a stale event (schedule changed meanwhile).
+     */
+    suspend fun beginSunrise(): ZonedDateTime? = lock.withLock {
+        val now = clock()
+        val config = repo.load()
+        val ready = bedtimeAlarmReady(now)
+        val start = config.sunriseStart(ready, now)
+        val wake = config.sunriseWake(ready, now)
+        if (start == null || wake == null || start.isAfter(now.plus(SUNRISE_TOLERANCE))) {
+            syncLocked()
+            return@withLock null
+        }
+        repo.update { it.copy(sunriseHandledWake = wake) }
+        syncLocked()
+        wake
+    }
+
+    /** The bedtime alarm's switch is on and no snooze is running. */
+    private suspend fun bedtimeAlarmReady(now: ZonedDateTime): Boolean {
+        val a = alarms.bedtimeAlarm() ?: return false
+        return a.enabled && (a.snoozedUntil ?: 0L) <= now.toInstant().toEpochMilli()
+    }
+
     /** Ends the running night (tile, tab). The wake-up alarm stays. */
     suspend fun endTonight() = lock.withLock { endRunningNight() }
 
@@ -114,12 +143,16 @@ class BedtimeEngine(
         // The wake-up alarm first: it matters most and must not depend on the mode calls below.
         step("bedtime alarm") { if (config.enabled) alarms.ensureBedtimeAlarm() else alarms.removeBedtimeAlarm() }
 
+        var ready = false
+        step("alarm state") { ready = bedtimeAlarmReady(now) }
+
         step("events") {
             val next = config.nextEvents(now)
             events.set(BedtimeEvent.REMINDER_1, next.reminder1)
             events.set(BedtimeEvent.REMINDER_2, next.reminder2)
             events.setStart(next.start, next.startReminder)
             events.set(BedtimeEvent.END, next.end)
+            events.set(BedtimeEvent.SUNRISE, config.sunriseStart(ready, now))
         }
 
         step("mode") {
@@ -127,7 +160,7 @@ class BedtimeEngine(
                 dnd.remove()
             } else {
                 val active = config.activeNight(now) != null && dnd.hasAccess()
-                dnd.setActive(active, config.effects)
+                dnd.setActive(active, config.effectsNow(ready, now))
             }
         }
         step("tile") { onSynced() }
@@ -145,6 +178,8 @@ class BedtimeEngine(
 
     private companion object {
         const val TAG = "BedtimeEngine"
+        /** A sunrise event this early (or late) is still the planned one. */
+        val SUNRISE_TOLERANCE: Duration = Duration.ofSeconds(60)
     }
 
     /** Skip, early start and hand end belong to one night; forget them once its wake time has passed. */
@@ -154,6 +189,7 @@ class BedtimeEngine(
             skipped = skipped?.takeUnless { over(it) },
             endedByHand = endedByHand?.takeUnless { over(it) },
             startedEarlyAt = startedEarlyAt?.takeUnless { over(eveningForStartNow(it)) },
+            sunriseHandledWake = sunriseHandledWake?.takeIf { now.isBefore(it) },
         )
         if (config.cleared() == config) return config
         return repo.update { it.cleared() }

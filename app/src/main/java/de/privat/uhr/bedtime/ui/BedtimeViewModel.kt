@@ -103,6 +103,8 @@ class BedtimeViewModel(
         val id = alarms.bedtimeAlarm()?.id ?: return@launch
         alarms.setEnabled(id, on)
         AlarmNotifications.cancelSnoozed(Graph.app, id)
+        // The sunrise depends on this switch.
+        engine.sync()
     }
 
     fun setAlarmSound(uri: String?) = viewModelScope.launch { alarms.editBedtimeAlarm { it.copy(ringtoneUri = uri) } }

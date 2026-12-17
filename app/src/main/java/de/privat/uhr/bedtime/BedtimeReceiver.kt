@@ -109,6 +109,7 @@ class BedtimeReceiver : BroadcastReceiver() {
         const val ACTION_REMINDER_2 = "de.privat.uhr.action.BEDTIME_REMINDER_2"
         const val ACTION_START = "de.privat.uhr.action.BEDTIME_START"
         const val ACTION_END = "de.privat.uhr.action.BEDTIME_END"
+        const val ACTION_SUNRISE = "de.privat.uhr.action.BEDTIME_SUNRISE"
         const val ACTION_START_NOW = "de.privat.uhr.action.BEDTIME_START_NOW"
         const val ACTION_SKIP_TONIGHT = "de.privat.uhr.action.BEDTIME_SKIP_TONIGHT"
         /** Epoch millis the event was planned for. */
