@@ -18,21 +18,28 @@ import java.time.ZonedDateTime
 
 /** The two reminders before bed time: stage 1 ("start your routine") and stage 2 ("bedtime in ..."). */
 object BedtimeNotifications {
+    private const val REQUEST_OPEN = 4
+
     @Suppress("MissingPermission")
     fun showReminder(context: Context, stage: Int, bedAt: ZonedDateTime) {
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
+        // The reminder and its buttons belong to this night only: it disappears at bed time.
+        val untilBed = Duration.between(ZonedDateTime.now(), bedAt)
+        if (untilBed <= Duration.ZERO) return
         val text = if (stage == 1) {
             context.getString(R.string.bedtime_reminder_1, formatClockMillis(context, bedAt.toInstant().toEpochMilli()))
         } else {
-            val left = Duration.between(ZonedDateTime.now(), bedAt).coerceAtLeast(Duration.ZERO)
-            context.getString(R.string.bedtime_reminder_2, formatDurationShort(context, left))
+            context.getString(R.string.bedtime_reminder_2, formatDurationShort(context, untilBed))
         }
         val charge = needsCharging(context)
         val body = if (charge) text + "\n" + context.getString(R.string.bedtime_charge_hint) else text
+        // Own request code: 0 (alarm clock info, alarm notifications), 1 (timer alarm clock info), 2 (timer) and
+        // 3 (stopwatch) are taken, and an equal intent with the same code would share and overwrite the tab extra.
         val open = PendingIntent.getActivity(
-            context, 0,
-            Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_BEDTIME),
+            context, REQUEST_OPEN,
+            Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_BEDTIME)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val n = NotificationCompat.Builder(context, Notifications.CH_BEDTIME)
@@ -42,6 +49,7 @@ object BedtimeNotifications {
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(open)
             .setAutoCancel(true)
+            .setTimeoutAfter(untilBed.toMillis())
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .addAction(0, context.getString(R.string.bedtime_start_now), broadcast(context, BedtimeReceiver.ACTION_START_NOW))

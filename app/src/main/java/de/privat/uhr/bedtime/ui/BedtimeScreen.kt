@@ -64,6 +64,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -235,8 +237,8 @@ private fun MasterCard(c: BedtimeConfig, now: ZonedDateTime, onToggle: (Boolean)
     val container by animateColorAsState(if (c.enabled) colors.primaryContainer else colors.surfaceContainer, label = "master")
     val active = c.activeNight(now)
     val paused = c.activePause(now.toLocalDate())
+    // Only the switch toggles: a stray tap on the card (or near "End tonight") must not switch bedtime off.
     Surface(
-        onClick = { onToggle(!c.enabled) },
         shape = RoundedCornerShape(if (c.enabled) 36.dp else 24.dp),
         color = container,
         contentColor = if (c.enabled) colors.onPrimaryContainer else colors.onSurfaceVariant,
@@ -246,13 +248,18 @@ private fun MasterCard(c: BedtimeConfig, now: ZonedDateTime, onToggle: (Boolean)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Bedtime, contentDescription = null, modifier = Modifier.size(28.dp))
                 Spacer(Modifier.width(16.dp))
+                val title = stringResource(R.string.bedtime_schedule)
                 Text(
-                    stringResource(R.string.bedtime_schedule),
+                    title,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = if (c.enabled) FontWeight.Medium else FontWeight.Normal,
                     modifier = Modifier.weight(1f),
                 )
-                Switch(checked = c.enabled, onCheckedChange = onToggle)
+                Switch(
+                    checked = c.enabled,
+                    onCheckedChange = onToggle,
+                    modifier = Modifier.semantics { contentDescription = title },
+                )
             }
             val line = when {
                 !c.enabled -> stringResource(R.string.bedtime_intro)

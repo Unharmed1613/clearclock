@@ -66,8 +66,12 @@ class ZenRuleDnd(
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
         if (!hasAccess()) return
         if (!active) {
-            // Switching off never creates or updates the rule: without a rule there is nothing to switch off.
-            val id = repo.zenRuleId() ?: return
+            // No rule yet (mode just switched on, access just granted): create it inactive, so the system lists it
+            // and "Mode settings" works before the first night. Creating sends no condition, so nothing to switch off.
+            val id = repo.zenRuleId() ?: run {
+                ensureRule(effects)
+                return
+            }
             if (lastSent != false) sendState(id, false)
             return
         }
@@ -100,7 +104,7 @@ class ZenRuleDnd(
 
     /**
      * Returns the rule id; (re)creates the rule if it is missing, e.g. deleted by the user or after a restore.
-     * Null when the rule could not be created. Only called on the way to "active".
+     * Null when the rule could not be created. A new rule is created inactive; only [sendState] switches it on.
      */
     private suspend fun ensureRule(effects: DisplayEffects): String? {
         val id = repo.zenRuleId()

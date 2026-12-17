@@ -51,4 +51,13 @@ class BedtimeMappingTest {
         assertFalse(config.enabled)
         assertNull(config.startedEarlyAt)
     }
+
+    @Test
+    fun corruptMinutesAreClampedInsteadOfThrowing() {
+        val (settings, nights) = BedtimeConfig(enabled = true).toEntities(zenRuleId = null, filterSetByUs = false)
+        val badNights = nights.map { if (it.dayOfWeek == DayOfWeek.MONDAY.value) it.copy(ownBedMinute = -5, ownWakeMinute = 99_999) else it }
+        val config = toConfig(settings.copy(bedMinute = 1440, wakeMinute = -1), badNights, zone)
+        assertEquals(NightTimes(LocalTime.of(23, 59), LocalTime.MIDNIGHT), config.default)
+        assertEquals(NightTimes(LocalTime.MIDNIGHT, LocalTime.of(23, 59)), config.nights.getValue(DayOfWeek.MONDAY).own)
+    }
 }

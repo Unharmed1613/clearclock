@@ -2,10 +2,12 @@ package de.privat.uhr.bedtime
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.util.Log
 import de.privat.uhr.common.Graph
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.TileState
 import de.privat.uhr.core.bedtime.tileState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -20,7 +22,7 @@ class BedtimeTileService : TileService() {
             render(config)
         } else {
             // Never block the main thread: draw the tile once the config is loaded.
-            Graph.scope.launch {
+            launchSafely {
                 Graph.bedtime.load()
                 renderFresh()
             }
@@ -28,15 +30,26 @@ class BedtimeTileService : TileService() {
     }
 
     override fun onClick() {
-        Graph.scope.launch {
+        launchSafely {
             val config = Graph.bedtime.config.value ?: Graph.bedtime.load()
-            if (config.tileState(ZonedDateTime.now()) == TileState.ACTIVE) {
-                Graph.bedtimeEngine.endTonight()
-            } else {
-                Graph.bedtimeEngine.startNow()
+            when (config.tileState(ZonedDateTime.now())) {
+                TileState.ACTIVE -> Graph.bedtimeEngine.endTonight()
+                TileState.INACTIVE -> Graph.bedtimeEngine.startNow()
+                TileState.UNAVAILABLE -> Unit
             }
             // requestListeningState does not re-run onStartListening while the shade is open.
             renderFresh()
+        }
+    }
+
+    /** A failing load or engine call is logged; it must not crash the process from the shared scope. */
+    private fun launchSafely(block: suspend () -> Unit) = Graph.scope.launch {
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "bedtime tile action failed", e)
         }
     }
 
@@ -52,5 +65,9 @@ class BedtimeTileService : TileService() {
             TileState.UNAVAILABLE -> Tile.STATE_UNAVAILABLE
         }
         tile.updateTile()
+    }
+
+    private companion object {
+        const val TAG = "BedtimeTileService"
     }
 }

@@ -25,6 +25,11 @@ class BedtimeTileStateTest {
         assertEquals(TileState.UNAVAILABLE, base.copy(enabled = false).tileState(at("2026-12-14T23:30")))
     }
 
+    @Test fun dndOffIsUnavailable() {
+        assertEquals(TileState.UNAVAILABLE, base.copy(dnd = false).tileState(at("2026-12-14T23:30")))
+        assertEquals(TileState.UNAVAILABLE, base.copy(dnd = false).tileState(at("2026-12-14T20:00")))
+    }
+
     @Test fun pausedNightIsUnavailable() {
         val paused = base.copy(pauseUntil = LocalDate.of(2026, 12, 20))
         assertEquals(TileState.UNAVAILABLE, paused.tileState(at("2026-12-14T20:00")))

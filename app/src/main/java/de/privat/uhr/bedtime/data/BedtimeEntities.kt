@@ -46,7 +46,8 @@ data class BedtimeNightEntity(
 )
 
 private fun LocalTime.minuteOfDay(): Int = hour * 60 + minute
-private fun minuteToTime(minute: Int): LocalTime = LocalTime.of(minute / 60, minute % 60)
+/** A corrupt stored minute is clamped instead of throwing, so loading the config (and ringing) never fails on it. */
+private fun minuteToTime(minute: Int): LocalTime = minute.coerceIn(0, 1439).let { LocalTime.of(it / 60, it % 60) }
 
 fun toConfig(s: BedtimeSettingsEntity?, nights: List<BedtimeNightEntity>, zone: ZoneId): BedtimeConfig {
     if (s == null) return BedtimeConfig()

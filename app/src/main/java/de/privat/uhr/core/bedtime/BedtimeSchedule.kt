@@ -145,9 +145,9 @@ fun shouldShowReminder(plannedMillis: Long, nowMillis: Long): Boolean =
 
 enum class TileState { ACTIVE, INACTIVE, UNAVAILABLE }
 
-/** State of the Quick Settings tile: unavailable when off or when tonight is paused. */
+/** State of the Quick Settings tile: unavailable when off, without the mode, or when tonight is paused. */
 fun BedtimeConfig.tileState(now: ZonedDateTime): TileState = when {
-    !enabled || isPaused(eveningForStartNow(now)) -> TileState.UNAVAILABLE
+    !enabled || !dnd || isPaused(eveningForStartNow(now)) -> TileState.UNAVAILABLE
     activeNight(now) != null -> TileState.ACTIVE
     else -> TileState.INACTIVE
 }

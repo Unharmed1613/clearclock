@@ -19,10 +19,18 @@ class BedtimeReceiver : BroadcastReceiver() {
         when (intent.action) {
             ACTION_REMINDER_1, ACTION_REMINDER_2 -> launchSafely {
                 val stage = if (intent.action == ACTION_REMINDER_1) 1 else 2
-                showReminder(context, stage, intent.getLongExtra(EXTRA_PLANNED_AT, 0L))
+                try {
+                    showReminder(context, stage, intent.getLongExtra(EXTRA_PLANNED_AT, 0L))
+                } finally {
+                    // The next events must be planned even when the reminder could not be shown.
+                    Graph.bedtimeEngine.sync()
+                }
+            }
+            ACTION_START, ACTION_END -> launchSafely {
+                // At bed time and at wake the reminder is stale; its buttons must not act on another night.
+                BedtimeNotifications.cancel(context)
                 Graph.bedtimeEngine.sync()
             }
-            ACTION_START, ACTION_END -> launchSafely { Graph.bedtimeEngine.sync() }
             ACTION_START_NOW -> launchSafely {
                 BedtimeNotifications.cancel(context)
                 Graph.bedtimeEngine.startNow()

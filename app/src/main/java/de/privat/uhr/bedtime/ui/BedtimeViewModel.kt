@@ -1,5 +1,6 @@
 package de.privat.uhr.bedtime.ui
 
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.privat.uhr.alarm.data.AlarmEntity
@@ -40,7 +41,7 @@ class BedtimeViewModel(
     private val _dndAccess = MutableStateFlow(dnd.hasAccess())
     val dndAccess: StateFlow<Boolean> = _dndAccess
 
-    /** Id of the zen rule, once the mode has been on at least once. */
+    /** Id of the zen rule; it exists once bedtime and its mode are on and access is granted. */
     private val _ruleId = MutableStateFlow<String?>(null)
     val ruleId: StateFlow<String?> = _ruleId
 
@@ -49,10 +50,16 @@ class BedtimeViewModel(
         refresh()
     }
 
-    /** Access is granted in the system settings, and the rule appears when the mode first comes on: re-read both. */
+    /** Access is granted in the system settings, and the sync then creates the rule: re-read both. */
     fun refresh() {
-        _dndAccess.value = dnd.hasAccess()
-        viewModelScope.launch { _ruleId.value = repo.zenRuleId() }
+        val access = dnd.hasAccess()
+        _dndAccess.value = access
+        viewModelScope.launch {
+            // Back from granting access: sync now (idempotent) so the rule and "Mode settings" show up at once.
+            val modeOn = repo.config.value?.let { it.enabled && it.dnd } == true
+            if (access && modeOn && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && repo.zenRuleId() == null) engine.sync()
+            _ruleId.value = repo.zenRuleId()
+        }
     }
 
     private fun change(block: (BedtimeConfig) -> BedtimeConfig) = viewModelScope.launch {
