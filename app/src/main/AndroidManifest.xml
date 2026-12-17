@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Bedtime: the app's own Do Not Disturb mode (the user grants access in the system settings). -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <queries>
         <package android:name="com.miui.securitycenter" />
@@ -56,6 +58,16 @@
         <receiver android:name=".alarm.ring.AlarmReceiver" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".timer.TimerReceiver" android:exported="false" android:directBootAware="true" />
         <receiver android:name=".stopwatch.StopwatchReceiver" android:exported="false" />
+        <!--
+            Not exported: our own events and actions come as explicit PendingIntents. The zen rule status
+            (Android 15+) is a protected broadcast the system sends to the rule's owner package from the system
+            uid, which the exported check lets through, so no other app can trigger start/skip here.
+        -->
+        <receiver android:name=".bedtime.BedtimeReceiver" android:exported="false" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.app.action.AUTOMATIC_ZEN_RULE_STATUS_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <receiver android:name=".alarm.schedule.BootReceiver" android:exported="true" android:directBootAware="true">
             <intent-filter>

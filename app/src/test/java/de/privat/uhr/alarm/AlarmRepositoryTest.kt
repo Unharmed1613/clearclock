@@ -1,9 +1,12 @@
 package de.privat.uhr.alarm
 
+import de.privat.uhr.alarm.data.AlarmDao
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.alarm.schedule.RescheduleAll
+import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -224,5 +227,29 @@ class AlarmRepositoryTest {
         assertEquals(wakeMs(wake!!), bedtimeRepo.triggerFor(dao.get(id)!!))
         bedtimeRepo.snooze(id)
         assertEquals(dao.get(id)!!.snoozedUntil, bedtimeRepo.triggerFor(dao.get(id)!!))
+    }
+
+    @Test fun concurrentEnsureCreatesOneBedtimeRow() = runTest {
+        // A DAO that suspends between reading and writing, like Room does, so the two callers interleave.
+        val yielding = object : AlarmDao by dao {
+            override suspend fun getAll() = dao.getAll().also { yield() }
+        }
+        val r = AlarmRepository(yielding, scheduler, bedtimeWake = { wake }) { now }
+        val a = async { r.ensureBedtimeAlarm() }
+        val b = async { r.ensureBedtimeAlarm() }
+        assertEquals(a.await(), b.await())
+        assertEquals(1, dao.getAll().count { it.kind == AlarmEntity.KIND_BEDTIME })
+    }
+
+    @Test fun refreshLeavesABedtimeAlarmThatIsGoingOff() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        now = wake!!.plusSeconds(1)
+        wake = ZonedDateTime.of(2026, 12, 9, 7, 0, 0, 0, zone)
+        bedtimeRepo.refreshBedtimeAlarm()
+        bedtimeRepo.ensureBedtimeAlarm()
+        assertEquals(wakeMs(ZonedDateTime.of(2026, 12, 8, 7, 0, 0, 0, zone)), scheduler.scheduled[id])
+        // The ring path still moves it on.
+        bedtimeRepo.onRang(id)
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
     }
 }

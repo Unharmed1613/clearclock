@@ -2,6 +2,8 @@
 <resources>
     <string name="tab_alarm">Wecker</string>
     <string name="tab_bedtime">Schlafenszeit</string>
+    <string name="bedtime_rule_name">Schlafenszeit (clearclock)</string>
+    <string name="bedtime_condition_summary">Schlafenszeit ist an</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stoppuhr</string>
 

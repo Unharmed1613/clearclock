@@ -49,7 +49,7 @@ class RescheduleAll(
     }
 }
 
-/** Runs [RescheduleAll] with the real alarms and notifications. */
+/** Runs [RescheduleAll] with the real alarms and notifications, then syncs bedtime. */
 suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) {
     // The bedtime wake-up time comes from the bedtime config, so load it before anything is scheduled.
     Graph.bedtime.load()
@@ -60,4 +60,6 @@ suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) {
         onMissed = { a -> AlarmNotifications.showMissed(context, a) },
         whileAppOpens = whileAppOpens,
     )()
+    // Mode state, bedtime events and the bedtime alarm row; after RescheduleAll so a missed ring is handled first.
+    Graph.bedtimeEngine.sync()
 }

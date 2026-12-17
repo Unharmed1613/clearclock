@@ -3,6 +3,8 @@ package de.privat.uhr.alarm.data
 import de.privat.uhr.alarm.schedule.AlarmScheduler
 import de.privat.uhr.core.alarm.nextTrigger
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.ZonedDateTime
 
 /** Einzige Stelle, die Wecker speichert UND beim AlarmManager plant – beides bleibt so konsistent. */
@@ -37,25 +39,39 @@ class AlarmRepository(
 
     suspend fun bedtimeAlarm(): AlarmEntity? = dao.getAll().firstOrNull { it.kind == AlarmEntity.KIND_BEDTIME }
 
+    /** Serialises create and remove of the bedtime row, so concurrent syncs never leave two rows. */
+    private val bedtimeLock = Mutex()
+
     /** Creates the bedtime alarm row if missing and applies it. Returns its id. */
-    suspend fun ensureBedtimeAlarm(): Long {
+    suspend fun ensureBedtimeAlarm(): Long = bedtimeLock.withLock {
         val existing = bedtimeAlarm()
         if (existing != null) {
-            apply(existing)
+            applyUnlessGoingOff(existing)
             return existing.id
         }
-        return upsert(AlarmEntity(hour = 0, minute = 0, label = "", enabled = true, kind = AlarmEntity.KIND_BEDTIME))
+        upsert(AlarmEntity(hour = 0, minute = 0, label = "", enabled = true, kind = AlarmEntity.KIND_BEDTIME))
     }
 
     /** Re-applies the bedtime row after a schedule change; a running snooze stays. */
-    suspend fun refreshBedtimeAlarm() {
-        bedtimeAlarm()?.let { apply(it) }
+    suspend fun refreshBedtimeAlarm() = bedtimeLock.withLock {
+        bedtimeAlarm()?.let { applyUnlessGoingOff(it) }
     }
 
-    suspend fun removeBedtimeAlarm() {
-        val a = bedtimeAlarm() ?: return
+    suspend fun removeBedtimeAlarm() = bedtimeLock.withLock {
+        val a = bedtimeAlarm() ?: return@withLock
         scheduler.cancel(a.id)
         dao.delete(a.id)
+    }
+
+    /**
+     * A row whose scheduled time is due (or seconds away) is left alone: it is ringing, about to ring, or
+     * RescheduleAll has just asked it to ring late. Applying it now would move it to the next night and lose
+     * this ring. The ring path (onRang) moves it on afterwards.
+     */
+    private suspend fun applyUnlessGoingOff(a: AlarmEntity) {
+        val last = a.lastScheduledAt
+        if (a.enabled && last != null && last <= clock().toInstant().toEpochMilli() + ABOUT_TO_GO_OFF_MS) return
+        apply(a)
     }
 
     suspend fun upsert(alarm: AlarmEntity): Long {
@@ -108,4 +124,8 @@ class AlarmRepository(
     }
 
     fun now(): ZonedDateTime = clock()
+
+    private companion object {
+        const val ABOUT_TO_GO_OFF_MS = 5_000L
+    }
 }

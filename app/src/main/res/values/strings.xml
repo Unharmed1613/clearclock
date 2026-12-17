@@ -3,6 +3,8 @@
     <string name="app_name" translatable="false">clearclock</string>
     <string name="tab_alarm">Alarm</string>
     <string name="tab_bedtime">Bedtime</string>
+    <string name="bedtime_rule_name">Bedtime (clearclock)</string>
+    <string name="bedtime_condition_summary">Bedtime is on</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stopwatch</string>
 
