@@ -64,13 +64,15 @@ class AlarmRepository(
     }
 
     /**
-     * A row whose scheduled time is due (or seconds away) is left alone: it is ringing, about to ring, or
-     * RescheduleAll has just asked it to ring late. Applying it now would move it to the next night and lose
-     * this ring. The ring path (onRang) moves it on afterwards.
+     * Leaves an enabled row alone while its scheduled time lies within [now − 30 min, now + 5 s], the missed-ring
+     * window of decideMissed: it is ringing, about to ring, or RescheduleAll has just asked it to ring late, and
+     * applying it now would move it to the next night and lose this ring (onRang moves it on afterwards).
+     * Outside that window the row is applied normally, so a stale row heals on the next sync.
      */
     private suspend fun applyUnlessGoingOff(a: AlarmEntity) {
         val last = a.lastScheduledAt
-        if (a.enabled && last != null && last <= clock().toInstant().toEpochMilli() + ABOUT_TO_GO_OFF_MS) return
+        val nowMs = clock().toInstant().toEpochMilli()
+        if (a.enabled && last != null && last - nowMs in -MISSED_RING_WINDOW_MS..ABOUT_TO_GO_OFF_MS) return
         apply(a)
     }
 
@@ -127,5 +129,7 @@ class AlarmRepository(
 
     private companion object {
         const val ABOUT_TO_GO_OFF_MS = 5_000L
+        /** Same 30 minutes as decideMissed's grace period. */
+        const val MISSED_RING_WINDOW_MS = 30 * 60_000L
     }
 }

@@ -5,21 +5,23 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import de.privat.uhr.common.Graph
 import de.privat.uhr.common.launchAsync
+import kotlinx.coroutines.CancellationException
 
 /** Bedtime events from the AlarmManager, reminder actions, and the system's report on our zen rule. */
 class BedtimeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            ACTION_REMINDER_1, ACTION_REMINDER_2 -> launchAsync {
+            ACTION_REMINDER_1, ACTION_REMINDER_2 -> launchSafely {
                 val stage = if (intent.action == ACTION_REMINDER_1) 1 else 2
                 showReminder(context, stage, intent.getLongExtra(EXTRA_PLANNED_AT, 0L))
                 Graph.bedtimeEngine.sync()
             }
-            ACTION_START, ACTION_END -> launchAsync { Graph.bedtimeEngine.sync() }
-            ACTION_START_NOW -> launchAsync { Graph.bedtimeEngine.startNow() }
-            ACTION_SKIP_TONIGHT -> launchAsync { Graph.bedtimeEngine.skipTonight() }
+            ACTION_START, ACTION_END -> launchSafely { Graph.bedtimeEngine.sync() }
+            ACTION_START_NOW -> launchSafely { Graph.bedtimeEngine.startNow() }
+            ACTION_SKIP_TONIGHT -> launchSafely { Graph.bedtimeEngine.skipTonight() }
             NotificationManager.ACTION_AUTOMATIC_ZEN_RULE_STATUS_CHANGED -> onRuleStatus(intent)
         }
     }
@@ -33,9 +35,20 @@ class BedtimeReceiver : BroadcastReceiver() {
         )
         if (status != NotificationManager.AUTOMATIC_RULE_STATUS_DEACTIVATED) return
         val ruleId = intent.getStringExtra(NotificationManager.EXTRA_AUTOMATIC_ZEN_RULE_ID)
-        launchAsync {
+        launchSafely {
             // onEndedByUser ignores a deactivation outside a running night (e.g. our own switch-off at wake).
             if (ruleId != null && ruleId == Graph.bedtime.zenRuleId()) Graph.bedtimeEngine.onEndedByUser()
+        }
+    }
+
+    /** Like launchAsync, but an error is logged instead of crashing the process (sync itself never throws). */
+    private fun launchSafely(block: suspend () -> Unit) = launchAsync {
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "bedtime action failed", e)
         }
     }
 
@@ -53,5 +66,6 @@ class BedtimeReceiver : BroadcastReceiver() {
         const val ACTION_SKIP_TONIGHT = "de.privat.uhr.action.BEDTIME_SKIP_TONIGHT"
         /** Epoch millis the event was planned for. */
         const val EXTRA_PLANNED_AT = "planned_at"
+        private const val TAG = "BedtimeReceiver"
     }
 }

@@ -252,4 +252,23 @@ class AlarmRepositoryTest {
         bedtimeRepo.onRang(id)
         assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
     }
+
+    @Test fun refreshReappliesAStaleBedtimeRow() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        // Two hours after the scheduled wake: outside the missed-ring window, so it is moved to the next wake.
+        now = wake!!.plusHours(2)
+        wake = ZonedDateTime.of(2026, 12, 9, 7, 0, 0, 0, zone)
+        bedtimeRepo.refreshBedtimeAlarm()
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
+        assertEquals(wakeMs(wake!!), dao.get(id)!!.lastScheduledAt)
+    }
+
+    @Test fun refreshLeavesABedtimeRowDueInThreeSeconds() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        val due = wake!!
+        now = due.minusSeconds(3)
+        wake = ZonedDateTime.of(2026, 12, 9, 7, 0, 0, 0, zone)
+        bedtimeRepo.refreshBedtimeAlarm()
+        assertEquals(wakeMs(due), scheduler.scheduled[id])
+    }
 }

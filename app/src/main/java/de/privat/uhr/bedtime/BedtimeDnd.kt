@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import android.service.notification.Condition
 import android.service.notification.ZenDeviceEffects
 import android.service.notification.ZenPolicy
@@ -48,47 +49,92 @@ class ZenRuleDnd(private val context: Context, private val repo: BedtimeReposito
     /** Last state sent in this process; null = unknown (sent again, which the system treats as a no-op). */
     private var lastSent: Boolean? = null
 
+    /**
+     * Effects of our config last written to the rule in this process. Null = not known yet: the first sync of a
+     * process adopts the config's effects without writing (the rule got them when it was created or last changed).
+     * Effects are changed in the tab, after the app start's sync, so a real change always finds this set.
+     * We never compare with the system's copy: it keeps the user's own edits and may store "all off" as null.
+     */
+    private var writtenEffects: DisplayEffects? = null
+
     override fun hasAccess(): Boolean = nm.isNotificationPolicyAccessGranted
 
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
         if (!hasAccess()) return
-        try {
-            val id = ensureRule(effects)
-            if (lastSent == active) return
-            nm.setAutomaticZenRuleState(id, condition(active))
-            lastSent = active
-        } catch (e: SecurityException) {
-            // Access revoked between the check and the call; the system removes our rules then anyway.
-            lastSent = null
+        if (!active) {
+            // Switching off never creates or updates the rule: without a rule there is nothing to switch off.
+            val id = repo.zenRuleId() ?: return
+            if (lastSent != false) sendState(id, false)
+            return
         }
+        val id = ensureRule(effects) ?: return
+        if (lastSent != true) sendState(id, true)
     }
 
     override suspend fun remove() {
         val id = repo.zenRuleId() ?: return
         try {
             if (hasAccess()) nm.removeAutomaticZenRule(id)
-        } catch (_: SecurityException) {
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "removing the zen rule failed", e)
         }
         repo.setZenRuleId(null)
         lastSent = null
+        writtenEffects = null
     }
 
-    /** Returns the rule id; (re)creates the rule if it is missing, e.g. deleted by the user or after a restore. */
-    private suspend fun ensureRule(effects: DisplayEffects): String {
-        val id = repo.zenRuleId()
-        val rule = id?.let { nm.getAutomaticZenRule(it) }
-        if (id != null && rule != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                val wanted = deviceEffects(effects)
-                // Fields the user changed in the Modes screen are kept by the system, whatever we send.
-                if (rule.deviceEffects != wanted) nm.updateAutomaticZenRule(id, rule.apply { deviceEffects = wanted })
-            }
-            return id
+    private fun sendState(id: String, active: Boolean) {
+        try {
+            nm.setAutomaticZenRuleState(id, condition(active))
+            lastSent = active
+        } catch (e: RuntimeException) {
+            // E.g. access revoked between the check and the call; the system removes our rules then anyway.
+            Log.w(TAG, "setting the zen rule state failed", e)
+            lastSent = null
         }
-        val newId = nm.addAutomaticZenRule(buildRule(effects))
-        repo.setZenRuleId(newId)
-        lastSent = null
-        return newId
+    }
+
+    /**
+     * Returns the rule id; (re)creates the rule if it is missing, e.g. deleted by the user or after a restore.
+     * Null when the rule could not be created.
+     */
+    private suspend fun ensureRule(effects: DisplayEffects): String? {
+        val id = repo.zenRuleId()
+        try {
+            if (id != null && nm.getAutomaticZenRule(id) != null) {
+                updateEffects(id, effects)
+                return id
+            }
+            val newId = nm.addAutomaticZenRule(buildRule(effects))
+            repo.setZenRuleId(newId)
+            lastSent = null
+            writtenEffects = effects
+            return newId
+        } catch (e: RuntimeException) {
+            // E.g. the system's limit of rules per app; the mode then simply does not come on.
+            Log.w(TAG, "creating the zen rule failed", e)
+            return null
+        }
+    }
+
+    /** Writes the device effects only when our config changed them since we last wrote them. */
+    private fun updateEffects(id: String, effects: DisplayEffects) {
+        val written = writtenEffects
+        if (written == null) {
+            writtenEffects = effects
+            return
+        }
+        if (written == effects) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            try {
+                val rule = nm.getAutomaticZenRule(id) ?: return
+                nm.updateAutomaticZenRule(id, rule.apply { deviceEffects = deviceEffects(effects) })
+            } catch (e: RuntimeException) {
+                Log.w(TAG, "updating the zen rule's effects failed", e)
+                return
+            }
+        }
+        writtenEffects = effects
     }
 
     private fun buildRule(effects: DisplayEffects): AutomaticZenRule {
@@ -127,6 +173,10 @@ class ZenRuleDnd(private val context: Context, private val repo: BedtimeReposito
             Condition(conditionId, summary, state)
         }
     }
+
+    private companion object {
+        const val TAG = "ZenRuleDnd"
+    }
 }
 
 /**
@@ -148,7 +198,8 @@ class FilterDnd(context: Context, private val repo: BedtimeRepository) : Bedtime
                 nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY)
                 repo.setFilterSetByUs(true)
             }
-        } catch (_: SecurityException) {
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "switching the interruption filter failed", e)
         }
     }
 
@@ -156,7 +207,8 @@ class FilterDnd(context: Context, private val repo: BedtimeRepository) : Bedtime
         if (!hasAccess()) return
         try {
             switchOff()
-        } catch (_: SecurityException) {
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "switching the interruption filter failed", e)
         }
     }
 
@@ -166,5 +218,9 @@ class FilterDnd(context: Context, private val repo: BedtimeRepository) : Bedtime
             nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
         }
         repo.setFilterSetByUs(false)
+    }
+
+    private companion object {
+        const val TAG = "FilterDnd"
     }
 }

@@ -184,4 +184,16 @@ class BedtimeEngineTest {
         engine.sync()
         assertEquals(ms(now) + 2_000, scheduler.scheduled[id])
     }
+
+    @Test fun aFailingModeCallNeitherEscapesNorCostsTheAlarm() = runTest {
+        enable()
+        dnd.failNextActivation = true
+        now = at(18, 1, 0)
+        engine.sync()
+        assertEquals(ms(at(18, 7, 0)), scheduler.scheduled[alarms.bedtimeAlarm()!!.id])
+        assertEquals(at(18, 7, 0), events.at[BedtimeEvent.END])
+        now = at(18, 7, 30)
+        engine.sync()
+        assertEquals("setActive(false)", lastSetActive())
+    }
 }

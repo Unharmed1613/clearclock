@@ -22,8 +22,16 @@ class FakeBedtimeDao : BedtimeDao {
 /** Records every call in order. */
 class FakeDnd(var access: Boolean = true) : BedtimeDnd {
     val calls = mutableListOf<String>()
+    /** Makes the next setActive(true) throw, like a failing system call. */
+    var failNextActivation = false
     override fun hasAccess() = access
-    override suspend fun setActive(active: Boolean, effects: DisplayEffects) { calls += "setActive($active)" }
+    override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
+        if (active && failNextActivation) {
+            failNextActivation = false
+            throw IllegalArgumentException("rule limit reached")
+        }
+        calls += "setActive($active)"
+    }
     override suspend fun remove() { calls += "remove" }
 }
 

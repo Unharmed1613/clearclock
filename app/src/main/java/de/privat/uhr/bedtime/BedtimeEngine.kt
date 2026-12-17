@@ -1,11 +1,13 @@
 package de.privat.uhr.bedtime
 
+import android.util.Log
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.activeNight
 import de.privat.uhr.core.bedtime.eveningForStartNow
 import de.privat.uhr.core.bedtime.nextEvents
 import de.privat.uhr.core.bedtime.window
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
@@ -82,26 +84,57 @@ class BedtimeEngine(
         syncLocked()
     }
 
+    /**
+     * Each step runs on its own: an error in one (a failing system call, a full rule list) is logged and never
+     * escapes to the caller (boot, app start, receivers), and never stops the steps after it.
+     */
     private suspend fun syncLocked() {
         val now = clock()
-        val config = clearFinishedNights(repo.load(), now)
+        val loaded = try {
+            repo.load()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "bedtime sync: loading the config failed", e)
+            return
+        }
+        var config = loaded
+        step("clearing finished nights") { config = clearFinishedNights(loaded, now) }
 
         // The wake-up alarm first: it matters most and must not depend on the mode calls below.
-        if (config.enabled) alarms.ensureBedtimeAlarm() else alarms.removeBedtimeAlarm()
+        step("bedtime alarm") { if (config.enabled) alarms.ensureBedtimeAlarm() else alarms.removeBedtimeAlarm() }
 
-        val next = config.nextEvents(now)
-        events.set(BedtimeEvent.REMINDER_1, next.reminder1)
-        events.set(BedtimeEvent.REMINDER_2, next.reminder2)
-        events.set(BedtimeEvent.START, next.start)
-        events.set(BedtimeEvent.END, next.end)
-
-        if (!config.enabled || !config.dnd) {
-            dnd.remove()
-        } else {
-            val active = config.activeNight(now) != null && dnd.hasAccess()
-            dnd.setActive(active, config.effects)
+        step("events") {
+            val next = config.nextEvents(now)
+            events.set(BedtimeEvent.REMINDER_1, next.reminder1)
+            events.set(BedtimeEvent.REMINDER_2, next.reminder2)
+            events.set(BedtimeEvent.START, next.start)
+            events.set(BedtimeEvent.END, next.end)
         }
-        onSynced()
+
+        step("mode") {
+            if (!config.enabled || !config.dnd) {
+                dnd.remove()
+            } else {
+                val active = config.activeNight(now) != null && dnd.hasAccess()
+                dnd.setActive(active, config.effects)
+            }
+        }
+        step("tile") { onSynced() }
+    }
+
+    private inline fun step(name: String, block: () -> Unit) {
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "bedtime sync: $name failed", e)
+        }
+    }
+
+    private companion object {
+        const val TAG = "BedtimeEngine"
     }
 
     /** Skip, early start and hand end belong to one night; forget them once its wake time has passed. */
