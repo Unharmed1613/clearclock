@@ -112,8 +112,14 @@ class BedtimeEngine(
     /** Ends the running night (tile, tab). The wake-up alarm stays. */
     suspend fun endTonight() = lock.withLock { endRunningNight() }
 
-    /** The user switched the mode off in the system (status bar, settings): keep it off until wake. */
-    suspend fun onEndedByUser() = lock.withLock { endRunningNight() }
+    /**
+     * The system reported the mode as switched off (status bar, settings): keep it off until wake. Android 17 also
+     * reports our own rule update this way; we switch the mode back on under the same lock, so a mode the system still
+     * reports as on was not ended by the user.
+     */
+    suspend fun onEndedByUser() = lock.withLock {
+        if (dnd.isOn()) syncLocked() else endRunningNight()
+    }
 
     private suspend fun endRunningNight() {
         val now = clock()

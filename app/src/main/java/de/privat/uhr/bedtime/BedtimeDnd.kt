@@ -20,6 +20,9 @@ interface BedtimeDnd {
     /** Do Not Disturb access granted in the system settings. */
     fun hasAccess(): Boolean
 
+    /** The system reports the mode as on right now (Android 15+); false when unknown. */
+    suspend fun isOn(): Boolean
+
     /** Idempotent; only talks to the system when something changes. Without access it does nothing. */
     suspend fun setActive(active: Boolean, effects: DisplayEffects)
 
@@ -61,6 +64,17 @@ class ZenRuleDnd(
     private val effectsWriter = EffectsWriter(writtenEffects)
 
     override fun hasAccess(): Boolean = nm.isNotificationPolicyAccessGranted
+
+    override suspend fun isOn(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM || !hasAccess()) return false
+        val id = repo.zenRuleId() ?: return false
+        return try {
+            nm.getAutomaticZenRuleState(id) == Condition.STATE_TRUE
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "reading the zen rule state failed", e)
+            false
+        }
+    }
 
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
         if (!hasAccess()) return
@@ -194,6 +208,9 @@ class FilterDnd(context: Context, private val repo: BedtimeRepository) : Bedtime
     private val nm = context.getSystemService(NotificationManager::class.java)
 
     override fun hasAccess(): Boolean = nm.isNotificationPolicyAccessGranted
+
+    /** Only used for the Android 15+ status broadcast, which these versions never send. */
+    override suspend fun isOn(): Boolean = false
 
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
         if (!hasAccess()) return

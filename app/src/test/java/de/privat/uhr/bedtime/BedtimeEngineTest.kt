@@ -155,6 +155,17 @@ class BedtimeEngineTest {
         assertEquals(ms(at(18, 7, 0)), scheduler.scheduled[alarms.bedtimeAlarm()!!.id])
     }
 
+    @Test fun deactivationWhileTheModeIsOnIsNotAUserEnd() = runTest {
+        enable()
+        now = at(17, 23, 30)
+        engine.sync()
+        // Android 17 reports our own rule update as a deactivation; by then the mode is already back on.
+        dnd.systemOn = true
+        engine.onEndedByUser()
+        assertNull(repo.load().endedByHand)
+        assertEquals("setActive(true)", lastSetActive())
+    }
+
     @Test fun userEndOutsideANightChangesNothing() = runTest {
         enable()
         now = at(18, 7, 0)

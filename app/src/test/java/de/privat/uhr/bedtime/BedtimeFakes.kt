@@ -25,6 +25,9 @@ class FakeDnd(var access: Boolean = true) : BedtimeDnd {
     /** Makes the next setActive(true) throw, like a failing system call. */
     var failNextActivation = false
     override fun hasAccess() = access
+    /** What the system reports for the mode right now. */
+    var systemOn = false
+    override suspend fun isOn() = systemOn
     /** Effects of the last setActive call. */
     var lastEffects: DisplayEffects? = null
     override suspend fun setActive(active: Boolean, effects: DisplayEffects) {
