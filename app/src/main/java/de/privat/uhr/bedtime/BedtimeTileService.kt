@@ -6,10 +6,12 @@ import de.privat.uhr.common.Graph
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.TileState
 import de.privat.uhr.core.bedtime.tileState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 
-/** Quick Settings tile: starts or ends tonight's bedtime mode. The engine refreshes it after every sync. */
+/** Quick Settings tile: starts or ends tonight's bedtime mode. It redraws itself after a tap and after every load. */
 class BedtimeTileService : TileService() {
 
     override fun onStartListening() {
@@ -17,23 +19,29 @@ class BedtimeTileService : TileService() {
         if (config != null) {
             render(config)
         } else {
-            // Never block the main thread: show the tile once the config is loaded.
+            // Never block the main thread: draw the tile once the config is loaded.
             Graph.scope.launch {
                 Graph.bedtime.load()
-                try {
-                    requestListeningState(applicationContext, android.content.ComponentName(applicationContext, BedtimeTileService::class.java))
-                } catch (_: Exception) {
-                }
+                renderFresh()
             }
         }
     }
 
     override fun onClick() {
-        val config = Graph.bedtime.config.value ?: return
-        val active = config.tileState(ZonedDateTime.now()) == TileState.ACTIVE
         Graph.scope.launch {
-            if (active) Graph.bedtimeEngine.endTonight() else Graph.bedtimeEngine.startNow()
+            val config = Graph.bedtime.config.value ?: Graph.bedtime.load()
+            if (config.tileState(ZonedDateTime.now()) == TileState.ACTIVE) {
+                Graph.bedtimeEngine.endTonight()
+            } else {
+                Graph.bedtimeEngine.startNow()
+            }
+            // requestListeningState does not re-run onStartListening while the shade is open.
+            renderFresh()
         }
+    }
+
+    private suspend fun renderFresh() = withContext(Dispatchers.Main) {
+        Graph.bedtime.config.value?.let { render(it) }
     }
 
     private fun render(config: BedtimeConfig) {
