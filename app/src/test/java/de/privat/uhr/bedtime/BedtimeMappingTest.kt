@@ -45,6 +45,29 @@ class BedtimeMappingTest {
     }
 
     @Test
+    fun roundTripKeepsMorningFields() {
+        val config = BedtimeConfig(
+            enabled = true,
+            sunrise = true,
+            sunriseMinutes = 20,
+            sunriseHandledWake = ZonedDateTime.of(2026, 12, 18, 7, 0, 0, 0, zone),
+            askMood = false,
+        )
+        val (settings, nights) = config.toEntities(zenRuleId = null, filterSetByUs = false)
+        assertEquals(config, toConfig(settings, nights, zone))
+        val fresh = toConfig(null, emptyList(), zone)
+        assertFalse(fresh.sunrise)
+        assertEquals(15, fresh.sunriseMinutes)
+        assertEquals(true, fresh.askMood)
+    }
+
+    @Test
+    fun corruptSunriseLengthFallsBackTo15() {
+        val (settings, nights) = BedtimeConfig(enabled = true).toEntities(zenRuleId = null, filterSetByUs = false)
+        assertEquals(15, toConfig(settings.copy(sunriseMinutes = 7), nights, zone).sunriseMinutes)
+    }
+
+    @Test
     fun missingSettingsGivesDisabledDefault() {
         val config = toConfig(null, emptyList(), zone)
         assertEquals(BedtimeConfig(), config)

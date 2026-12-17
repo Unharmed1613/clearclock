@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import de.privat.uhr.core.bedtime.BedtimeConfig
+import de.privat.uhr.core.bedtime.DEFAULT_SUNRISE_MINUTES
+import de.privat.uhr.core.bedtime.SUNRISE_CHOICES
 import de.privat.uhr.core.bedtime.DisplayEffects
 import de.privat.uhr.core.bedtime.NightSetting
 import de.privat.uhr.core.bedtime.NightTimes
@@ -36,6 +38,11 @@ data class BedtimeSettingsEntity(
     val filterSetByUs: Boolean,
     /** Minutes the mode starts before bed time; added in database version 4. */
     @ColumnInfo(defaultValue = "0") val modeLeadMinutes: Int = 0,
+    /** Sunrise before the bedtime alarm; this and the fields below were added in database version 5. */
+    @ColumnInfo(defaultValue = "0") val sunrise: Boolean = false,
+    @ColumnInfo(defaultValue = "15") val sunriseMinutes: Int = DEFAULT_SUNRISE_MINUTES,
+    val sunriseHandledWakeMillis: Long? = null,
+    @ColumnInfo(defaultValue = "1") val askMood: Boolean = true,
 )
 
 /** One row per weekday of the evening; [dayOfWeek] = [DayOfWeek.getValue] (1 = Monday). */
@@ -77,6 +84,10 @@ fun toConfig(s: BedtimeSettingsEntity?, nights: List<BedtimeNightEntity>, zone: 
         startedEarlyAt = s.startedEarlyAtMillis?.let { ZonedDateTime.ofInstant(Instant.ofEpochMilli(it), zone) },
         endedByHand = s.endedByHandEpochDay?.let(LocalDate::ofEpochDay),
         modeLeadMinutes = s.modeLeadMinutes,
+        sunrise = s.sunrise,
+        sunriseMinutes = s.sunriseMinutes.takeIf { it in SUNRISE_CHOICES } ?: DEFAULT_SUNRISE_MINUTES,
+        sunriseHandledWake = s.sunriseHandledWakeMillis?.let { ZonedDateTime.ofInstant(Instant.ofEpochMilli(it), zone) },
+        askMood = s.askMood,
     )
 }
 
@@ -102,6 +113,10 @@ fun BedtimeConfig.toEntities(
         zenRuleId = zenRuleId,
         filterSetByUs = filterSetByUs,
         modeLeadMinutes = modeLeadMinutes,
+        sunrise = sunrise,
+        sunriseMinutes = sunriseMinutes,
+        sunriseHandledWakeMillis = sunriseHandledWake?.toInstant()?.toEpochMilli(),
+        askMood = askMood,
     )
     val rows = DayOfWeek.entries.map { day ->
         val n = nights[day] ?: NightSetting()

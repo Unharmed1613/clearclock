@@ -40,7 +40,19 @@ data class BedtimeConfig(
     val endedByHand: LocalDate? = null,
     /** Minutes the mode starts before bed time (one of [MODE_LEAD_CHOICES]); 0 = at bed time. */
     val modeLeadMinutes: Int = 0,
+    /** Light on the screen before the bedtime wake-up alarm. */
+    val sunrise: Boolean = false,
+    /** Length of the sunrise, one of [SUNRISE_CHOICES]. */
+    val sunriseMinutes: Int = DEFAULT_SUNRISE_MINUTES,
+    /** Wake time whose sunrise was already started or skipped; never a second one for it. */
+    val sunriseHandledWake: ZonedDateTime? = null,
+    /** Ask "How do you feel right now?" after the bedtime wake-up alarm. */
+    val askMood: Boolean = true,
 )
+
+/** Sunrise lengths offered, in minutes before the wake time. */
+val SUNRISE_CHOICES = listOf(10, 15, 20, 30)
+const val DEFAULT_SUNRISE_MINUTES = 15
 
 /** Lead times offered for the start of the mode, in minutes before bed time. */
 val MODE_LEAD_CHOICES = listOf(0, 15, 30, 60, 120)

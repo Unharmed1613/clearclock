@@ -9,19 +9,22 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import de.privat.uhr.bedtime.data.BedtimeDao
 import de.privat.uhr.bedtime.data.BedtimeNightEntity
 import de.privat.uhr.bedtime.data.BedtimeSettingsEntity
+import de.privat.uhr.bedtime.data.MoodDao
+import de.privat.uhr.bedtime.data.MoodEntity
 import de.privat.uhr.timer.data.TimerDao
 import de.privat.uhr.timer.data.TimerEntity
 
-@Database(entities = [AlarmEntity::class, TimerEntity::class, BedtimeSettingsEntity::class, BedtimeNightEntity::class], version = 4, exportSchema = false)
+@Database(entities = [AlarmEntity::class, TimerEntity::class, BedtimeSettingsEntity::class, BedtimeNightEntity::class, MoodEntity::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun alarmDao(): AlarmDao
     abstract fun timerDao(): TimerDao
     abstract fun bedtimeDao(): BedtimeDao
+    abstract fun moodDao(): MoodDao
 
     companion object {
         const val NAME = "uhr.db"
         fun create(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, NAME).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
+            Room.databaseBuilder(context, AppDatabase::class.java, NAME).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build()
 
         /** v2: mehrere Timer (vorher ein einzelner Timer im DataStore). */
         private val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -57,6 +60,20 @@ abstract class AppDatabase : RoomDatabase() {
         private val MIGRATION_3_4 = object : Migration(3, 4) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE `bedtime_settings` ADD COLUMN `modeLeadMinutes` INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /** v5: sunrise and mood question settings, and the mood answers of the last seven mornings. */
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `bedtime_settings` ADD COLUMN `sunrise` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `bedtime_settings` ADD COLUMN `sunriseMinutes` INTEGER NOT NULL DEFAULT 15")
+                db.execSQL("ALTER TABLE `bedtime_settings` ADD COLUMN `sunriseHandledWakeMillis` INTEGER")
+                db.execSQL("ALTER TABLE `bedtime_settings` ADD COLUMN `askMood` INTEGER NOT NULL DEFAULT 1")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `mood_entries` (`epochDay` INTEGER NOT NULL, `value` INTEGER NOT NULL, " +
+                        "`atMillis` INTEGER NOT NULL, PRIMARY KEY(`epochDay`))",
+                )
             }
         }
     }
