@@ -11,7 +11,6 @@ import android.service.notification.Condition
 import android.service.notification.ZenDeviceEffects
 import android.service.notification.ZenPolicy
 import androidx.annotation.RequiresApi
-import de.privat.uhr.MainActivity
 import de.privat.uhr.R
 import de.privat.uhr.core.bedtime.DisplayEffects
 import kotlinx.coroutines.CancellationException
@@ -133,14 +132,20 @@ class ZenRuleDnd(
     private suspend fun updateEffects(id: String, effects: DisplayEffects) {
         effectsWriter.apply(effects) {
             val rule = nm.getAutomaticZenRule(id) ?: throw IllegalStateException("zen rule $id is gone")
-            nm.updateAutomaticZenRule(id, rule.apply { deviceEffects = deviceEffects(effects) })
+            nm.updateAutomaticZenRule(id, rule.apply { deviceEffects = deviceEffects(effects); configurationActivity = configurationActivity() })
         }
     }
 
+    /**
+     * The system opens this with the rule id as an extra; ClockActivity turns that into the bedtime tab.
+     * It is an always-enabled exported alias without a launcher entry: ClockActivity itself is not exported,
+     * and the launcher aliases can be switched off by the app icon choice.
+     */
+    private fun configurationActivity() = ComponentName(context, "de.privat.uhr.bedtime.BedtimeSettingsEntry")
+
     private fun buildRule(effects: DisplayEffects): AutomaticZenRule {
         val name = context.getString(R.string.bedtime_rule_name)
-        // The system opens this with the rule id as an extra; MainActivity turns that into the bedtime tab.
-        val configuration = ComponentName(context, MainActivity::class.java)
+        val configuration = configurationActivity()
         val policy = ZenPolicy.Builder().allowAlarms(true).build()
         val filter = NotificationManager.INTERRUPTION_FILTER_PRIORITY
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {

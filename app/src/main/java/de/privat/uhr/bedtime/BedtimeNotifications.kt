@@ -7,7 +7,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import de.privat.uhr.MainActivity
+import de.privat.uhr.ClockActivity
 import de.privat.uhr.R
 import de.privat.uhr.common.Notifications
 import de.privat.uhr.common.formatClockMillis
@@ -39,7 +39,7 @@ object BedtimeNotifications {
         // 3 (stopwatch) are taken, and an equal intent with the same code would share and overwrite the tab extra.
         val open = PendingIntent.getActivity(
             context, REQUEST_OPEN,
-            Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_BEDTIME)
+            Intent(context, ClockActivity::class.java).putExtra(ClockActivity.EXTRA_TAB, ClockActivity.TAB_BEDTIME)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )

@@ -47,7 +47,7 @@ enum class Destination(
     STOPWATCH(R.string.tab_stopwatch, Icons.Outlined.Timer, Icons.Filled.Timer),
     TIMER(R.string.tab_timer, Icons.Outlined.HourglassEmpty, Icons.Filled.HourglassFull),
 
-    /** Name must stay "BEDTIME": notifications and the zen rule open it through MainActivity.TAB_BEDTIME. */
+    /** Name must stay "BEDTIME": notifications and the zen rule open it through ClockActivity.TAB_BEDTIME. */
     BEDTIME(R.string.nav_bedtime, Icons.Outlined.Bedtime, Icons.Filled.Bedtime),
 }
 

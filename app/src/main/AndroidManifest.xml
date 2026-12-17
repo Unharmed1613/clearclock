@@ -88,6 +88,13 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Entry for the system's Do Not Disturb settings of the bedtime rule (bedtime/BedtimeDnd.kt).
+             Always enabled and without a launcher entry, unlike the icon aliases above. -->
+        <activity-alias
+            android:name=".bedtime.BedtimeSettingsEntry"
+            android:targetActivity=".ClockActivity"
+            android:exported="true" />
+
         <activity
             android:name=".alarm.ring.RingActivity"
             android:exported="false"
