@@ -44,12 +44,12 @@ class SunriseTest {
     @Test fun catchUpInsideWindow() =
         assertEquals(at(18, 6, 50), config.sunriseStart(true, at(18, 6, 50)))
 
-    @Test fun noCatchUpTooCloseToWake() =
-        assertNull(config.sunriseStart(true, at(18, 6, 58, 30)))
+    @Test fun noCatchUpTooCloseToWakeGoesToNextMorning() =
+        assertEquals(at(19, 6, 45), config.sunriseStart(true, at(18, 6, 58, 30)))
 
     @Test fun sunriseNotRepeatedForHandledWake() {
         val c = config.copy(sunriseHandledWake = at(18, 7, 0))
-        assertNull(c.sunriseStart(true, at(18, 6, 50)))
+        assertEquals(at(19, 6, 45), c.sunriseStart(true, at(18, 6, 50)))
         assertEquals(at(19, 6, 45), c.sunriseStart(true, at(18, 8, 0)))
     }
 

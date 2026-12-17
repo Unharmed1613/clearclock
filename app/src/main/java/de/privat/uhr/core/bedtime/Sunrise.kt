@@ -17,19 +17,24 @@ fun BedtimeConfig.sunriseWake(alarmReady: Boolean, now: ZonedDateTime): ZonedDat
 
 /**
  * When the next sunrise starts: [sunriseMinutes] before the next wake. Inside that window (boot, late sync) it starts
- * at [now] if at least 2 minutes are left; a wake whose sunrise was already handled never gets a second one.
+ * at [now] if at least 2 minutes are left. A wake whose sunrise was already handled never gets a second one; then, as
+ * when it is too late, the following morning's start is returned.
  */
 fun BedtimeConfig.sunriseStart(alarmReady: Boolean, now: ZonedDateTime): ZonedDateTime? {
     val wake = sunriseWake(alarmReady, now) ?: return null
-    if (sunriseHandledWake?.toInstant() == wake.toInstant()) return null
-    // Real minutes: across a DST change the sunrise still lasts its length.
-    val start = ZonedDateTime.ofInstant(wake.toInstant().minus(Duration.ofMinutes(sunriseMinutes.toLong())), wake.zone)
+    val handled = sunriseHandledWake?.toInstant() == wake.toInstant()
+    val start = startFor(wake)
     return when {
-        start.isAfter(now) -> start
-        Duration.between(now, wake) >= MIN_CATCH_UP -> now
-        else -> null
+        !handled && start.isAfter(now) -> start
+        !handled && Duration.between(now, wake) >= MIN_CATCH_UP -> now
+        // This morning's sunrise is done or too late: plan the following morning's.
+        else -> nextWake(wake)?.let(::startFor)
     }
 }
+
+/** Real minutes: across a DST change the sunrise still lasts its length. */
+private fun BedtimeConfig.startFor(wake: ZonedDateTime): ZonedDateTime =
+    ZonedDateTime.ofInstant(wake.toInstant().minus(Duration.ofMinutes(sunriseMinutes.toLong())), wake.zone)
 
 /**
  * The display effects the mode should carry at [now]: none during the sunrise of a running night, so its colours are
