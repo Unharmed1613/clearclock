@@ -43,9 +43,9 @@ enum class Destination(
 }
 
 @Composable
-fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}) {
+fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}, openInfo: Boolean = false) {
     var current by rememberSaveable { mutableStateOf(requested ?: Destination.ALARM) }
-    var showInfo by rememberSaveable { mutableStateOf(false) }
+    var showInfo by rememberSaveable { mutableStateOf(openInfo) }
     LaunchedEffect(requested) {
         if (requested != null) { current = requested; showInfo = false; onRequestHandled() }
     }

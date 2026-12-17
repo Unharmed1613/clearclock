@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import de.privat.uhr.MainActivity
+import de.privat.uhr.ClockActivity
 import de.privat.uhr.R
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.Notifications
@@ -15,7 +15,7 @@ import de.privat.uhr.common.formatClockMillis
 
 object AlarmNotifications {
     private fun openApp(context: Context) = PendingIntent.getActivity(
-        context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
+        context, 0, Intent(context, ClockActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
     )
 
     @Suppress("MissingPermission")

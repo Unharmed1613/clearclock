@@ -7,13 +7,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableStateOf
 import de.privat.uhr.alarm.schedule.rescheduleAlarms
+import de.privat.uhr.common.AppIcons
 import de.privat.uhr.common.Graph
 import de.privat.uhr.ui.AppNav
 import de.privat.uhr.ui.Destination
 import de.privat.uhr.ui.theme.UhrTheme
 import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+class ClockActivity : ComponentActivity() {
     /** Tab, der durch Antippen einer Benachrichtigung angefordert wurde. */
     private val requestedTab = mutableStateOf<Destination?>(null)
 
@@ -21,8 +22,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         requestedTab.value = tabFrom(intent)
+        // After an app icon change (AppIcons.reopenIntent) the app comes back on the Info screen.
+        val openInfo = intent?.getBooleanExtra(AppIcons.EXTRA_OPEN_INFO, false) == true
         setContent {
-            UhrTheme { AppNav(requested = requestedTab.value, onRequestHandled = { requestedTab.value = null }) }
+            UhrTheme { AppNav(requested = requestedTab.value, onRequestHandled = { requestedTab.value = null }, openInfo = openInfo) }
         }
     }
 

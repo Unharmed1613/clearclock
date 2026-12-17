@@ -3,8 +3,15 @@ package de.privat.uhr.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -24,7 +31,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,9 +43,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import de.privat.uhr.R
+import de.privat.uhr.common.AppIcon
+import de.privat.uhr.common.AppIcons
 
 // Links open in the browser, so the app itself still needs no internet permission.
 private const val PRIVACY_URL = "https://clearclock.eu/privacy.html"
@@ -59,6 +74,8 @@ fun InfoScreen(onBack: () -> Unit) {
     val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
     // openUri throws if no browser is installed.
     fun open(url: String) { runCatching { uriHandler.openUri(url) } }
+    var icon by remember { mutableStateOf(AppIcons.current(context)) }
+    var iconFailed by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -75,7 +92,7 @@ fun InfoScreen(onBack: () -> Unit) {
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(horizontal = 24.dp, vertical = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AppIcon()
+            AppIconTile(icon, 96.dp)
             Text(
                 stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 20.dp),
@@ -88,6 +105,16 @@ fun InfoScreen(onBack: () -> Unit) {
             Text(
                 stringResource(R.string.info_text), style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 24.dp),
+            )
+            AppIconPicker(
+                selected = icon,
+                failed = iconFailed,
+                onSelect = { next ->
+                    val before = icon
+                    iconFailed = !AppIcons.set(context, next)
+                    icon = AppIcons.current(context)
+                    if (icon != before) runCatching { context.startActivity(AppIcons.reopenIntent(context, icon)) }
+                },
             )
             val websiteUrl = stringResource(R.string.website_url)
             FilledTonalButton(onClick = { open(websiteUrl + "feedback.html") }, modifier = Modifier.padding(bottom = 16.dp)) {
@@ -105,10 +132,51 @@ fun InfoScreen(onBack: () -> Unit) {
     }
 }
 
-/** The launcher icon: painterResource cannot load adaptive icons, so the foreground sits on its white background (72 of 108 dp are visible). */
+/** App icon choice: one tile per icon, the chosen one framed. Switching changes the launcher entry (AppIcons). */
 @Composable
-private fun AppIcon() {
-    Box(Modifier.size(96.dp).clip(RoundedCornerShape(24.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-        Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.requiredSize(144.dp))
+private fun AppIconPicker(selected: AppIcon, failed: Boolean, onSelect: (AppIcon) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.app_icon), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 12.dp))
+        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppIcon.entries.forEach { option ->
+                val chosen = option == selected
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
+                        .selectable(selected = chosen, role = Role.RadioButton, onClick = { onSelect(option) })
+                        .padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        Modifier.border(
+                            BorderStroke(if (chosen) 3.dp else 1.dp, if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
+                            RoundedCornerShape(19.dp),
+                        ).padding(5.dp),
+                    ) { AppIconTile(option, 56.dp) }
+                    Text(
+                        stringResource(option.label), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp),
+                        color = if (chosen) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        Text(
+            stringResource(if (failed) R.string.app_icon_failed else R.string.app_icon_hint),
+            style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+            color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+}
+
+/** An app icon as the launcher draws it: painterResource cannot load adaptive icons, so the foreground sits on its
+ *  background (white or black). 72 of the 108 dp of the layer are visible. */
+@Composable
+private fun AppIconTile(icon: AppIcon, size: Dp) {
+    Box(
+        Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(if (icon.dark) Color.Black else Color.White),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(painterResource(icon.foreground), contentDescription = null, modifier = Modifier.requiredSize(size * 1.5f))
     }
 }

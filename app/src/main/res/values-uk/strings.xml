@@ -144,4 +144,13 @@
     <string name="changelog">Історія змін</string>
     <string name="recommend">Порекомендувати clearclock</string>
     <string name="support">Підтримати clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">Значок застосунку</string>
+    <string name="app_icon_original">Оригінальний</string>
+    <string name="app_icon_original_dark">Оригінальний темний</string>
+    <string name="app_icon_minimal">Мінімалістичний</string>
+    <string name="app_icon_minimal_dark">Мінімалістичний темний</string>
+    <string name="app_icon_hint">Після зміни clearclock може зникнути з головного екрана. Ви знайдете застосунок із новим значком у списку застосунків.</string>
+    <string name="app_icon_failed">Не вдалося змінити значок.</string>
 </resources>

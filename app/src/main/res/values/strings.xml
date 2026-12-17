@@ -134,4 +134,13 @@
     <string name="changelog">Changelog</string>
     <string name="recommend">Recommend clearclock</string>
     <string name="support">Support clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_original">Original</string>
+    <string name="app_icon_original_dark">Original dark</string>
+    <string name="app_icon_minimal">Minimal</string>
+    <string name="app_icon_minimal_dark">Minimal dark</string>
+    <string name="app_icon_hint">After a change, clearclock may disappear from your home screen. You will find it with the new icon in your app list.</string>
+    <string name="app_icon_failed">The icon could not be changed.</string>
 </resources>

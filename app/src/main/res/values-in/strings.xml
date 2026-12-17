@@ -129,4 +129,13 @@
     <string name="changelog">Log perubahan</string>
     <string name="recommend">Rekomendasikan clearclock</string>
     <string name="support">Dukung clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">Ikon aplikasi</string>
+    <string name="app_icon_original">Asli</string>
+    <string name="app_icon_original_dark">Asli gelap</string>
+    <string name="app_icon_minimal">Minimal</string>
+    <string name="app_icon_minimal_dark">Minimal gelap</string>
+    <string name="app_icon_hint">Setelah diganti, clearclock mungkin hilang dari layar utama Anda. Anda akan menemukannya dengan ikon baru di daftar aplikasi.</string>
+    <string name="app_icon_failed">Ikon tidak dapat diubah.</string>
 </resources>

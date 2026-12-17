@@ -134,4 +134,13 @@
     <string name="changelog">Wijzigingen</string>
     <string name="recommend">clearclock aanbevelen</string>
     <string name="support">clearclock steunen</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">App-icoon</string>
+    <string name="app_icon_original">Origineel</string>
+    <string name="app_icon_original_dark">Origineel donker</string>
+    <string name="app_icon_minimal">Minimaal</string>
+    <string name="app_icon_minimal_dark">Minimaal donker</string>
+    <string name="app_icon_hint">Na het wisselen kan clearclock van je startscherm verdwijnen. Je vindt het met het nieuwe icoon in je lijst met apps.</string>
+    <string name="app_icon_failed">Het icoon kon niet worden gewijzigd.</string>
 </resources>

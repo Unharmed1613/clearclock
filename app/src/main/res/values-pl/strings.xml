@@ -144,4 +144,13 @@
     <string name="changelog">Lista zmian</string>
     <string name="recommend">Poleć clearclock</string>
     <string name="support">Wesprzyj clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">Ikona aplikacji</string>
+    <string name="app_icon_original">Oryginalna</string>
+    <string name="app_icon_original_dark">Oryginalna ciemna</string>
+    <string name="app_icon_minimal">Minimalna</string>
+    <string name="app_icon_minimal_dark">Minimalna ciemna</string>
+    <string name="app_icon_hint">Po zmianie clearclock może zniknąć z ekranu głównego. Znajdziesz aplikację z nową ikoną na liście aplikacji.</string>
+    <string name="app_icon_failed">Nie udało się zmienić ikony.</string>
 </resources>

@@ -134,4 +134,13 @@
     <string name="changelog">बदलावों की सूची</string>
     <string name="recommend">clearclock का सुझाव दें</string>
     <string name="support">clearclock को सहयोग दें</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">ऐप आइकन</string>
+    <string name="app_icon_original">मूल</string>
+    <string name="app_icon_original_dark">मूल डार्क</string>
+    <string name="app_icon_minimal">मिनिमल</string>
+    <string name="app_icon_minimal_dark">मिनिमल डार्क</string>
+    <string name="app_icon_hint">बदलने के बाद clearclock आपकी होम स्क्रीन से हट सकता है। नए आइकन के साथ यह आपकी ऐप सूची में मिलेगा।</string>
+    <string name="app_icon_failed">आइकन नहीं बदला जा सका।</string>
 </resources>

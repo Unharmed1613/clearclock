@@ -154,4 +154,13 @@
     <string name="changelog">سجلّ التغييرات</string>
     <string name="recommend">التوصية بتطبيق clearclock</string>
     <string name="support">دعم clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">أيقونة التطبيق</string>
+    <string name="app_icon_original">الأصلية</string>
+    <string name="app_icon_original_dark">الأصلية الداكنة</string>
+    <string name="app_icon_minimal">البسيطة</string>
+    <string name="app_icon_minimal_dark">البسيطة الداكنة</string>
+    <string name="app_icon_hint">بعد التغيير قد يختفي clearclock من شاشتك الرئيسية. ستجده بالأيقونة الجديدة في قائمة التطبيقات.</string>
+    <string name="app_icon_failed">تعذّر تغيير الأيقونة.</string>
 </resources>

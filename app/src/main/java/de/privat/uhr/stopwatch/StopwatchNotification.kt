@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import de.privat.uhr.MainActivity
+import de.privat.uhr.ClockActivity
 import de.privat.uhr.R
 import de.privat.uhr.common.Notifications
 import de.privat.uhr.core.format.formatStopwatch
@@ -52,7 +52,7 @@ object StopwatchNotification {
 
     private fun open(context: Context) = PendingIntent.getActivity(
         context, 3,
-        Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, Destination.STOPWATCH.name)
+        Intent(context, ClockActivity::class.java).putExtra(ClockActivity.EXTRA_TAB, Destination.STOPWATCH.name)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )

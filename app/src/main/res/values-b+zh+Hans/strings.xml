@@ -129,4 +129,13 @@
     <string name="changelog">更新日志</string>
     <string name="recommend">推荐 clearclock</string>
     <string name="support">支持 clearclock</string>
+
+    <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
+    <string name="app_icon">应用图标</string>
+    <string name="app_icon_original">原版</string>
+    <string name="app_icon_original_dark">原版深色</string>
+    <string name="app_icon_minimal">简约</string>
+    <string name="app_icon_minimal_dark">简约深色</string>
+    <string name="app_icon_hint">更换后，clearclock 可能会从主屏幕上消失。您可以在应用列表中找到带有新图标的 clearclock。</string>
+    <string name="app_icon_failed">无法更改图标。</string>
 </resources>
