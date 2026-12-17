@@ -62,6 +62,8 @@ class SunriseActivity : ComponentActivity() {
             window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // As dim as it gets before the first frame; Compose raises it from there.
+        window.attributes = window.attributes.apply { screenBrightness = brightnessAt(0f) }
         val wake = intent.getLongExtra(EXTRA_WAKE, 0L)
         val start = intent.getLongExtra(EXTRA_START, System.currentTimeMillis())
         if (System.currentTimeMillis() >= wake + SunriseNotifications.AFTER_WAKE_MILLIS) {

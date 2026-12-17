@@ -4,4 +4,10 @@
         <item name="android:windowBackground">@android:color/white</item>
         <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/splash_icon</item>
     </style>
+
+    <!-- Sunrise: dark from the first frame in either theme, so a dark bedroom never sees a white flash. -->
+    <style name="Theme.Uhr.Sunrise" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sunrise_night</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/sunrise_night</item>
+    </style>
 </resources>

@@ -5,7 +5,10 @@ import de.privat.uhr.bedtime.data.MoodEntity
 import de.privat.uhr.core.bedtime.WeekReview
 import de.privat.uhr.core.bedtime.weekReview
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import java.time.LocalDate
 import java.time.ZonedDateTime
 
@@ -19,11 +22,16 @@ class MoodRepository(private val dao: MoodDao, private val clock: () -> ZonedDat
         prune()
     }
 
-    /** The last seven mornings, ending today as of collection start. */
+    /** The last seven mornings, ending today; moves on by itself after midnight while collected. */
     fun week(): Flow<WeekReview> {
-        val today = clock().toLocalDate()
-        return dao.observeFrom(firstDay(today)).map { rows ->
-            weekReview(rows.associate { LocalDate.ofEpochDay(it.epochDay) to it.value }, today)
+        val today = flow {
+            while (true) {
+                emit(clock().toLocalDate())
+                delay(DAY_CHECK_MILLIS)
+            }
+        }.distinctUntilChanged()
+        return combine(dao.observeFrom(firstDay(clock().toLocalDate())), today) { rows, day ->
+            weekReview(rows.associate { LocalDate.ofEpochDay(it.epochDay) to it.value }, day)
         }
     }
 
@@ -33,4 +41,9 @@ class MoodRepository(private val dao: MoodDao, private val clock: () -> ZonedDat
     suspend fun deleteAll() = dao.deleteAll()
 
     private fun firstDay(today: LocalDate) = today.minusDays(6).toEpochDay()
+
+    private companion object {
+        /** How often the review looks whether the day has changed. */
+        const val DAY_CHECK_MILLIS = 60_000L
+    }
 }

@@ -107,6 +107,7 @@
 
         <activity
             android:name=".bedtime.sunrise.SunriseActivity"
+            android:theme="@style/Theme.Uhr.Sunrise"
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"

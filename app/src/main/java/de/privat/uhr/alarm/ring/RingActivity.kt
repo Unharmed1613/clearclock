@@ -46,7 +46,11 @@ class RingActivity : ComponentActivity() {
                 val asked = moodAfter
                 if (asked != null && (info == null || info == asked)) {
                     // A phone put down after the alarm must not stay lit.
-                    LaunchedEffect(asked) { delay(MOOD_TIMEOUT_MILLIS); finish() }
+                    LaunchedEffect(asked) {
+                        delay(MOOD_TIMEOUT_MILLIS)
+                        // Never close over something that started ringing meanwhile.
+                        if (RingService.ringing.value == null || RingService.ringing.value == asked) finish() else moodAfter = null
+                    }
                     MoodScreen(
                         onAnswer = { v ->
                             Graph.scope.launch { runCatching { Graph.mood.answer(v) } }

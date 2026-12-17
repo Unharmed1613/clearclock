@@ -63,6 +63,16 @@ class MoodRepositoryTest {
         assertEquals(4, w.values.last())
     }
 
+    @Test fun weekMovesOnAfterMidnight() = runTest {
+        val week = repo.week()
+        repo.answer(2)
+        now = ZonedDateTime.of(2026, 12, 18, 7, 0, 0, 0, zone)
+        repo.answer(5)
+        val w = week.first()
+        assertEquals(LocalDate.of(2026, 12, 18), w.days.last())
+        assertEquals(listOf(2, 5), w.values.takeLast(2))
+    }
+
     @Test fun deleteAllEmpties() = runTest {
         repo.answer(4)
         repo.deleteAll()
