@@ -133,6 +133,8 @@ class ZenRuleDnd(
         effectsWriter.apply(effects) {
             val rule = nm.getAutomaticZenRule(id) ?: throw IllegalStateException("zen rule $id is gone")
             nm.updateAutomaticZenRule(id, rule.apply { deviceEffects = deviceEffects(effects); configurationActivity = configurationActivity() })
+            // The system deactivates a rule its app updates (seen on Android 17), so the state must be sent again.
+            lastSent = null
         }
     }
 
