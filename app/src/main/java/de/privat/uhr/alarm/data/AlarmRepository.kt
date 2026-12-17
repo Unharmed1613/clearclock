@@ -57,6 +57,16 @@ class AlarmRepository(
         bedtimeAlarm()?.let { applyUnlessGoingOff(it) }
     }
 
+    /**
+     * Sound, vibration and snooze length of the bedtime row, edited in the bedtime tab. Only those three fields are
+     * taken over: time, switch and schedule stay as they are, so an edit never moves or drops a coming ring.
+     */
+    suspend fun editBedtimeAlarm(block: (AlarmEntity) -> AlarmEntity) = bedtimeLock.withLock {
+        val a = bedtimeAlarm() ?: return@withLock
+        val edited = block(a)
+        dao.upsert(a.copy(ringtoneUri = edited.ringtoneUri, vibrate = edited.vibrate, snoozeMinutes = edited.snoozeMinutes))
+    }
+
     suspend fun removeBedtimeAlarm() = bedtimeLock.withLock {
         val a = bedtimeAlarm() ?: return@withLock
         scheduler.cancel(a.id)

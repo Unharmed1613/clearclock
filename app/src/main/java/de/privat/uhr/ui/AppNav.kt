@@ -4,10 +4,12 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.HourglassFull
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Public
@@ -27,6 +29,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import de.privat.uhr.R
 import de.privat.uhr.alarm.ui.AlarmScreen
+import de.privat.uhr.bedtime.ui.BedtimeScreen
 import de.privat.uhr.stopwatch.ui.StopwatchScreen
 import de.privat.uhr.timer.ui.TimerScreen
 import de.privat.uhr.worldclock.ui.WorldClockScreen
@@ -40,6 +43,9 @@ enum class Destination(
     WORLD_CLOCK(R.string.tab_world_clock, Icons.Outlined.Public, Icons.Filled.Public),
     STOPWATCH(R.string.tab_stopwatch, Icons.Outlined.Timer, Icons.Filled.Timer),
     TIMER(R.string.tab_timer, Icons.Outlined.HourglassEmpty, Icons.Filled.HourglassFull),
+
+    /** Name must stay "BEDTIME": notifications and the zen rule open it through MainActivity.TAB_BEDTIME. */
+    BEDTIME(R.string.tab_bedtime, Icons.Outlined.Bedtime, Icons.Filled.Bedtime),
 }
 
 @Composable
@@ -71,10 +77,11 @@ fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}) {
     ) { padding ->
         val m = Modifier.padding(padding)
         when (current) {
-            Destination.ALARM -> AlarmScreen(onInfo, m)
+            Destination.ALARM -> AlarmScreen(onInfo, m, onOpenBedtime = { current = Destination.BEDTIME })
             Destination.TIMER -> TimerScreen(onInfo, m)
             Destination.STOPWATCH -> StopwatchScreen(onInfo, m)
             Destination.WORLD_CLOCK -> WorldClockScreen(onInfo, m)
+            Destination.BEDTIME -> BedtimeScreen(onInfo, m)
         }
     }
 }

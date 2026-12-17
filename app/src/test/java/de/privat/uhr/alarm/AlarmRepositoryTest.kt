@@ -210,6 +210,33 @@ class AlarmRepositoryTest {
         assertFalse(id in scheduler.scheduled)
     }
 
+    @Test fun editingBedtimeSoundKeepsSchedule() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        val scheduledBefore = scheduler.scheduled[id]
+        bedtimeRepo.editBedtimeAlarm { it.copy(ringtoneUri = "content://tone", vibrate = false, snoozeMinutes = 5) }
+        val row = dao.get(id)!!
+        assertEquals("content://tone", row.ringtoneUri)
+        assertFalse(row.vibrate)
+        assertEquals(5, row.snoozeMinutes)
+        assertEquals(scheduledBefore, scheduler.scheduled[id])
+        assertEquals(scheduledBefore, row.lastScheduledAt)
+    }
+
+    @Test fun editingBedtimeRowCannotChangeTimeKindOrSwitch() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        bedtimeRepo.editBedtimeAlarm { it.copy(hour = 3, minute = 3, kind = AlarmEntity.KIND_NORMAL, enabled = false, snoozeMinutes = 7) }
+        val row = dao.get(id)!!
+        assertEquals(7, row.hour)
+        assertEquals(AlarmEntity.KIND_BEDTIME, row.kind)
+        assertTrue(row.enabled)
+        assertEquals(7, row.snoozeMinutes)
+    }
+
+    @Test fun editingWithoutBedtimeRowDoesNothing() = runTest {
+        bedtimeRepo.editBedtimeAlarm { it.copy(vibrate = false) }
+        assertTrue(dao.getAll().isEmpty())
+    }
+
     @Test fun bedtimeAlarmSurvivesColdStart() = runTest {
         // Like Graph: the lambda loads the config on demand, so it works with a repository nobody has loaded yet.
         var loads = 0

@@ -17,6 +17,10 @@
 
     <queries>
         <package android:name="com.miui.securitycenter" />
+        <!-- Bedtime tab: "Mode settings" is shown only when the system has a screen for our zen rule. -->
+        <intent>
+            <action android:name="android.settings.AUTOMATIC_ZEN_RULE_SETTINGS" />
+        </intent>
     </queries>
 
     <application

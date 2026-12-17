@@ -5,15 +5,27 @@ import androidx.lifecycle.viewModelScope
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.alarm.ring.AlarmNotifications
+import de.privat.uhr.bedtime.BedtimeRepository
 import de.privat.uhr.common.Graph
+import de.privat.uhr.core.bedtime.BedtimeConfig
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class AlarmViewModel(private val repo: AlarmRepository = Graph.alarms) : ViewModel() {
+class AlarmViewModel(
+    private val repo: AlarmRepository = Graph.alarms,
+    bedtimeRepo: BedtimeRepository = Graph.bedtime,
+) : ViewModel() {
     val alarms: StateFlow<List<AlarmEntity>?> =
         repo.alarms.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** For the bedtime card: next wake-up and pause. Null until loaded. */
+    val bedtime: StateFlow<BedtimeConfig?> = bedtimeRepo.config
+
+    init {
+        viewModelScope.launch { if (bedtimeRepo.config.value == null) bedtimeRepo.load() }
+    }
 
     fun nextTriggerMillis(a: AlarmEntity): Long? = repo.triggerFor(a)
 

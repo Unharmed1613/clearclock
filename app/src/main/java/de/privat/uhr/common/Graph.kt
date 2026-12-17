@@ -64,8 +64,10 @@ object Graph {
     val alarms by lazy {
         AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> (bedtime.config.value ?: bedtime.load()).nextWake(now) }) { ZonedDateTime.now() }
     }
+    /** The app's Do Not Disturb mode; the bedtime tab reads its access state. */
+    val bedtimeDnd by lazy { BedtimeDnd.create(app, bedtime, DataStoreWrittenEffects(prefs)) }
     val bedtimeEngine by lazy {
-        BedtimeEngine(bedtime, alarms, BedtimeDnd.create(app, bedtime, DataStoreWrittenEffects(prefs)), AndroidBedtimeEventScheduler(app)) { ZonedDateTime.now() }
+        BedtimeEngine(bedtime, alarms, bedtimeDnd, AndroidBedtimeEventScheduler(app)) { ZonedDateTime.now() }
     }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */
