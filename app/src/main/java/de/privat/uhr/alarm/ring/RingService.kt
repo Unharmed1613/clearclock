@@ -21,6 +21,7 @@ import de.privat.uhr.common.Graph
 import de.privat.uhr.timer.TimerSound
 import de.privat.uhr.common.Notifications
 import de.privat.uhr.common.formatClock
+import de.privat.uhr.common.formatClockMillis
 import de.privat.uhr.timer.TimerReceiver
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -126,14 +127,17 @@ class RingService : Service() {
         }
         // Schon beim Auslösen weiterplanen (einmalig → aus, wiederholend → nächster Termin).
         // So bleibt der Wecker korrekt geplant, egal ob danach geschlummert, beendet oder überklingelt wird.
+        // The bedtime row is moved to the next wake by onRang, so take the instant ringing now before that.
+        val dueAt = if (a.kind == AlarmEntity.KIND_BEDTIME) a.lastScheduledAt else null
         Graph.alarms.onRang(id)
         AlarmNotifications.cancelSnoozed(this, id)
         val info = RingInfo(
             kind = RingInfo.Kind.ALARM,
             alarmId = id,
             title = if (a.kind == AlarmEntity.KIND_BEDTIME) getString(R.string.tab_bedtime) else a.label.ifBlank { getString(R.string.tab_alarm) },
-            timeText = formatClock(this, a.hour, a.minute),
+            timeText = if (dueAt != null) formatClockMillis(this, dueAt) else formatClock(this, a.hour, a.minute),
             snoozeMinutes = a.snoozeMinutes,
+            dueAtMillis = dueAt,
         )
         inSession(s) { startRinging(info, a.ringtoneUri?.let(Uri::parse), a.vibrate) }
     }
@@ -165,7 +169,7 @@ class RingService : Service() {
         val info = current.value ?: return
         if (info.kind == RingInfo.Kind.ALARM) {
             Graph.scope.launch {
-                Graph.alarms.get(info.alarmId)?.let { AlarmNotifications.showMissed(this@RingService, it) }
+                Graph.alarms.get(info.alarmId)?.let { AlarmNotifications.showMissed(this@RingService, it, info.timeText) }
             }
         }
         finishRinging()

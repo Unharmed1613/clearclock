@@ -58,7 +58,7 @@ object Graph {
     val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"
     val alarms by lazy {
-        AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> bedtime.config.value?.nextWake(now) }) { ZonedDateTime.now() }
+        AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> (bedtime.config.value ?: bedtime.load()).nextWake(now) }) { ZonedDateTime.now() }
     }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */

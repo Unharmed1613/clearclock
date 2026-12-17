@@ -206,4 +206,23 @@ class AlarmRepositoryTest {
         assertFalse(bedtimeRepo.bedtimeAlarm()!!.enabled)
         assertFalse(id in scheduler.scheduled)
     }
+
+    @Test fun bedtimeAlarmSurvivesColdStart() = runTest {
+        // Like Graph: the lambda loads the config on demand, so it works with a repository nobody has loaded yet.
+        var loads = 0
+        val cold = AlarmRepository(dao, scheduler, bedtimeWake = { loads++; wake }) { now }
+        val id = cold.ensureBedtimeAlarm()
+        wake = ZonedDateTime.of(2026, 12, 9, 6, 30, 0, 0, zone)
+        cold.onRang(id)
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
+        assertTrue(dao.get(id)!!.enabled)
+        assertTrue(loads >= 2)
+    }
+
+    @Test fun triggerForBedtimeReturnsWhatWasScheduled() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        assertEquals(wakeMs(wake!!), bedtimeRepo.triggerFor(dao.get(id)!!))
+        bedtimeRepo.snooze(id)
+        assertEquals(dao.get(id)!!.snoozedUntil, bedtimeRepo.triggerFor(dao.get(id)!!))
+    }
 }

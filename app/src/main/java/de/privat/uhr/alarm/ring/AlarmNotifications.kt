@@ -25,8 +25,7 @@ object AlarmNotifications {
         }
     }
 
-    fun showMissed(context: Context, a: AlarmEntity) {
-        val time = formatClock(context, a.hour, a.minute)
+    fun showMissed(context: Context, a: AlarmEntity, time: String = formatClock(context, a.hour, a.minute)) {
         val n = NotificationCompat.Builder(context, Notifications.CH_ALARM_INFO)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(context.getString(R.string.missed_alarm, time))

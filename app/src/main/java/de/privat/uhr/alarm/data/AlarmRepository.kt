@@ -10,7 +10,7 @@ class AlarmRepository(
     private val dao: AlarmDao,
     private val scheduler: AlarmScheduler,
     /** Next wake-up of the bedtime schedule after the given moment; null when no day is planned. */
-    private val bedtimeWake: (ZonedDateTime) -> ZonedDateTime? = { null },
+    private val bedtimeWake: suspend (ZonedDateTime) -> ZonedDateTime? = { null },
     private val clock: () -> ZonedDateTime,
 ) {
     val alarms: Flow<List<AlarmEntity>> get() = dao.observeAll()
@@ -18,8 +18,18 @@ class AlarmRepository(
     suspend fun get(id: Long): AlarmEntity? = dao.get(id)
     suspend fun getAll(): List<AlarmEntity> = dao.getAll()
 
-    /** Nächster Zeitpunkt (epoch ms): laufendes Schlummern hat Vorrang. Null only for a bedtime alarm with no next wake. */
+    /**
+     * Nächster Zeitpunkt (epoch ms) für die Anzeige: laufendes Schlummern hat Vorrang.
+     * A bedtime alarm reports what [apply] last scheduled (null when nothing is scheduled).
+     */
     fun triggerFor(a: AlarmEntity, now: ZonedDateTime = clock()): Long? {
+        a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }?.let { return it }
+        if (a.kind == AlarmEntity.KIND_BEDTIME) return a.lastScheduledAt
+        return nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
+    }
+
+    /** The instant [apply] schedules. Bedtime asks the schedule (which loads itself if needed). */
+    private suspend fun schedulingTrigger(a: AlarmEntity, now: ZonedDateTime): Long? {
         a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }?.let { return it }
         if (a.kind == AlarmEntity.KIND_BEDTIME) return bedtimeWake(now)?.toInstant()?.toEpochMilli()
         return nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
@@ -88,7 +98,7 @@ class AlarmRepository(
     /** Speichert [a] und plant bzw. storniert passend. */
     internal suspend fun apply(a: AlarmEntity) {
         val now = clock()
-        val at = if (a.enabled) triggerFor(a, now) else null
+        val at = if (a.enabled) schedulingTrigger(a, now) else null
         // The bedtime row shows the wake time (not a snooze time) as its hour and minute.
         val row = if (a.kind == AlarmEntity.KIND_BEDTIME) {
             bedtimeWake(now)?.let { a.copy(hour = it.hour, minute = it.minute) } ?: a
