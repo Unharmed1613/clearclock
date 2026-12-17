@@ -8,7 +8,10 @@ import android.os.Build
 import android.util.Log
 import de.privat.uhr.common.Graph
 import de.privat.uhr.common.launchAsync
+import de.privat.uhr.core.bedtime.shouldShowReminder
 import kotlinx.coroutines.CancellationException
+import java.time.Instant
+import java.time.ZoneId
 
 /** Bedtime events from the AlarmManager, reminder actions, and the system's report on our zen rule. */
 class BedtimeReceiver : BroadcastReceiver() {
@@ -20,8 +23,14 @@ class BedtimeReceiver : BroadcastReceiver() {
                 Graph.bedtimeEngine.sync()
             }
             ACTION_START, ACTION_END -> launchSafely { Graph.bedtimeEngine.sync() }
-            ACTION_START_NOW -> launchSafely { Graph.bedtimeEngine.startNow() }
-            ACTION_SKIP_TONIGHT -> launchSafely { Graph.bedtimeEngine.skipTonight() }
+            ACTION_START_NOW -> launchSafely {
+                BedtimeNotifications.cancel(context)
+                Graph.bedtimeEngine.startNow()
+            }
+            ACTION_SKIP_TONIGHT -> launchSafely {
+                BedtimeNotifications.cancel(context)
+                Graph.bedtimeEngine.skipTonight()
+            }
             NotificationManager.ACTION_AUTOMATIC_ZEN_RULE_STATUS_CHANGED -> onRuleStatus(intent)
         }
     }
@@ -52,9 +61,16 @@ class BedtimeReceiver : BroadcastReceiver() {
         }
     }
 
-    /** Placeholder: the reminder notification comes with Task 5 (drop it when [plannedAt] is more than 5 min ago). */
-    @Suppress("UNUSED_PARAMETER")
-    private fun showReminder(context: Context, stage: Int, plannedAt: Long) {
+    /**
+     * Shows the reminder unless it fired more than 5 min late. The bed time is the planned reminder time plus the
+     * stage's lead from the config (a config change reschedules the events, so the two agree).
+     */
+    private suspend fun showReminder(context: Context, stage: Int, plannedAt: Long) {
+        if (!shouldShowReminder(plannedAt, System.currentTimeMillis())) return
+        val config = Graph.bedtime.load()
+        val lead = (if (stage == 1) config.reminder1Minutes else config.reminder2Minutes) ?: return
+        val bedAt = Instant.ofEpochMilli(plannedAt).plusSeconds(lead * 60L).atZone(ZoneId.systemDefault())
+        BedtimeNotifications.showReminder(context, stage, bedAt)
     }
 
     companion object {

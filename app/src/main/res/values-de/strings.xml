@@ -11,6 +11,12 @@
     <string name="channel_alarm_info">Wecker-Hinweise</string>
     <string name="channel_timer">Laufender Timer</string>
     <string name="channel_stopwatch">Laufende Stoppuhr</string>
+    <string name="channel_bedtime">Schlafenszeit</string>
+    <string name="bedtime_reminder_1">Zeit für deine Abendroutine. Schlafenszeit um %s.</string>
+    <string name="bedtime_reminder_2">Schlafenszeit in %s.</string>
+    <string name="bedtime_charge_hint">Leg dein Handy ans Ladegerät.</string>
+    <string name="bedtime_start_now">Jetzt starten</string>
+    <string name="bedtime_skip_tonight">Heute aussetzen</string>
 
     <string name="snooze">Schlummern</string>
     <string name="dismiss">Beenden</string>

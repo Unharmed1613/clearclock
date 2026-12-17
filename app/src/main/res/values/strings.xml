@@ -12,6 +12,12 @@
     <string name="channel_alarm_info">Alarm info</string>
     <string name="channel_timer">Running timer</string>
     <string name="channel_stopwatch">Running stopwatch</string>
+    <string name="channel_bedtime">Bedtime</string>
+    <string name="bedtime_reminder_1">Time to start your evening routine. Bedtime at %s.</string>
+    <string name="bedtime_reminder_2">Bedtime in %s.</string>
+    <string name="bedtime_charge_hint">Put your phone on the charger.</string>
+    <string name="bedtime_start_now">Start now</string>
+    <string name="bedtime_skip_tonight">Skip tonight</string>
 
     <string name="snooze">Snooze</string>
     <string name="dismiss">Dismiss</string>

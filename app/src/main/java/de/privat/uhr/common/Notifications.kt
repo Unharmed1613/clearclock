@@ -11,10 +11,12 @@ object Notifications {
     const val CH_ALARM_INFO = "alarm_info"
     const val CH_TIMER = "timer_running"
     const val CH_STOPWATCH = "stopwatch"
+    const val CH_BEDTIME = "bedtime"
 
     const val ID_RING = 1
     const val ID_TIMER = 2
     const val ID_STOPWATCH = 3
+    const val ID_BEDTIME_REMINDER = 4
     fun idSnoozed(alarmId: Long) = 1000 + alarmId.toInt()
     fun idMissed(alarmId: Long) = 2000 + alarmId.toInt()
 
@@ -35,6 +37,9 @@ object Notifications {
         val sw = NotificationChannel(CH_STOPWATCH, context.getString(R.string.channel_stopwatch), NotificationManager.IMPORTANCE_LOW).apply {
             lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
         }
-        nm.createNotificationChannels(listOf(ring, info, timer, sw))
+        val bedtime = NotificationChannel(CH_BEDTIME, context.getString(R.string.channel_bedtime), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            setSound(null, null as AudioAttributes?)
+        }
+        nm.createNotificationChannels(listOf(ring, info, timer, sw, bedtime))
     }
 }
