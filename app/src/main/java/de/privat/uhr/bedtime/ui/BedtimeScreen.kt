@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -89,6 +90,7 @@ import de.privat.uhr.core.bedtime.DisplayEffects
 import de.privat.uhr.core.bedtime.NightTimes
 import de.privat.uhr.core.bedtime.MODE_LEAD_CHOICES
 import de.privat.uhr.core.bedtime.REMINDER_CHOICES
+import de.privat.uhr.core.bedtime.SUNRISE_CHOICES
 import de.privat.uhr.core.bedtime.activeNight
 import de.privat.uhr.core.bedtime.activePause
 import de.privat.uhr.core.bedtime.isChanged
@@ -167,6 +169,8 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
                         onSound = { vm.setAlarmSound(it) },
                         onVibrate = { vm.setAlarmVibrate(it) },
                         onSnooze = { vm.setAlarmSnooze(it) },
+                        onSunrise = vm::setSunrise,
+                        onSunriseMinutes = vm::setSunriseMinutes,
                     )
                 }
             }
@@ -542,9 +546,12 @@ private fun WakeAlarmRows(
     onSound: (String?) -> Unit,
     onVibrate: (Boolean) -> Unit,
     onSnooze: (Int) -> Unit,
+    onSunrise: (Boolean) -> Unit,
+    onSunriseMinutes: (Int) -> Unit,
 ) {
     val context = LocalContext.current
     var snoozeDialog by remember { mutableStateOf(false) }
+    var sunriseDialog by rememberSaveable { mutableStateOf(false) }
     val pickRingtone = rememberRingtonePicker(onSound)
     SwitchRow(Icons.Outlined.WbSunny, stringResource(R.string.bedtime_alarm), a.enabled, nextWakeText(c, now), onEnabled)
     SettingRow(Icons.Outlined.MusicNote, stringResource(R.string.sound), ringtoneTitle(context, a.ringtoneUri)) { pickRingtone(a.ringtoneUri) }
@@ -553,6 +560,20 @@ private fun WakeAlarmRows(
         snoozeDialog = true
     }
     if (snoozeDialog) SnoozeDialog(a.snoozeMinutes, onDismiss = { snoozeDialog = false }) { snoozeDialog = false; onSnooze(it) }
+    SwitchRow(Icons.Outlined.WbTwilight, stringResource(R.string.bedtime_sunrise), c.sunrise, stringResource(R.string.bedtime_sunrise_desc), onSunrise)
+    if (c.sunrise) {
+        SettingRow(Icons.Outlined.Schedule, stringResource(R.string.bedtime_mode_starts), reminderText(c.sunriseMinutes)) { sunriseDialog = true }
+    }
+    if (sunriseDialog) {
+        ChoiceDialog(
+            title = stringResource(R.string.bedtime_sunrise),
+            choices = SUNRISE_CHOICES,
+            current = c.sunriseMinutes,
+            label = { reminderText(it) },
+            onDismiss = { sunriseDialog = false },
+            onPick = { sunriseDialog = false; onSunriseMinutes(it) },
+        )
+    }
 }
 
 /** "Tomorrow, 07:00" for the next wake-up, or that none is planned. */

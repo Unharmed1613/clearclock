@@ -188,4 +188,8 @@
     <string name="app_icon_minimal_dark">简约深色</string>
     <string name="app_icon_hint">更换后，clearclock 可能会从主屏幕上消失。您可以在应用列表中找到带有新图标的 clearclock。</string>
     <string name="app_icon_failed">无法更改图标。</string>
+    <string name="channel_sunrise">日出</string>
+    <string name="bedtime_sunrise">日出</string>
+    <string name="bedtime_sunrise_desc">闹钟响起前屏幕逐渐变亮</string>
+    <string name="sunrise_stop">停止日出</string>
 </resources>

@@ -193,4 +193,8 @@
     <string name="app_icon_minimal_dark">मिनिमल डार्क</string>
     <string name="app_icon_hint">बदलने के बाद clearclock आपकी होम स्क्रीन से हट सकता है। नए आइकन के साथ यह आपकी ऐप सूची में मिलेगा।</string>
     <string name="app_icon_failed">आइकन नहीं बदला जा सका।</string>
+    <string name="channel_sunrise">सूर्योदय</string>
+    <string name="bedtime_sunrise">सूर्योदय</string>
+    <string name="bedtime_sunrise_desc">अलार्म से पहले स्क्रीन धीरे-धीरे रोशन होती है</string>
+    <string name="sunrise_stop">सूर्योदय रोकें</string>
 </resources>

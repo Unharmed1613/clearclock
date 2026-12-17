@@ -94,6 +94,8 @@ class BedtimeViewModel(
         engine.setModeLead(minutes)
         _ruleId.value = repo.zenRuleId()
     }
+    fun setSunrise(on: Boolean) = change { it.copy(sunrise = on) }
+    fun setSunriseMinutes(minutes: Int) = change { it.copy(sunriseMinutes = minutes) }
     fun setEffects(effects: DisplayEffects) = change { it.copy(effects = effects) }
     fun setPause(until: LocalDate?) = change { it.copy(pauseUntil = until) }
 

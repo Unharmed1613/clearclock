@@ -203,4 +203,8 @@
     <string name="app_icon_minimal_dark">Minimalna ciemna</string>
     <string name="app_icon_hint">Po zmianie clearclock może zniknąć z ekranu głównego. Znajdziesz aplikację z nową ikoną na liście aplikacji.</string>
     <string name="app_icon_failed">Nie udało się zmienić ikony.</string>
+    <string name="channel_sunrise">Wschód słońca</string>
+    <string name="bedtime_sunrise">Wschód słońca</string>
+    <string name="bedtime_sunrise_desc">Ekran powoli się rozjaśnia przed alarmem</string>
+    <string name="sunrise_stop">Zatrzymaj wschód słońca</string>
 </resources>

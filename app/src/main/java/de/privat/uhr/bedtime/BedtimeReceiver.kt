@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import de.privat.uhr.bedtime.sunrise.SunriseNotifications
 import de.privat.uhr.common.Graph
 import de.privat.uhr.common.launchAsync
 import de.privat.uhr.core.bedtime.reminderStaleAtStart
@@ -53,6 +54,12 @@ class BedtimeReceiver : BroadcastReceiver() {
                 // At wake the reminder is stale; its buttons must not act on another night.
                 BedtimeNotifications.cancel(context)
                 Graph.bedtimeEngine.sync()
+            }
+            ACTION_SUNRISE -> launchSafely {
+                // Marks the morning as handled and ends the display effects, also when the light is skipped below.
+                val wake = Graph.bedtimeEngine.beginSunrise() ?: return@launchSafely
+                if (SunriseNotifications.phoneInUse(context)) return@launchSafely
+                SunriseNotifications.show(context, System.currentTimeMillis(), wake.toInstant().toEpochMilli())
             }
             ACTION_START_NOW -> launchSafely {
                 BedtimeNotifications.cancel(context)

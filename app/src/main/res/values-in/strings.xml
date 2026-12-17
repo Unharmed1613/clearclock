@@ -188,4 +188,8 @@
     <string name="app_icon_minimal_dark">Minimal gelap</string>
     <string name="app_icon_hint">Setelah diganti, clearclock mungkin hilang dari layar utama Anda. Anda akan menemukannya dengan ikon baru di daftar aplikasi.</string>
     <string name="app_icon_failed">Ikon tidak dapat diubah.</string>
+    <string name="channel_sunrise">Matahari terbit</string>
+    <string name="bedtime_sunrise">Matahari terbit</string>
+    <string name="bedtime_sunrise_desc">Layar perlahan makin terang sebelum alarm</string>
+    <string name="sunrise_stop">Hentikan matahari terbit</string>
 </resources>

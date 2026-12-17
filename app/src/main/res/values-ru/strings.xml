@@ -203,4 +203,8 @@
     <string name="app_icon_minimal_dark">Минималистичный тёмный</string>
     <string name="app_icon_hint">После смены clearclock может исчезнуть с главного экрана. Вы найдёте приложение с новым значком в списке приложений.</string>
     <string name="app_icon_failed">Не удалось изменить значок.</string>
+    <string name="channel_sunrise">Рассвет</string>
+    <string name="bedtime_sunrise">Рассвет</string>
+    <string name="bedtime_sunrise_desc">Экран постепенно становится ярче перед будильником</string>
+    <string name="sunrise_stop">Остановить рассвет</string>
 </resources>

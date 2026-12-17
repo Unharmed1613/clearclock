@@ -105,6 +105,16 @@
             android:taskAffinity="${applicationId}.ring"
             android:directBootAware="true" />
 
+        <activity
+            android:name=".bedtime.sunrise.SunriseActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:taskAffinity="${applicationId}.sunrise"
+            android:directBootAware="true" />
+
         <service
             android:name=".alarm.ring.RingService"
             android:exported="false"

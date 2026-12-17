@@ -203,4 +203,8 @@
     <string name="app_icon_minimal_dark">Мінімалістичний темний</string>
     <string name="app_icon_hint">Після зміни clearclock може зникнути з головного екрана. Ви знайдете застосунок із новим значком у списку застосунків.</string>
     <string name="app_icon_failed">Не вдалося змінити значок.</string>
+    <string name="channel_sunrise">Світанок</string>
+    <string name="bedtime_sunrise">Світанок</string>
+    <string name="bedtime_sunrise_desc">Екран поступово світлішає перед будильником</string>
+    <string name="sunrise_stop">Зупинити світанок</string>
 </resources>

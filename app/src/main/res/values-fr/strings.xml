@@ -198,4 +198,8 @@
     <string name="app_icon_minimal_dark">Minimal sombre</string>
     <string name="app_icon_hint">Après le changement, clearclock peut disparaître de votre écran d’accueil. Vous le retrouverez avec la nouvelle icône dans la liste de vos applis.</string>
     <string name="app_icon_failed">Impossible de changer l’icône.</string>
+    <string name="channel_sunrise">Lever du soleil</string>
+    <string name="bedtime_sunrise">Lever du soleil</string>
+    <string name="bedtime_sunrise_desc">L\'écran s\'éclaire peu à peu avant l\'alarme</string>
+    <string name="sunrise_stop">Arrêter le lever du soleil</string>
 </resources>

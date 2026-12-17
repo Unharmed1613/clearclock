@@ -192,4 +192,8 @@
     <string name="app_icon_minimal_dark">Minimal dunkel</string>
     <string name="app_icon_hint">Nach dem Wechsel kann clearclock vom Startbildschirm verschwinden. Du findest es mit dem neuen Icon in der App-Übersicht.</string>
     <string name="app_icon_failed">Das Icon konnte nicht geändert werden.</string>
+    <string name="channel_sunrise">Sonnenaufgang</string>
+    <string name="bedtime_sunrise">Sonnenaufgang</string>
+    <string name="bedtime_sunrise_desc">Der Bildschirm wird vor dem Wecker langsam heller</string>
+    <string name="sunrise_stop">Sonnenaufgang beenden</string>
 </resources>
