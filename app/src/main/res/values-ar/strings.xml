@@ -38,6 +38,9 @@
     <string name="bedtime_off">إيقاف</string>
     <string name="bedtime_dnd">عدم الإزعاج</string>
     <string name="bedtime_dnd_hint">من وقت النوم حتى وقت الاستيقاظ</string>
+    <string name="bedtime_dnd_hint_lead">بدءًا من %1$s قبل وقت النوم حتى وقت الاستيقاظ</string>
+    <string name="bedtime_mode_starts">يبدأ</string>
+    <string name="bedtime_mode_at_bedtime">عند وقت النوم</string>
     <string name="bedtime_dnd_no_access">يحتاج وضع عدم الإزعاج إلى إذن. التذكيرات ومنبّه الاستيقاظ تعمل بدونه.</string>
     <string name="bedtime_dnd_grant">منح الإذن</string>
     <string name="bedtime_mode_settings">إعدادات الوضع</string>

@@ -38,6 +38,9 @@
     <string name="bedtime_off">Wył.</string>
     <string name="bedtime_dnd">Nie przeszkadzać</string>
     <string name="bedtime_dnd_hint">Od pory snu do pobudki</string>
+    <string name="bedtime_dnd_hint_lead">Od %1$s przed porą snu do pobudki</string>
+    <string name="bedtime_mode_starts">Początek</string>
+    <string name="bedtime_mode_at_bedtime">O porze snu</string>
     <string name="bedtime_dnd_no_access">Tryb Nie przeszkadzać wymaga dostępu. Przypomnienia i alarm pobudki działają bez niego.</string>
     <string name="bedtime_dnd_grant">Przyznaj dostęp</string>
     <string name="bedtime_mode_settings">Ustawienia trybu</string>

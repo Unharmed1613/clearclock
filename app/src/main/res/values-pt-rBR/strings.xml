@@ -38,6 +38,9 @@
     <string name="bedtime_off">Desativado</string>
     <string name="bedtime_dnd">Não perturbe</string>
     <string name="bedtime_dnd_hint">Da hora de dormir até a hora de acordar</string>
+    <string name="bedtime_dnd_hint_lead">De %1$s antes da hora de dormir até a hora de acordar</string>
+    <string name="bedtime_mode_starts">Começa</string>
+    <string name="bedtime_mode_at_bedtime">Na hora de dormir</string>
     <string name="bedtime_dnd_no_access">O Não perturbe precisa de acesso. Os lembretes e o alarme para despertar funcionam sem ele.</string>
     <string name="bedtime_dnd_grant">Conceder acesso</string>
     <string name="bedtime_mode_settings">Configurações do modo</string>

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.InvertColors
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.Wallpaper
@@ -86,6 +87,7 @@ import de.privat.uhr.common.ringtoneTitle
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.DisplayEffects
 import de.privat.uhr.core.bedtime.NightTimes
+import de.privat.uhr.core.bedtime.MODE_LEAD_CHOICES
 import de.privat.uhr.core.bedtime.REMINDER_CHOICES
 import de.privat.uhr.core.bedtime.activeNight
 import de.privat.uhr.core.bedtime.activePause
@@ -153,7 +155,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
         }
         item {
             Section(stringResource(R.string.bedtime_dnd)) {
-                DndRows(c, access, ruleId, onDnd = vm::setDnd, onEffects = vm::setEffects)
+                DndRows(c, access, ruleId, onDnd = vm::setDnd, onLead = vm::setModeLead, onEffects = vm::setEffects)
             }
         }
         alarm?.let { a ->
@@ -402,9 +404,11 @@ private fun RemindersRows(c: BedtimeConfig, onFirst: (Int?) -> Unit, onSecond: (
     SettingRow(Icons.Outlined.NotificationsActive, stringResource(R.string.bedtime_reminder_first), reminderText(c.reminder1Minutes)) { picking = 1 }
     SettingRow(Icons.Outlined.NotificationsActive, stringResource(R.string.bedtime_reminder_second), reminderText(c.reminder2Minutes)) { picking = 2 }
     if (picking != 0) {
-        ReminderDialog(
+        ChoiceDialog(
             title = stringResource(if (picking == 1) R.string.bedtime_reminder_first else R.string.bedtime_reminder_second),
+            choices = listOf<Int?>(null) + REMINDER_CHOICES,
             current = if (picking == 1) c.reminder1Minutes else c.reminder2Minutes,
+            label = { reminderText(it) },
             onDismiss = { picking = 0 },
             onPick = { m -> if (picking == 1) onFirst(m) else onSecond(m); picking = 0 },
         )
@@ -416,9 +420,21 @@ private fun reminderText(minutes: Int?): String =
     if (minutes == null) stringResource(R.string.bedtime_off)
     else stringResource(R.string.bedtime_before, formatDurationShort(LocalContext.current, Duration.ofMinutes(minutes.toLong())))
 
+/** When the mode starts: at bed time, or "1 hr before" like the reminders. */
 @Composable
-private fun ReminderDialog(title: String, current: Int?, onDismiss: () -> Unit, onPick: (Int?) -> Unit) {
-    val choices = listOf<Int?>(null) + REMINDER_CHOICES
+private fun modeLeadText(minutes: Int): String =
+    if (minutes == 0) stringResource(R.string.bedtime_mode_at_bedtime) else reminderText(minutes)
+
+/** A single-choice list of minute values, as used by the reminders and the start of the mode. */
+@Composable
+private fun <T> ChoiceDialog(
+    title: String,
+    choices: List<T>,
+    current: T,
+    label: @Composable (T) -> String,
+    onDismiss: () -> Unit,
+    onPick: (T) -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -432,7 +448,7 @@ private fun ReminderDialog(title: String, current: Int?, onDismiss: () -> Unit, 
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(selected = m == current, onClick = null, modifier = Modifier.padding(end = 16.dp))
-                        Text(reminderText(m), style = MaterialTheme.typography.bodyLarge)
+                        Text(label(m), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             }
@@ -448,11 +464,30 @@ private fun DndRows(
     access: Boolean,
     ruleId: String?,
     onDnd: (Boolean) -> Unit,
+    onLead: (Int) -> Unit,
     onEffects: (DisplayEffects) -> Unit,
 ) {
     val context = LocalContext.current
-    SwitchRow(Icons.Outlined.DoNotDisturbOn, stringResource(R.string.bedtime_dnd), c.dnd, stringResource(R.string.bedtime_dnd_hint), onDnd)
+    val lead = if (c.dnd) c.modeLeadMinutes else 0
+    val hint = if (lead > 0) {
+        stringResource(R.string.bedtime_dnd_hint_lead, formatDurationShort(context, Duration.ofMinutes(lead.toLong())))
+    } else {
+        stringResource(R.string.bedtime_dnd_hint)
+    }
+    SwitchRow(Icons.Outlined.DoNotDisturbOn, stringResource(R.string.bedtime_dnd), c.dnd, hint, onDnd)
     if (!c.dnd) return
+    var pickingLead by rememberSaveable { mutableStateOf(false) }
+    SettingRow(Icons.Outlined.Schedule, stringResource(R.string.bedtime_mode_starts), modeLeadText(c.modeLeadMinutes)) { pickingLead = true }
+    if (pickingLead) {
+        ChoiceDialog(
+            title = stringResource(R.string.bedtime_mode_starts),
+            choices = MODE_LEAD_CHOICES,
+            current = c.modeLeadMinutes,
+            label = { modeLeadText(it) },
+            onDismiss = { pickingLead = false },
+            onPick = { m -> onLead(m); pickingLead = false },
+        )
+    }
     if (!access) {
         Column(Modifier.padding(start = 60.dp, end = 20.dp, bottom = 16.dp)) {
             Text(stringResource(R.string.bedtime_dnd_no_access), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

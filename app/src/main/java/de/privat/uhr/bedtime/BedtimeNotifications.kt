@@ -20,13 +20,14 @@ import java.time.ZonedDateTime
 object BedtimeNotifications {
     private const val REQUEST_OPEN = 4
 
+    /** Returns true if the reminder was posted. */
     @Suppress("MissingPermission")
-    fun showReminder(context: Context, stage: Int, bedAt: ZonedDateTime) {
+    fun showReminder(context: Context, stage: Int, bedAt: ZonedDateTime): Boolean {
         val nm = NotificationManagerCompat.from(context)
-        if (!nm.areNotificationsEnabled()) return
+        if (!nm.areNotificationsEnabled()) return false
         // The reminder and its buttons belong to this night only: it disappears at bed time.
         val untilBed = Duration.between(ZonedDateTime.now(), bedAt)
-        if (untilBed <= Duration.ZERO) return
+        if (untilBed <= Duration.ZERO) return false
         val text = if (stage == 1) {
             context.getString(R.string.bedtime_reminder_1, formatClockMillis(context, bedAt.toInstant().toEpochMilli()))
         } else {
@@ -56,6 +57,7 @@ object BedtimeNotifications {
             .addAction(0, context.getString(R.string.bedtime_skip_tonight), broadcast(context, BedtimeReceiver.ACTION_SKIP_TONIGHT))
             .build()
         nm.notify(Notifications.ID_BEDTIME_REMINDER, n)
+        return true
     }
 
     fun cancel(context: Context) =

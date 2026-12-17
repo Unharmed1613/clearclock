@@ -38,6 +38,9 @@
     <string name="bedtime_off">關閉</string>
     <string name="bedtime_dnd">零打擾</string>
     <string name="bedtime_dnd_hint">從就寢時間到起床時間</string>
+    <string name="bedtime_dnd_hint_lead">從就寢前 %1$s 到起床時間</string>
+    <string name="bedtime_mode_starts">開始時間</string>
+    <string name="bedtime_mode_at_bedtime">就寢時</string>
     <string name="bedtime_dnd_no_access">零打擾模式需要存取權。提醒和起床鬧鐘不需要此權限也能運作。</string>
     <string name="bedtime_dnd_grant">授予存取權</string>
     <string name="bedtime_mode_settings">模式設定</string>

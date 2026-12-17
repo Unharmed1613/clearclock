@@ -38,6 +38,9 @@
     <string name="bedtime_off">Uit</string>
     <string name="bedtime_dnd">Niet storen</string>
     <string name="bedtime_dnd_hint">Van bedtijd tot de wektijd</string>
+    <string name="bedtime_dnd_hint_lead">Van %1$s voor bedtijd tot de wektijd</string>
+    <string name="bedtime_mode_starts">Begint</string>
+    <string name="bedtime_mode_at_bedtime">Op bedtijd</string>
     <string name="bedtime_dnd_no_access">Niet storen heeft toegang nodig. Herinneringen en de wekker werken ook zonder.</string>
     <string name="bedtime_dnd_grant">Toegang geven</string>
     <string name="bedtime_mode_settings">Modusinstellingen</string>

@@ -10,6 +10,7 @@ import de.privat.uhr.common.Graph
 import de.privat.uhr.common.launchAsync
 import de.privat.uhr.core.bedtime.shouldShowReminder
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
 
@@ -26,8 +27,27 @@ class BedtimeReceiver : BroadcastReceiver() {
                     Graph.bedtimeEngine.sync()
                 }
             }
-            ACTION_START, ACTION_END -> launchSafely {
-                // At bed time and at wake the reminder is stale; its buttons must not act on another night.
+            ACTION_START -> launchSafely {
+                val stage = intent.getIntExtra(EXTRA_REMINDER_STAGE, 0)
+                try {
+                    if (stage == 1 || stage == 2) {
+                        // The reminder due at this very instant comes first, before the mode can hold it back; it replaces
+                        // an earlier one. The mode follows a moment later (well inside goAsync's time limit).
+                        if (showReminder(context, stage, intent.getLongExtra(EXTRA_PLANNED_AT, 0L))) {
+                            delay(REMINDER_BEFORE_MODE_MILLIS)
+                        } else {
+                            BedtimeNotifications.cancel(context)
+                        }
+                    } else {
+                        // At the start of the mode an earlier reminder is stale; its buttons must not act on another night.
+                        BedtimeNotifications.cancel(context)
+                    }
+                } finally {
+                    Graph.bedtimeEngine.sync()
+                }
+            }
+            ACTION_END -> launchSafely {
+                // At wake the reminder is stale; its buttons must not act on another night.
                 BedtimeNotifications.cancel(context)
                 Graph.bedtimeEngine.sync()
             }
@@ -71,14 +91,14 @@ class BedtimeReceiver : BroadcastReceiver() {
 
     /**
      * Shows the reminder unless it fired more than 5 min late. The bed time is the planned reminder time plus the
-     * stage's lead from the config (a config change reschedules the events, so the two agree).
+     * stage's lead from the config (a config change reschedules the events, so the two agree). True if posted.
      */
-    private suspend fun showReminder(context: Context, stage: Int, plannedAt: Long) {
-        if (!shouldShowReminder(plannedAt, System.currentTimeMillis())) return
+    private suspend fun showReminder(context: Context, stage: Int, plannedAt: Long): Boolean {
+        if (!shouldShowReminder(plannedAt, System.currentTimeMillis())) return false
         val config = Graph.bedtime.load()
-        val lead = (if (stage == 1) config.reminder1Minutes else config.reminder2Minutes) ?: return
+        val lead = (if (stage == 1) config.reminder1Minutes else config.reminder2Minutes) ?: return false
         val bedAt = Instant.ofEpochMilli(plannedAt).plusSeconds(lead * 60L).atZone(ZoneId.systemDefault())
-        BedtimeNotifications.showReminder(context, stage, bedAt)
+        return BedtimeNotifications.showReminder(context, stage, bedAt)
     }
 
     companion object {
@@ -90,6 +110,9 @@ class BedtimeReceiver : BroadcastReceiver() {
         const val ACTION_SKIP_TONIGHT = "de.privat.uhr.action.BEDTIME_SKIP_TONIGHT"
         /** Epoch millis the event was planned for. */
         const val EXTRA_PLANNED_AT = "planned_at"
+        /** On a start: the reminder stage (1 or 2) due at the same instant, shown before the mode comes on. */
+        const val EXTRA_REMINDER_STAGE = "reminder_stage"
+        private const val REMINDER_BEFORE_MODE_MILLIS = 2_000L
         private const val TAG = "BedtimeReceiver"
     }
 }

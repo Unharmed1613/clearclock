@@ -38,6 +38,9 @@
     <string name="bedtime_off">Nonaktif</string>
     <string name="bedtime_dnd">Jangan Ganggu</string>
     <string name="bedtime_dnd_hint">Dari waktu tidur hingga waktu bangun</string>
+    <string name="bedtime_dnd_hint_lead">Dari %1$s sebelum waktu tidur hingga waktu bangun</string>
+    <string name="bedtime_mode_starts">Mulai</string>
+    <string name="bedtime_mode_at_bedtime">Saat waktu tidur</string>
     <string name="bedtime_dnd_no_access">Jangan Ganggu memerlukan akses. Pengingat dan alarm bangun tetap berfungsi tanpanya.</string>
     <string name="bedtime_dnd_grant">Berikan akses</string>
     <string name="bedtime_mode_settings">Setelan mode</string>

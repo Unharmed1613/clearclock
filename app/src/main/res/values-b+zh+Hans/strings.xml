@@ -38,6 +38,9 @@
     <string name="bedtime_off">关闭</string>
     <string name="bedtime_dnd">勿扰模式</string>
     <string name="bedtime_dnd_hint">从就寝时间到起床时间</string>
+    <string name="bedtime_dnd_hint_lead">从就寝前 %1$s 到起床时间</string>
+    <string name="bedtime_mode_starts">开始时间</string>
+    <string name="bedtime_mode_at_bedtime">就寝时</string>
     <string name="bedtime_dnd_no_access">勿扰模式需要访问权限。提醒和起床闹钟无需此权限也能使用。</string>
     <string name="bedtime_dnd_grant">授予权限</string>
     <string name="bedtime_mode_settings">模式设置</string>

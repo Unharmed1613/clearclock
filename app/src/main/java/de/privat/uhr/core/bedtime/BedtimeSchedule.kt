@@ -38,15 +38,32 @@ data class BedtimeConfig(
     /** "Start now" instant; belongs to [eveningForStartNow] of that instant. */
     val startedEarlyAt: ZonedDateTime? = null,
     val endedByHand: LocalDate? = null,
+    /** Minutes the mode starts before bed time (one of [MODE_LEAD_CHOICES]); 0 = at bed time. */
+    val modeLeadMinutes: Int = 0,
 )
 
-data class NightWindow(val evening: LocalDate, val bedAt: ZonedDateTime, val wakeAt: ZonedDateTime)
+/** Lead times offered for the start of the mode, in minutes before bed time. */
+val MODE_LEAD_CHOICES = listOf(0, 15, 30, 60, 120)
+private const val MAX_MODE_LEAD = 120
+
+/**
+ * One night. [bedAt] is the real bed time (reminders, texts); the mode runs from [modeAt] (bed time minus the lead,
+ * never before the previous night's wake time) until [wakeAt].
+ */
+data class NightWindow(
+    val evening: LocalDate,
+    val bedAt: ZonedDateTime,
+    val wakeAt: ZonedDateTime,
+    val modeAt: ZonedDateTime = bedAt,
+)
 
 data class BedtimeEvents(
     val reminder1: ZonedDateTime?,
     val reminder2: ZonedDateTime?,
     val start: ZonedDateTime?,
     val end: ZonedDateTime?,
+    /** Reminder stage (1 or 2) due at the same instant as [start]: the start shows it first instead of its own event. */
+    val startReminder: Int? = null,
 )
 
 private val NOON = LocalTime.NOON
@@ -63,6 +80,17 @@ fun BedtimeConfig.timesFor(evening: LocalDate): NightTimes =
  * Times go through ZonedDateTime like core/alarm/nextTrigger: gap moves forward, overlap uses the earlier offset.
  */
 fun BedtimeConfig.window(evening: LocalDate, zone: ZoneId): NightWindow {
+    val night = bedAndWake(evening, zone)
+    val lead = effectiveModeLead()
+    if (lead == 0) return night
+    val previousWake = bedAndWake(evening.minusDays(1), zone).wakeAt
+    var modeAt = night.bedAt.minusMinutes(lead.toLong())
+    // Only absurd schedules get here: the mode never starts before the previous night has ended.
+    if (!modeAt.isAfter(previousWake)) modeAt = minOf(previousWake, night.bedAt)
+    return night.copy(modeAt = modeAt)
+}
+
+private fun BedtimeConfig.bedAndWake(evening: LocalDate, zone: ZoneId): NightWindow {
     val times = timesFor(evening)
     val bedDate = if (times.bed >= NOON) evening else evening.plusDays(1)
     val bedAt = ZonedDateTime.of(bedDate, times.bed, zone).withEarlierOffsetAtOverlap()
@@ -71,6 +99,19 @@ fun BedtimeConfig.window(evening: LocalDate, zone: ZoneId): NightWindow {
         wakeAt = ZonedDateTime.of(bedDate.plusDays(1), times.wake, zone).withEarlierOffsetAtOverlap()
     }
     return NightWindow(evening, bedAt, wakeAt)
+}
+
+/** The lead only matters while the mode is on; a corrupt stored value is clamped. */
+private fun BedtimeConfig.effectiveModeLead(): Int = if (dnd) modeLeadMinutes.coerceIn(0, MAX_MODE_LEAD) else 0
+
+/**
+ * Stores a new lead. A running mode that would stop under the new lead (lead reduced in the evening) stays on, as
+ * after "Start now": the mode is never switched off and on again within one night.
+ */
+fun BedtimeConfig.withModeLead(minutes: Int, now: ZonedDateTime): BedtimeConfig {
+    val changed = copy(modeLeadMinutes = minutes)
+    if (activeNight(now) == null || changed.activeNight(now) != null) return changed
+    return changed.copy(startedEarlyAt = now)
 }
 
 fun BedtimeConfig.isPaused(evening: LocalDate): Boolean {
@@ -108,7 +149,7 @@ fun BedtimeConfig.activeNight(now: ZonedDateTime): NightWindow? {
         if (!setting(this, evening).bedOn || isPaused(evening)) continue
         if (skipped == evening || endedByHand == evening) continue
         val w = window(evening, now.zone)
-        if (!now.isBefore(w.bedAt) && now.isBefore(w.wakeAt)) return w
+        if (!now.isBefore(w.modeAt) && now.isBefore(w.wakeAt)) return w
     }
     val early = startedEarlyAt ?: return null
     val evening = eveningForStartNow(early)
@@ -131,9 +172,19 @@ fun BedtimeConfig.nextEvents(now: ZonedDateTime): BedtimeEvents {
     fun reminder(minutes: Int?): ZonedDateTime? =
         minutes?.let { m -> earliest(nights.map { it.bedAt.minusMinutes(m.toLong()) }) }
 
-    val start = earliest(nights.map { it.bedAt })
-    val end = activeNight(now)?.wakeAt ?: nights.firstOrNull { it.bedAt == start }?.wakeAt
-    return BedtimeEvents(reminder(reminder1Minutes), reminder(reminder2Minutes), start, end)
+    val start = earliest(nights.map { it.modeAt })
+    val end = activeNight(now)?.wakeAt ?: nights.firstOrNull { it.modeAt == start }?.wakeAt
+    var reminder1 = reminder(reminder1Minutes)
+    var reminder2 = reminder(reminder2Minutes)
+    // A reminder due exactly at the start of the mode is shown by the start itself, first and before the mode
+    // silences it; two separate alarms at the same instant would race.
+    val lead = effectiveModeLead()
+    var startReminder: Int? = null
+    if (lead > 0 && start != null) {
+        if (reminder2Minutes == lead && reminder2 == start) { reminder2 = null; startReminder = 2 }
+        if (reminder1Minutes == lead && reminder1 == start) { reminder1 = null; startReminder = 1 }
+    }
+    return BedtimeEvents(reminder1, reminder2, start, end, startReminder)
 }
 
 fun needsChargingHint(levelPercent: Int, charging: Boolean): Boolean =

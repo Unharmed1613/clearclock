@@ -1,5 +1,6 @@
 package de.privat.uhr.bedtime.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import de.privat.uhr.core.bedtime.BedtimeConfig
@@ -33,6 +34,8 @@ data class BedtimeSettingsEntity(
     val endedByHandEpochDay: Long?,
     val zenRuleId: String?,
     val filterSetByUs: Boolean,
+    /** Minutes the mode starts before bed time; added in database version 4. */
+    @ColumnInfo(defaultValue = "0") val modeLeadMinutes: Int = 0,
 )
 
 /** One row per weekday of the evening; [dayOfWeek] = [DayOfWeek.getValue] (1 = Monday). */
@@ -73,6 +76,7 @@ fun toConfig(s: BedtimeSettingsEntity?, nights: List<BedtimeNightEntity>, zone: 
         skipped = s.skippedEpochDay?.let(LocalDate::ofEpochDay),
         startedEarlyAt = s.startedEarlyAtMillis?.let { ZonedDateTime.ofInstant(Instant.ofEpochMilli(it), zone) },
         endedByHand = s.endedByHandEpochDay?.let(LocalDate::ofEpochDay),
+        modeLeadMinutes = s.modeLeadMinutes,
     )
 }
 
@@ -97,6 +101,7 @@ fun BedtimeConfig.toEntities(
         endedByHandEpochDay = endedByHand?.toEpochDay(),
         zenRuleId = zenRuleId,
         filterSetByUs = filterSetByUs,
+        modeLeadMinutes = modeLeadMinutes,
     )
     val rows = DayOfWeek.entries.map { day ->
         val n = nights[day] ?: NightSetting()

@@ -7,6 +7,7 @@ import de.privat.uhr.core.bedtime.activeNight
 import de.privat.uhr.core.bedtime.eveningForStartNow
 import de.privat.uhr.core.bedtime.nextEvents
 import de.privat.uhr.core.bedtime.window
+import de.privat.uhr.core.bedtime.withModeLead
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -53,6 +54,13 @@ class BedtimeEngine(
                 endedByHand = it.endedByHand.takeIf { d -> d != evening },
             )
         }
+        syncLocked()
+    }
+
+    /** Stores when the mode starts; a running mode stays on even if the new lead would start it later. */
+    suspend fun setModeLead(minutes: Int) = lock.withLock {
+        val now = clock()
+        repo.update { it.withModeLead(minutes, now) }
         syncLocked()
     }
 
@@ -108,7 +116,7 @@ class BedtimeEngine(
             val next = config.nextEvents(now)
             events.set(BedtimeEvent.REMINDER_1, next.reminder1)
             events.set(BedtimeEvent.REMINDER_2, next.reminder2)
-            events.set(BedtimeEvent.START, next.start)
+            events.setStart(next.start, next.startReminder)
             events.set(BedtimeEvent.END, next.end)
         }
 

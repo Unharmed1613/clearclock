@@ -38,6 +38,9 @@
     <string name="bedtime_off">Désactivé</string>
     <string name="bedtime_dnd">Ne pas déranger</string>
     <string name="bedtime_dnd_hint">De l’heure du coucher à l’heure du réveil</string>
+    <string name="bedtime_dnd_hint_lead">De %1$s avant l’heure du coucher à l’heure du réveil</string>
+    <string name="bedtime_mode_starts">Début</string>
+    <string name="bedtime_mode_at_bedtime">À l’heure du coucher</string>
     <string name="bedtime_dnd_no_access">Ne pas déranger nécessite un accès. Les rappels et l’alarme de réveil fonctionnent sans.</string>
     <string name="bedtime_dnd_grant">Autoriser l’accès</string>
     <string name="bedtime_mode_settings">Paramètres du mode</string>

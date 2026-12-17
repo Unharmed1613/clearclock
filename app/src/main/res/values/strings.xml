@@ -39,6 +39,9 @@
     <string name="bedtime_off">Off</string>
     <string name="bedtime_dnd">Do Not Disturb</string>
     <string name="bedtime_dnd_hint">From bedtime until the wake-up time</string>
+    <string name="bedtime_dnd_hint_lead">From %1$s before bedtime until the wake-up time</string>
+    <string name="bedtime_mode_starts">Starts</string>
+    <string name="bedtime_mode_at_bedtime">At bedtime</string>
     <string name="bedtime_dnd_no_access">Do Not Disturb needs access. Reminders and the wake-up alarm work without it.</string>
     <string name="bedtime_dnd_grant">Grant access</string>
     <string name="bedtime_mode_settings">Mode settings</string>

@@ -38,6 +38,9 @@
     <string name="bedtime_off">Aus</string>
     <string name="bedtime_dnd">Bitte nicht stören</string>
     <string name="bedtime_dnd_hint">Von der Schlafenszeit bis zum Aufwachen</string>
+    <string name="bedtime_dnd_hint_lead">Ab %1$s vor der Schlafenszeit bis zum Aufwachen</string>
+    <string name="bedtime_mode_starts">Beginnt</string>
+    <string name="bedtime_mode_at_bedtime">Zur Schlafenszeit</string>
     <string name="bedtime_dnd_no_access">Für „Bitte nicht stören“ braucht die App Zugriff. Erinnerungen und Wecker funktionieren auch ohne.</string>
     <string name="bedtime_dnd_grant">Zugriff erlauben</string>
     <string name="bedtime_mode_settings">Modus-Einstellungen</string>

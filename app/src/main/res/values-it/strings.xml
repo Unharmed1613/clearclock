@@ -38,6 +38,9 @@
     <string name="bedtime_off">Disattivato</string>
     <string name="bedtime_dnd">Non disturbare</string>
     <string name="bedtime_dnd_hint">Dall’ora di dormire fino alla sveglia</string>
+    <string name="bedtime_dnd_hint_lead">Da %1$s prima dell’ora di dormire fino alla sveglia</string>
+    <string name="bedtime_mode_starts">Inizio</string>
+    <string name="bedtime_mode_at_bedtime">All’ora di dormire</string>
     <string name="bedtime_dnd_no_access">Non disturbare richiede l’accesso. I promemoria e la sveglia funzionano anche senza.</string>
     <string name="bedtime_dnd_grant">Concedi accesso</string>
     <string name="bedtime_mode_settings">Impostazioni modalità</string>

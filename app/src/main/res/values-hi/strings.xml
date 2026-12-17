@@ -38,6 +38,9 @@
     <string name="bedtime_off">बंद</string>
     <string name="bedtime_dnd">परेशान न करें</string>
     <string name="bedtime_dnd_hint">सोने के समय से जागने के समय तक</string>
+    <string name="bedtime_dnd_hint_lead">सोने के समय से %1$s पहले से जागने के समय तक</string>
+    <string name="bedtime_mode_starts">शुरू होता है</string>
+    <string name="bedtime_mode_at_bedtime">सोने के समय पर</string>
     <string name="bedtime_dnd_no_access">परेशान न करें के लिए ऐक्सेस चाहिए। रिमाइंडर और जागने का अलार्म इसके बिना भी काम करते हैं।</string>
     <string name="bedtime_dnd_grant">ऐक्सेस दें</string>
     <string name="bedtime_mode_settings">मोड सेटिंग</string>

@@ -38,6 +38,9 @@
     <string name="bedtime_off">Выкл.</string>
     <string name="bedtime_dnd">Не беспокоить</string>
     <string name="bedtime_dnd_hint">От отхода ко сну до пробуждения</string>
+    <string name="bedtime_dnd_hint_lead">Начиная за %1$s до отхода ко сну и до пробуждения</string>
+    <string name="bedtime_mode_starts">Начало</string>
+    <string name="bedtime_mode_at_bedtime">В момент отхода ко сну</string>
     <string name="bedtime_dnd_no_access">Для режима «Не беспокоить» нужен доступ. Напоминания и будильник работают и без него.</string>
     <string name="bedtime_dnd_grant">Предоставить доступ</string>
     <string name="bedtime_mode_settings">Настройки режима</string>

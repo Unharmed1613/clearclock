@@ -88,6 +88,9 @@ class BedtimeViewModel(
     fun setReminder1(minutes: Int?) = change { it.copy(reminder1Minutes = minutes) }
     fun setReminder2(minutes: Int?) = change { it.copy(reminder2Minutes = minutes) }
     fun setDnd(on: Boolean) = change { it.copy(dnd = on) }
+
+    /** Through the engine, which keeps a running mode on when the new lead would start it later. */
+    fun setModeLead(minutes: Int) = viewModelScope.launch { engine.setModeLead(minutes) }
     fun setEffects(effects: DisplayEffects) = change { it.copy(effects = effects) }
     fun setPause(until: LocalDate?) = change { it.copy(pauseUntil = until) }
 

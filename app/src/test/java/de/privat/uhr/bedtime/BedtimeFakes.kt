@@ -38,4 +38,10 @@ class FakeDnd(var access: Boolean = true) : BedtimeDnd {
 class FakeEvents : BedtimeEventScheduler {
     val at = mutableMapOf<BedtimeEvent, ZonedDateTime?>()
     override fun set(event: BedtimeEvent, at: ZonedDateTime?) { this.at[event] = at }
+    /** Reminder stage the pending start carries, if any. */
+    var startReminder: Int? = null
+    override fun setStart(at: ZonedDateTime?, reminderStage: Int?) {
+        this.at[BedtimeEvent.START] = at
+        startReminder = reminderStage
+    }
 }
