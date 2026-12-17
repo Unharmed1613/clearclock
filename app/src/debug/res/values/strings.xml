@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Debug builds only: tells them apart from the Play Store version on the phone. -->
-    <string name="app_name" translatable="false">clearclock dev</string>
+    <string name="app_name" translatable="false">ccdev</string>
 </resources>
