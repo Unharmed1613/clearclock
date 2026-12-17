@@ -209,4 +209,9 @@
     <string name="mood_delete_confirm">Alle Antworten zur Stimmung löschen?</string>
     <string name="mood_week">Deine Woche</string>
     <string name="mood_average">Schnitt</string>
+    <string name="cycles_title">Schlafzyklen</string>
+    <string name="cycles_wake_at">Aufwachen um</string>
+    <string name="cycles_sleep_now">Jetzt schlafen</string>
+    <string name="cycles_apply_confirm">%1$s → %2$s für alle Nächte übernehmen, die nicht von Hand geändert wurden?</string>
+    <string name="cycles_note">Ein Schlafzyklus dauert im Schnitt etwa 90 Minuten, ist aber von Mensch zu Mensch verschieden. 15 Minuten zum Einschlafen sind eingerechnet.</string>
 </resources>

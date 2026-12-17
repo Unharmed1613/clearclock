@@ -215,4 +215,9 @@
     <string name="mood_delete_confirm">¿Borrar todas las respuestas sobre el ánimo?</string>
     <string name="mood_week">Tu semana</string>
     <string name="mood_average">Media</string>
+    <string name="cycles_title">Ciclos de sueño</string>
+    <string name="cycles_wake_at">Despertar a las</string>
+    <string name="cycles_sleep_now">Dormir ahora</string>
+    <string name="cycles_apply_confirm">¿Usar %1$s → %2$s en todas las noches no cambiadas a mano?</string>
+    <string name="cycles_note">Un ciclo de sueño dura unos 90 minutos de media, pero varía de una persona a otra. Incluye 15 minutos para dormirse.</string>
 </resources>

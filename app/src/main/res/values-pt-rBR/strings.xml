@@ -215,4 +215,9 @@
     <string name="mood_delete_confirm">Apagar todas as respostas sobre o humor?</string>
     <string name="mood_week">Sua semana</string>
     <string name="mood_average">Média</string>
+    <string name="cycles_title">Ciclos de sono</string>
+    <string name="cycles_wake_at">Acordar às</string>
+    <string name="cycles_sleep_now">Dormir agora</string>
+    <string name="cycles_apply_confirm">Usar %1$s → %2$s em todas as noites não alteradas à mão?</string>
+    <string name="cycles_note">Um ciclo de sono dura em média cerca de 90 minutos, mas varia de pessoa para pessoa. Inclui 15 minutos para adormecer.</string>
 </resources>

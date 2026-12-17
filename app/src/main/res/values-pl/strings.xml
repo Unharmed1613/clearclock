@@ -220,4 +220,9 @@
     <string name="mood_delete_confirm">Usunąć wszystkie odpowiedzi o samopoczuciu?</string>
     <string name="mood_week">Twój tydzień</string>
     <string name="mood_average">Średnio</string>
+    <string name="cycles_title">Cykle snu</string>
+    <string name="cycles_wake_at">Pobudka o</string>
+    <string name="cycles_sleep_now">Śpij teraz</string>
+    <string name="cycles_apply_confirm">Użyć %1$s → %2$s dla wszystkich nocy niezmienionych ręcznie?</string>
+    <string name="cycles_note">Cykl snu trwa średnio około 90 minut, ale u każdego jest inny. Wliczono 15 minut na zaśnięcie.</string>
 </resources>

@@ -215,4 +215,9 @@
     <string name="mood_delete_confirm">Eliminare tutte le risposte sull’umore?</string>
     <string name="mood_week">La tua settimana</string>
     <string name="mood_average">Media</string>
+    <string name="cycles_title">Cicli del sonno</string>
+    <string name="cycles_wake_at">Sveglia alle</string>
+    <string name="cycles_sleep_now">Dormi ora</string>
+    <string name="cycles_apply_confirm">Usare %1$s → %2$s per tutte le notti non modificate a mano?</string>
+    <string name="cycles_note">Un ciclo del sonno dura in media circa 90 minuti, ma varia da persona a persona. Sono inclusi 15 minuti per addormentarsi.</string>
 </resources>

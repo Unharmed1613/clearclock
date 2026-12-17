@@ -210,4 +210,9 @@
     <string name="mood_delete_confirm">Delete all mood answers?</string>
     <string name="mood_week">Your week</string>
     <string name="mood_average">Average</string>
+    <string name="cycles_title">Sleep cycles</string>
+    <string name="cycles_wake_at">Wake up at</string>
+    <string name="cycles_sleep_now">Sleep now</string>
+    <string name="cycles_apply_confirm">Use %1$s → %2$s for all nights not changed by hand?</string>
+    <string name="cycles_note">A sleep cycle lasts about 90 minutes on average, but differs from person to person. 15 minutes to fall asleep are included.</string>
 </resources>

@@ -205,4 +205,9 @@
     <string name="mood_delete_confirm">Hapus semua jawaban suasana hati?</string>
     <string name="mood_week">Minggumu</string>
     <string name="mood_average">Rata-rata</string>
+    <string name="cycles_title">Siklus tidur</string>
+    <string name="cycles_wake_at">Bangun pukul</string>
+    <string name="cycles_sleep_now">Tidur sekarang</string>
+    <string name="cycles_apply_confirm">Pakai %1$s → %2$s untuk semua malam yang tidak diubah manual?</string>
+    <string name="cycles_note">Satu siklus tidur rata-rata sekitar 90 menit, tetapi berbeda pada setiap orang. Sudah termasuk 15 menit untuk tertidur.</string>
 </resources>

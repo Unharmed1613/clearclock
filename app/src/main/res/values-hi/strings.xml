@@ -210,4 +210,9 @@
     <string name="mood_delete_confirm">मूड के सभी जवाब मिटाएँ?</string>
     <string name="mood_week">आपका हफ़्ता</string>
     <string name="mood_average">औसत</string>
+    <string name="cycles_title">नींद के चक्र</string>
+    <string name="cycles_wake_at">इस समय जागें</string>
+    <string name="cycles_sleep_now">अभी सोएँ</string>
+    <string name="cycles_apply_confirm">हाथ से न बदली गई सभी रातों के लिए %1$s → %2$s लागू करें?</string>
+    <string name="cycles_note">एक नींद चक्र औसतन लगभग 90 मिनट का होता है, पर हर व्यक्ति में अलग होता है। सोने में लगने वाले 15 मिनट शामिल हैं।</string>
 </resources>

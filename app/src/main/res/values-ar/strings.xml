@@ -230,4 +230,9 @@
     <string name="mood_delete_confirm">حذف جميع إجابات الحالة المزاجية؟</string>
     <string name="mood_week">أسبوعك</string>
     <string name="mood_average">المتوسط</string>
+    <string name="cycles_title">دورات النوم</string>
+    <string name="cycles_wake_at">الاستيقاظ في</string>
+    <string name="cycles_sleep_now">النوم الآن</string>
+    <string name="cycles_apply_confirm">استخدام %1$s ← %2$s لكل الليالي التي لم تُغيَّر يدويًا؟</string>
+    <string name="cycles_note">تستغرق دورة النوم نحو 90 دقيقة في المتوسط، لكنها تختلف من شخص لآخر. تم احتساب 15 دقيقة للخلود إلى النوم.</string>
 </resources>

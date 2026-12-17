@@ -215,4 +215,9 @@
     <string name="mood_delete_confirm">Supprimer toutes les réponses sur l’humeur ?</string>
     <string name="mood_week">Votre semaine</string>
     <string name="mood_average">Moyenne</string>
+    <string name="cycles_title">Cycles de sommeil</string>
+    <string name="cycles_wake_at">Se réveiller à</string>
+    <string name="cycles_sleep_now">Dormir maintenant</string>
+    <string name="cycles_apply_confirm">Utiliser %1$s → %2$s pour toutes les nuits non modifiées à la main ?</string>
+    <string name="cycles_note">Un cycle de sommeil dure environ 90 minutes en moyenne, mais varie d’une personne à l’autre. 15 minutes d’endormissement sont incluses.</string>
 </resources>

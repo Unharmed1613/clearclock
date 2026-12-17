@@ -205,4 +205,9 @@
     <string name="mood_delete_confirm">刪除所有心情回答？</string>
     <string name="mood_week">你的一週</string>
     <string name="mood_average">平均</string>
+    <string name="cycles_title">睡眠週期</string>
+    <string name="cycles_wake_at">起床時間</string>
+    <string name="cycles_sleep_now">現在睡覺</string>
+    <string name="cycles_apply_confirm">將 %1$s → %2$s 用於所有未手動變更的夜晚？</string>
+    <string name="cycles_note">一個睡眠週期平均約 90 分鐘，但因人而異。已包含 15 分鐘入睡時間。</string>
 </resources>

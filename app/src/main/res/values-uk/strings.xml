@@ -220,4 +220,9 @@
     <string name="mood_delete_confirm">Видалити всі відповіді про самопочуття?</string>
     <string name="mood_week">Ваш тиждень</string>
     <string name="mood_average">У середньому</string>
+    <string name="cycles_title">Цикли сну</string>
+    <string name="cycles_wake_at">Прокинутися о</string>
+    <string name="cycles_sleep_now">Лягти зараз</string>
+    <string name="cycles_apply_confirm">Використати %1$s → %2$s для всіх ночей, не змінених вручну?</string>
+    <string name="cycles_note">Цикл сну в середньому триває близько 90 хвилин, але в кожного по-різному. 15 хвилин на засинання вже враховано.</string>
 </resources>

@@ -210,4 +210,9 @@
     <string name="mood_delete_confirm">Alle antwoorden over je stemming wissen?</string>
     <string name="mood_week">Jouw week</string>
     <string name="mood_average">Gemiddeld</string>
+    <string name="cycles_title">Slaapcycli</string>
+    <string name="cycles_wake_at">Opstaan om</string>
+    <string name="cycles_sleep_now">Nu slapen</string>
+    <string name="cycles_apply_confirm">%1$s → %2$s gebruiken voor alle nachten die niet met de hand zijn gewijzigd?</string>
+    <string name="cycles_note">Een slaapcyclus duurt gemiddeld zo’n 90 minuten, maar verschilt per persoon. 15 minuten om in slaap te vallen zijn meegerekend.</string>
 </resources>

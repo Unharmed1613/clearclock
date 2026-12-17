@@ -34,6 +34,7 @@ import androidx.compose.material.icons.outlined.Vibration
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.outlined.WbTwilight
+import androidx.compose.material.icons.outlined.Timelapse
 import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Smartphone
@@ -127,6 +128,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
     val week by vm.week.collectAsStateWithLifecycle()
     val now = rememberMinuteNow()
     var editing by remember { mutableStateOf<Editing?>(null) }
+    var cycles by rememberSaveable { mutableStateOf(false) }
 
     // Do Not Disturb access is granted in the system settings: look again whenever the screen comes back.
     LifecycleResumeEffect(Unit) {
@@ -151,6 +153,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
                     onBed = vm::setNightBed,
                     onAlarm = vm::setNightAlarm,
                 )
+                SettingRow(Icons.Outlined.Timelapse, stringResource(R.string.cycles_title)) { cycles = true }
             }
         }
         week?.takeIf { c.askMood && it.values.any { v -> v != null } }?.let { w ->
@@ -190,6 +193,13 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
     }
 
     val c = config
+    if (cycles && c != null) {
+        SleepCyclesSheet(
+            defaultWake = c.default.wake,
+            onDismiss = { cycles = false },
+            onApply = { cycles = false; vm.setDefault(it) },
+        )
+    }
     editing?.let { e ->
         if (c == null) return@let
         val day = e.evening
