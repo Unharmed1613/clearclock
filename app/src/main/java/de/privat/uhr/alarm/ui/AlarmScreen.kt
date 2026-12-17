@@ -83,7 +83,7 @@ fun AlarmScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: AlarmView
 
     Box(modifier.fillMaxSize()) {
         val list = alarms
-        val nextAt = list?.filter { it.enabled }?.minOfOrNull { vm.nextTriggerMillis(it) }
+        val nextAt = list?.filter { it.enabled }?.mapNotNull { vm.nextTriggerMillis(it) }?.minOrNull()
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

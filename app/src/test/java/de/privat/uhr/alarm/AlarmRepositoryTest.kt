@@ -147,4 +147,63 @@ class AlarmRepositoryTest {
         openApp(rung = rung)
         assertEquals(listOf(id), rung)
     }
+
+    // --- Bedtime wake-up alarm (kind = 1) ---
+
+    private var wake: ZonedDateTime? = ZonedDateTime.of(2026, 12, 8, 7, 0, 0, 0, zone)
+    private val bedtimeRepo = AlarmRepository(dao, scheduler, bedtimeWake = { wake }) { now }
+    private fun wakeMs(z: ZonedDateTime) = z.toInstant().toEpochMilli()
+
+    @Test fun bedtimeAlarmUsesScheduleTime() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
+        assertEquals(7, dao.get(id)!!.hour)
+        assertEquals(0, dao.get(id)!!.minute)
+    }
+
+    @Test fun bedtimeAlarmStaysOnAfterRinging() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        wake = ZonedDateTime.of(2026, 12, 9, 6, 30, 0, 0, zone)
+        bedtimeRepo.onRang(id)
+        assertTrue(dao.get(id)!!.enabled)
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
+    }
+
+    @Test fun bedtimeAlarmWithoutNextWakeIsCancelled() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        wake = null
+        bedtimeRepo.refreshBedtimeAlarm()
+        assertFalse(id in scheduler.scheduled)
+        assertTrue(dao.get(id)!!.enabled)
+    }
+
+    @Test fun refreshKeepsRunningSnooze() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        bedtimeRepo.snooze(id)
+        val until = dao.get(id)!!.snoozedUntil!!
+        wake = ZonedDateTime.of(2026, 12, 9, 6, 30, 0, 0, zone)
+        bedtimeRepo.refreshBedtimeAlarm()
+        assertEquals(until, scheduler.scheduled[id])
+    }
+
+    @Test fun bedtimeAlarmCannotBeDeleted() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        bedtimeRepo.delete(id)
+        assertEquals(1, dao.get(id)!!.kind)
+        assertEquals(wakeMs(wake!!), scheduler.scheduled[id])
+    }
+
+    @Test fun ensureBedtimeAlarmIsIdempotent() = runTest {
+        val a = bedtimeRepo.ensureBedtimeAlarm()
+        val b = bedtimeRepo.ensureBedtimeAlarm()
+        assertEquals(a, b)
+        assertEquals(1, dao.getAll().count { it.kind == AlarmEntity.KIND_BEDTIME })
+    }
+
+    @Test fun toggleFromCardIsSeenByBedtimeTab() = runTest {
+        val id = bedtimeRepo.ensureBedtimeAlarm()
+        bedtimeRepo.setEnabled(id, false)
+        assertFalse(bedtimeRepo.bedtimeAlarm()!!.enabled)
+        assertFalse(id in scheduler.scheduled)
+    }
 }

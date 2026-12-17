@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.alarm.data.AppDatabase
 import de.privat.uhr.bedtime.BedtimeRepository
+import de.privat.uhr.core.bedtime.nextWake
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
 import de.privat.uhr.stopwatch.StopwatchRepository
 import de.privat.uhr.timer.AndroidTimerEffects
@@ -56,7 +57,9 @@ object Graph {
     val stopwatch by lazy { StopwatchRepository(app) }
     val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"
-    val alarms by lazy { AlarmRepository(db.alarmDao(), alarmScheduler) { ZonedDateTime.now() } }
+    val alarms by lazy {
+        AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> bedtime.config.value?.nextWake(now) }) { ZonedDateTime.now() }
+    }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */
     suspend fun importLegacyTimer() = LegacyTimer.takeOver(app, prefs, timer)

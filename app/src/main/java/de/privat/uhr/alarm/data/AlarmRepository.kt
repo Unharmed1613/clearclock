@@ -9,6 +9,8 @@ import java.time.ZonedDateTime
 class AlarmRepository(
     private val dao: AlarmDao,
     private val scheduler: AlarmScheduler,
+    /** Next wake-up of the bedtime schedule after the given moment; null when no day is planned. */
+    private val bedtimeWake: (ZonedDateTime) -> ZonedDateTime? = { null },
     private val clock: () -> ZonedDateTime,
 ) {
     val alarms: Flow<List<AlarmEntity>> get() = dao.observeAll()
@@ -16,10 +18,35 @@ class AlarmRepository(
     suspend fun get(id: Long): AlarmEntity? = dao.get(id)
     suspend fun getAll(): List<AlarmEntity> = dao.getAll()
 
-    /** Nächster Zeitpunkt (epoch ms): laufendes Schlummern hat Vorrang. */
-    fun triggerFor(a: AlarmEntity, now: ZonedDateTime = clock()): Long =
-        a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }
-            ?: nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
+    /** Nächster Zeitpunkt (epoch ms): laufendes Schlummern hat Vorrang. Null only for a bedtime alarm with no next wake. */
+    fun triggerFor(a: AlarmEntity, now: ZonedDateTime = clock()): Long? {
+        a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }?.let { return it }
+        if (a.kind == AlarmEntity.KIND_BEDTIME) return bedtimeWake(now)?.toInstant()?.toEpochMilli()
+        return nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
+    }
+
+    suspend fun bedtimeAlarm(): AlarmEntity? = dao.getAll().firstOrNull { it.kind == AlarmEntity.KIND_BEDTIME }
+
+    /** Creates the bedtime alarm row if missing and applies it. Returns its id. */
+    suspend fun ensureBedtimeAlarm(): Long {
+        val existing = bedtimeAlarm()
+        if (existing != null) {
+            apply(existing)
+            return existing.id
+        }
+        return upsert(AlarmEntity(hour = 0, minute = 0, label = "", enabled = true, kind = AlarmEntity.KIND_BEDTIME))
+    }
+
+    /** Re-applies the bedtime row after a schedule change; a running snooze stays. */
+    suspend fun refreshBedtimeAlarm() {
+        bedtimeAlarm()?.let { apply(it) }
+    }
+
+    suspend fun removeBedtimeAlarm() {
+        val a = bedtimeAlarm() ?: return
+        scheduler.cancel(a.id)
+        dao.delete(a.id)
+    }
 
     suspend fun upsert(alarm: AlarmEntity): Long {
         // Room-@Upsert liefert bei Update einer bestehenden Zeile -1, nicht die ID.
@@ -30,6 +57,7 @@ class AlarmRepository(
     }
 
     suspend fun delete(id: Long) {
+        if (dao.get(id)?.kind == AlarmEntity.KIND_BEDTIME) return
         scheduler.cancel(id)
         dao.delete(id)
     }
@@ -54,19 +82,19 @@ class AlarmRepository(
     /** Nach Klingeln/Beenden: einmalige Wecker aus, wiederholende auf nächstes Vorkommen. */
     suspend fun onRang(id: Long) {
         val a = dao.get(id) ?: return
-        apply(a.copy(enabled = !a.weekdays.isEmpty, snoozedUntil = null))
+        apply(a.copy(enabled = a.kind == AlarmEntity.KIND_BEDTIME || !a.weekdays.isEmpty, snoozedUntil = null))
     }
 
     /** Speichert [a] und plant bzw. storniert passend. */
     internal suspend fun apply(a: AlarmEntity) {
-        if (a.enabled) {
-            val at = triggerFor(a)
-            dao.upsert(a.copy(lastScheduledAt = at))
-            scheduler.schedule(a.id, at)
-        } else {
-            dao.upsert(a.copy(lastScheduledAt = null))
-            scheduler.cancel(a.id)
-        }
+        val now = clock()
+        val at = if (a.enabled) triggerFor(a, now) else null
+        // The bedtime row shows the wake time (not a snooze time) as its hour and minute.
+        val row = if (a.kind == AlarmEntity.KIND_BEDTIME) {
+            bedtimeWake(now)?.let { a.copy(hour = it.hour, minute = it.minute) } ?: a
+        } else a
+        dao.upsert(row.copy(lastScheduledAt = at))
+        if (at != null) scheduler.schedule(a.id, at) else scheduler.cancel(a.id)
     }
 
     fun now(): ZonedDateTime = clock()

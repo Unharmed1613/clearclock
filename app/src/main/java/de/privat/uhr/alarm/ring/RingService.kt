@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import de.privat.uhr.R
+import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.Graph
 import de.privat.uhr.timer.TimerSound
 import de.privat.uhr.common.Notifications
@@ -130,7 +131,7 @@ class RingService : Service() {
         val info = RingInfo(
             kind = RingInfo.Kind.ALARM,
             alarmId = id,
-            title = a.label.ifBlank { getString(R.string.tab_alarm) },
+            title = if (a.kind == AlarmEntity.KIND_BEDTIME) getString(R.string.tab_bedtime) else a.label.ifBlank { getString(R.string.tab_alarm) },
             timeText = formatClock(this, a.hour, a.minute),
             snoozeMinutes = a.snoozeMinutes,
         )

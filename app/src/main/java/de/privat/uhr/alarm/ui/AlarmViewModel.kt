@@ -15,7 +15,7 @@ class AlarmViewModel(private val repo: AlarmRepository = Graph.alarms) : ViewMod
     val alarms: StateFlow<List<AlarmEntity>?> =
         repo.alarms.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    fun nextTriggerMillis(a: AlarmEntity): Long = repo.triggerFor(a)
+    fun nextTriggerMillis(a: AlarmEntity): Long? = repo.triggerFor(a)
 
     fun setEnabled(id: Long, enabled: Boolean) = viewModelScope.launch {
         repo.setEnabled(id, enabled)

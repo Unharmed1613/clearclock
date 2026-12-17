@@ -31,7 +31,7 @@ import java.time.ZonedDateTime
 @Composable
 fun AlarmCard(
     alarm: AlarmEntity,
-    nextTrigger: Long,
+    nextTrigger: Long?,
     onClick: () -> Unit,
     onToggle: (Boolean) -> Unit,
 ) {
@@ -40,7 +40,7 @@ fun AlarmCard(
     val container by animateColorAsState(if (alarm.enabled) colors.primaryContainer else colors.surfaceContainer, label = "card")
     val content = if (alarm.enabled) colors.onPrimaryContainer else colors.onSurfaceVariant
     val now = ZonedDateTime.now()
-    val next = Instant.ofEpochMilli(nextTrigger).atZone(ZoneId.systemDefault())
+    val next = nextTrigger?.let { Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()) } ?: now
     val subtitle = when {
         alarm.enabled && alarm.snoozedUntil != null && alarm.snoozedUntil > System.currentTimeMillis() ->
             stringResource(R.string.snoozed_until, formatClockMillis(context, alarm.snoozedUntil))

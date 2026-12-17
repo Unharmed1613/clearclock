@@ -30,7 +30,7 @@ object AlarmNotifications {
         val n = NotificationCompat.Builder(context, Notifications.CH_ALARM_INFO)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(context.getString(R.string.missed_alarm, time))
-            .setContentText(a.label.ifBlank { null })
+            .setContentText(if (a.kind == AlarmEntity.KIND_BEDTIME) context.getString(R.string.tab_bedtime) else a.label.ifBlank { null })
             .setContentIntent(openApp(context))
             .setAutoCancel(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
