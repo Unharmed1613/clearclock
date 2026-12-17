@@ -90,7 +90,10 @@ class BedtimeViewModel(
     fun setDnd(on: Boolean) = change { it.copy(dnd = on) }
 
     /** Through the engine, which keeps a running mode on when the new lead would start it later. */
-    fun setModeLead(minutes: Int) = viewModelScope.launch { engine.setModeLead(minutes) }
+    fun setModeLead(minutes: Int) = viewModelScope.launch {
+        engine.setModeLead(minutes)
+        _ruleId.value = repo.zenRuleId()
+    }
     fun setEffects(effects: DisplayEffects) = change { it.copy(effects = effects) }
     fun setPause(until: LocalDate?) = change { it.copy(pauseUntil = until) }
 

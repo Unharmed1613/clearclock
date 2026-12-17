@@ -5,6 +5,7 @@ import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.activeNight
 import de.privat.uhr.core.bedtime.eveningForStartNow
+import de.privat.uhr.core.bedtime.keepModeRunning
 import de.privat.uhr.core.bedtime.nextEvents
 import de.privat.uhr.core.bedtime.window
 import de.privat.uhr.core.bedtime.withModeLead
@@ -34,9 +35,10 @@ class BedtimeEngine(
 
     suspend fun sync() = lock.withLock { syncLocked() }
 
-    /** Stores the changed config, then syncs. */
+    /** Stores the changed config, then syncs. A running mode is not ended by a mere schedule move (keepModeRunning). */
     suspend fun change(block: (BedtimeConfig) -> BedtimeConfig) = lock.withLock {
-        repo.update(block)
+        val now = clock()
+        repo.update { it.keepModeRunning(block(it), now) }
         syncLocked()
     }
 

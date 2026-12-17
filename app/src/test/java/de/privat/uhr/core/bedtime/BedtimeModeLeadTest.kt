@@ -7,8 +7,10 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The mode can start before bed time ("Starts"); 2026-12-14 is a Monday. */
@@ -125,5 +127,51 @@ class BedtimeModeLeadTest {
         val now = at("2026-12-14T20:00")
         assertEquals(lead60.copy(modeLeadMinutes = 30), lead60.withModeLead(30, now))
         assertEquals(base.copy(modeLeadMinutes = 60), base.withModeLead(60, now))
+    }
+
+    @Test fun bedAfterMidnightWithLeadBelongsToTheEvening() {
+        val cfg = lead60.copy(default = NightTimes(LocalTime.of(0, 30), LocalTime.of(7, 0)))
+        val now = at("2026-12-14T23:30")
+        assertEquals(LocalDate.of(2026, 12, 14), cfg.activeNight(now)?.evening)
+        assertEquals(LocalDate.of(2026, 12, 14), cfg.eveningForStartNow(now))
+        val e = cfg.nextEvents(at("2026-12-14T12:00"))
+        assertEquals(at("2026-12-14T23:30"), e.start)
+        assertEquals(at("2026-12-15T07:00"), e.end)
+        assertEquals(1, e.startReminder)
+        assertNull(e.reminder1)
+        assertEquals(at("2026-12-15T00:15"), e.reminder2)
+    }
+
+    @Test fun earlierReminderIsStaleAtStartOnlyWithoutLead() {
+        assertTrue(base.reminderStaleAtStart(at("2026-12-14T23:00")))
+        assertFalse(base.copy(modeLeadMinutes = 30).reminderStaleAtStart(at("2026-12-14T22:30")))
+        assertTrue(base.reminderStaleAtStart(at("2026-12-14T20:00")))
+    }
+
+    @Test fun bedMovedLaterDuringRunningModeKeepsItOn() {
+        val now = at("2026-12-14T22:20")
+        val later = lead60.copy(default = NightTimes(LocalTime.of(23, 45), LocalTime.of(7, 0)))
+        val kept = lead60.keepModeRunning(later, now)
+        assertEquals(later.default, kept.default)
+        assertEquals(at("2026-12-15T07:00"), kept.activeNight(now)?.wakeAt)
+    }
+
+    @Test fun explicitOffActionsStillEndTheRunningMode() {
+        val now = at("2026-12-14T22:20")
+        assertNull(lead60.keepModeRunning(lead60.copy(dnd = false), now).activeNight(now))
+        assertNull(lead60.keepModeRunning(lead60.copy(enabled = false), now).activeNight(now))
+        val bedOff = lead60.with(DayOfWeek.MONDAY, NightSetting(bedOn = false))
+        assertNull(lead60.keepModeRunning(bedOff, now).activeNight(now))
+        val paused = lead60.copy(pauseUntil = LocalDate.of(2026, 12, 16))
+        assertNull(lead60.keepModeRunning(paused, now).activeNight(now))
+        // Wake moved to a time that has already passed: the night is over.
+        val woke = lead60.copy(default = NightTimes(LocalTime.of(21, 0), LocalTime.of(22, 10)))
+        assertNull(lead60.keepModeRunning(woke, now).activeNight(now))
+    }
+
+    @Test fun changeOutsideRunningModeIsStoredAsIs() {
+        val now = at("2026-12-14T20:00")
+        val later = lead60.copy(default = NightTimes(LocalTime.of(23, 45), LocalTime.of(7, 0)))
+        assertEquals(later, lead60.keepModeRunning(later, now))
     }
 }

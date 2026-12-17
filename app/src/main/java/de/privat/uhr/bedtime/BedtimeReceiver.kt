@@ -8,11 +8,13 @@ import android.os.Build
 import android.util.Log
 import de.privat.uhr.common.Graph
 import de.privat.uhr.common.launchAsync
+import de.privat.uhr.core.bedtime.reminderStaleAtStart
 import de.privat.uhr.core.bedtime.shouldShowReminder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
+import java.time.ZonedDateTime
 
 /** Bedtime events from the AlarmManager, reminder actions, and the system's report on our zen rule. */
 class BedtimeReceiver : BroadcastReceiver() {
@@ -38,8 +40,9 @@ class BedtimeReceiver : BroadcastReceiver() {
                         } else {
                             BedtimeNotifications.cancel(context)
                         }
-                    } else {
-                        // At the start of the mode an earlier reminder is stale; its buttons must not act on another night.
+                    } else if (Graph.bedtime.load().reminderStaleAtStart(ZonedDateTime.now())) {
+                        // A mode starting at bed time makes an earlier reminder stale; its buttons must not act on
+                        // another night. A mode starting earlier leaves it until bed time (its own timeout).
                         BedtimeNotifications.cancel(context)
                     }
                 } finally {

@@ -6,12 +6,16 @@ import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.bedtime.data.toConfig
 import de.privat.uhr.bedtime.data.toEntities
 import de.privat.uhr.core.bedtime.BedtimeConfig
+import de.privat.uhr.core.bedtime.NightSetting
+import de.privat.uhr.core.bedtime.NightTimes
 import de.privat.uhr.core.bedtime.nextWake
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.time.DayOfWeek
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
@@ -73,5 +77,34 @@ class BedtimeModeLeadEngineTest {
         val (settings, nights) = config.toEntities(zenRuleId = null, filterSetByUs = false)
         assertEquals(120, settings.modeLeadMinutes)
         assertEquals(config, toConfig(settings, nights, zone))
+    }
+
+    @Test fun bedMovedLaterDuringRunningModeKeepsItOn() = runTest {
+        engine.change { it.copy(enabled = true, modeLeadMinutes = 60) }
+        now = at(17, 22, 20)
+        engine.sync()
+        assertEquals("setActive(true)", lastSetActive())
+        val on = dnd.calls.size
+        engine.change { it.copy(default = NightTimes(LocalTime.of(23, 45), LocalTime.of(7, 0))) }
+        assertFalse(dnd.calls.drop(on).contains("setActive(false)"))
+        now = at(17, 22, 45)
+        engine.sync()
+        assertFalse(dnd.calls.drop(on).contains("setActive(false)"))
+    }
+
+    @Test fun dndSwitchedOffDuringRunningModeEndsIt() = runTest {
+        engine.change { it.copy(enabled = true, modeLeadMinutes = 60) }
+        now = at(17, 22, 20)
+        engine.sync()
+        engine.change { it.copy(dnd = false) }
+        assertEquals("remove", dnd.calls.last())
+    }
+
+    @Test fun nightSwitchedOffDuringRunningModeEndsIt() = runTest {
+        engine.change { it.copy(enabled = true, modeLeadMinutes = 60) }
+        now = at(17, 22, 20)
+        engine.sync()
+        engine.change { it.copy(nights = it.nights + (DayOfWeek.THURSDAY to NightSetting(bedOn = false))) }
+        assertEquals("setActive(false)", lastSetActive())
     }
 }

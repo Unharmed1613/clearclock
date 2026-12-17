@@ -38,7 +38,7 @@
     <string name="bedtime_off">Вимк.</string>
     <string name="bedtime_dnd">Не турбувати</string>
     <string name="bedtime_dnd_hint">Від часу сну до пробудження</string>
-    <string name="bedtime_dnd_hint_lead">Починаючи за %1$s до часу сну й до пробудження</string>
+    <string name="bedtime_dnd_hint_lead">За %1$s до часу сну — до пробудження</string>
     <string name="bedtime_mode_starts">Початок</string>
     <string name="bedtime_mode_at_bedtime">У час сну</string>
     <string name="bedtime_dnd_no_access">Для режиму «Не турбувати» потрібен доступ. Нагадування й будильник працюють і без нього.</string>

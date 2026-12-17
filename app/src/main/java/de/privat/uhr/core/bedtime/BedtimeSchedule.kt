@@ -104,15 +104,31 @@ private fun BedtimeConfig.bedAndWake(evening: LocalDate, zone: ZoneId): NightWin
 /** The lead only matters while the mode is on; a corrupt stored value is clamped. */
 private fun BedtimeConfig.effectiveModeLead(): Int = if (dnd) modeLeadMinutes.coerceIn(0, MAX_MODE_LEAD) else 0
 
+/** Stores a new lead; a running mode stays on even if the new lead would start it later (see [keepModeRunning]). */
+fun BedtimeConfig.withModeLead(minutes: Int, now: ZonedDateTime): BedtimeConfig =
+    keepModeRunning(copy(modeLeadMinutes = minutes), now)
+
 /**
- * Stores a new lead. A running mode that would stop under the new lead (lead reduced in the evening) stays on, as
- * after "Start now": the mode is never switched off and on again within one night.
+ * [changed] is this config after a settings change. If the mode runs now and would stop only because the schedule
+ * moved (lead shortened, bed time moved later), it stays on until that night's wake, as after "Start now": the mode
+ * is never switched off and on again within one night. Explicit off switches still end it: bedtime or its mode off,
+ * the night's bed switch off, a pause covering the night, skip, end by hand, or a wake time that has passed.
  */
-fun BedtimeConfig.withModeLead(minutes: Int, now: ZonedDateTime): BedtimeConfig {
-    val changed = copy(modeLeadMinutes = minutes)
-    if (activeNight(now) == null || changed.activeNight(now) != null) return changed
-    return changed.copy(startedEarlyAt = now)
+fun BedtimeConfig.keepModeRunning(changed: BedtimeConfig, now: ZonedDateTime): BedtimeConfig {
+    val running = activeNight(now) ?: return changed
+    if (changed.activeNight(now) != null) return changed
+    val evening = running.evening
+    val switchedOff = !changed.enabled || !changed.dnd || !setting(changed, evening).bedOn ||
+        changed.isPaused(evening) || changed.skipped == evening || changed.endedByHand == evening
+    if (switchedOff || !now.isBefore(changed.window(evening, now.zone).wakeAt)) return changed
+    val kept = changed.copy(startedEarlyAt = now)
+    // "Start now" belongs to eveningForStartNow; keep it only if that is the running night.
+    return if (kept.activeNight(now)?.evening == evening) kept else changed
 }
+
+/** At the start of the mode an earlier reminder is stale only if the mode starts at bed time; else it runs to bed. */
+fun BedtimeConfig.reminderStaleAtStart(now: ZonedDateTime): Boolean =
+    activeNight(now)?.let { it.modeAt == it.bedAt } ?: true
 
 fun BedtimeConfig.isPaused(evening: LocalDate): Boolean {
     val until = pauseUntil ?: return false
