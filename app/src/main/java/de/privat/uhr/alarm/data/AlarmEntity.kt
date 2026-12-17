@@ -1,5 +1,6 @@
 package de.privat.uhr.alarm.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import de.privat.uhr.core.alarm.Weekdays
@@ -17,11 +18,14 @@ data class AlarmEntity(
     val enabled: Boolean = true,
     val snoozedUntil: Long? = null,
     val lastScheduledAt: Long? = null,
+    @ColumnInfo(defaultValue = "0") val kind: Int = KIND_NORMAL,
 ) {
     val weekdays: Weekdays get() = Weekdays(days)
 
     companion object {
         const val DEFAULT_SNOOZE = 10
         const val MAX_SNOOZE = 60
+        const val KIND_NORMAL = 0
+        const val KIND_BEDTIME = 1
     }
 }

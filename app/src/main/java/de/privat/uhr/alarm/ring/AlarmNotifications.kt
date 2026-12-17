@@ -18,6 +18,10 @@ object AlarmNotifications {
         context, 0, Intent(context, ClockActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
     )
 
+    /** The bedtime alarm has no label of its own; it is shown as "Bedtime". */
+    private fun labelText(context: Context, a: AlarmEntity): String? =
+        if (a.kind == AlarmEntity.KIND_BEDTIME) context.getString(R.string.tab_bedtime) else a.label.ifBlank { null }
+
     @Suppress("MissingPermission")
     private fun post(context: Context, id: Int, n: Notification) {
         if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
@@ -25,12 +29,11 @@ object AlarmNotifications {
         }
     }
 
-    fun showMissed(context: Context, a: AlarmEntity) {
-        val time = formatClock(context, a.hour, a.minute)
+    fun showMissed(context: Context, a: AlarmEntity, time: String = formatClock(context, a.hour, a.minute)) {
         val n = NotificationCompat.Builder(context, Notifications.CH_ALARM_INFO)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(context.getString(R.string.missed_alarm, time))
-            .setContentText(a.label.ifBlank { null })
+            .setContentText(labelText(context, a))
             .setContentIntent(openApp(context))
             .setAutoCancel(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -50,7 +53,7 @@ object AlarmNotifications {
         val n = NotificationCompat.Builder(context, Notifications.CH_ALARM_INFO)
             .setSmallIcon(R.drawable.ic_stat_alarm)
             .setContentTitle(context.getString(R.string.snoozed_until, formatClockMillis(context, until)))
-            .setContentText(a.label.ifBlank { null })
+            .setContentText(labelText(context, a))
             .setContentIntent(openApp(context))
             .setOngoing(true)
             .setSilent(true)

@@ -1,11 +1,20 @@
 package de.privat.uhr.common
 
+import android.content.ComponentName
 import android.content.Context
+import android.service.quicksettings.TileService
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import de.privat.uhr.alarm.data.AlarmRepository
 import de.privat.uhr.alarm.data.AppDatabase
+import de.privat.uhr.bedtime.AndroidBedtimeEventScheduler
+import de.privat.uhr.bedtime.BedtimeDnd
+import de.privat.uhr.bedtime.BedtimeEngine
+import de.privat.uhr.bedtime.BedtimeRepository
+import de.privat.uhr.bedtime.BedtimeTileService
+import de.privat.uhr.bedtime.DataStoreWrittenEffects
+import de.privat.uhr.core.bedtime.nextWake
 import de.privat.uhr.alarm.schedule.AndroidAlarmScheduler
 import de.privat.uhr.stopwatch.StopwatchRepository
 import de.privat.uhr.timer.AndroidTimerEffects
@@ -51,10 +60,27 @@ object Graph {
     val db by lazy { AppDatabase.create(storage) }
     val alarmScheduler by lazy { AndroidAlarmScheduler(app) }
     val timer by lazy { TimerRepository(db.timerDao(), AndroidTimerEffects(app)) }
+    val bedtime by lazy { BedtimeRepository(db.bedtimeDao()) }
     val stopwatch by lazy { StopwatchRepository(app) }
     val worldClock by lazy { WorldClockRepository(prefs) }
     private const val PREFS_FILE = "datastore/prefs.preferences_pb"
-    val alarms by lazy { AlarmRepository(db.alarmDao(), alarmScheduler) { ZonedDateTime.now() } }
+    val alarms by lazy {
+        AlarmRepository(db.alarmDao(), alarmScheduler, bedtimeWake = { now -> (bedtime.config.value ?: bedtime.load()).nextWake(now) }) { ZonedDateTime.now() }
+    }
+    /** The app's Do Not Disturb mode; the bedtime tab reads its access state. */
+    val bedtimeDnd by lazy { BedtimeDnd.create(app, bedtime, DataStoreWrittenEffects(prefs)) }
+    val bedtimeEngine by lazy {
+        BedtimeEngine(
+            bedtime, alarms, bedtimeDnd, AndroidBedtimeEventScheduler(app),
+            onSynced = {
+                // Can throw on some devices; the tile then refreshes the next time it is shown.
+                try {
+                    TileService.requestListeningState(app, ComponentName(app, BedtimeTileService::class.java))
+                } catch (_: Exception) {
+                }
+            },
+        ) { ZonedDateTime.now() }
+    }
 
     /** Einmalig: den früheren Einzel-Timer aus dem DataStore in die Timer-Tabelle übernehmen. */
     suspend fun importLegacyTimer() = LegacyTimer.takeOver(app, prefs, timer)

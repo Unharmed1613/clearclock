@@ -224,8 +224,9 @@ private fun NameDialog(initial: String, onDismiss: () -> Unit, onConfirm: (Strin
     )
 }
 
+/** Snooze length picker, also used for the bedtime wake-up alarm. */
 @Composable
-private fun SnoozeDialog(current: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
+internal fun SnoozeDialog(current: Int, onDismiss: () -> Unit, onPick: (Int) -> Unit) {
     var minutes by remember { mutableIntStateOf(current) }
     AlertDialog(
         onDismissRequest = onDismiss,

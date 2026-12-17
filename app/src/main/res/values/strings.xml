@@ -2,6 +2,10 @@
 <resources>
     <string name="app_name" translatable="false">clearclock</string>
     <string name="tab_alarm">Alarm</string>
+    <string name="tab_bedtime">Bedtime</string>
+    <string name="nav_bedtime">Bedtime</string>
+    <string name="bedtime_rule_name">Bedtime (clearclock)</string>
+    <string name="bedtime_condition_summary">Bedtime is on</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stopwatch</string>
 
@@ -9,6 +13,51 @@
     <string name="channel_alarm_info">Alarm info</string>
     <string name="channel_timer">Running timer</string>
     <string name="channel_stopwatch">Running stopwatch</string>
+    <string name="channel_bedtime">Bedtime</string>
+    <string name="bedtime_reminder_1">Time to start your evening routine. Bedtime at %s.</string>
+    <string name="bedtime_reminder_2">Bedtime in %s.</string>
+    <string name="bedtime_charge_hint">Put your phone on the charger.</string>
+    <string name="bedtime_start_now">Start now</string>
+    <string name="bedtime_skip_tonight">Skip tonight</string>
+    <string name="bedtime_schedule">Sleep schedule</string>
+    <string name="bedtime_intro">A bedtime and wake time for every night, reminders before bed, Do Not Disturb and a wake-up alarm.</string>
+    <string name="bedtime_active_until">Bedtime is on until %1$s</string>
+    <string name="bedtime_end_tonight">End for tonight</string>
+    <string name="bedtime_every_night">Every night</string>
+    <string name="bedtime_range">%1$s → %2$s</string>
+    <string name="bedtime_changed">Changed</string>
+    <string name="bedtime_night_bed">Bedtime this night</string>
+    <string name="bedtime_night_alarm">Wake-up alarm this morning</string>
+    <string name="bedtime_edit_bed">Bedtime</string>
+    <string name="bedtime_edit_wake">Wake-up</string>
+    <string name="bedtime_sleep_for">%1$s of sleep</string>
+    <string name="bedtime_use_default">Use default</string>
+    <string name="bedtime_reminders">Reminders</string>
+    <string name="bedtime_reminder_first">First reminder</string>
+    <string name="bedtime_reminder_second">Second reminder</string>
+    <string name="bedtime_before">%1$s before</string>
+    <string name="bedtime_off">Off</string>
+    <string name="bedtime_dnd">Do Not Disturb</string>
+    <string name="bedtime_dnd_hint">From bedtime until the wake-up time</string>
+    <string name="bedtime_dnd_hint_lead">From %1$s before bedtime until the wake-up time</string>
+    <string name="bedtime_mode_starts">Starts</string>
+    <string name="bedtime_mode_at_bedtime">At bedtime</string>
+    <string name="bedtime_dnd_no_access">Do Not Disturb needs access. Reminders and the wake-up alarm work without it.</string>
+    <string name="bedtime_dnd_grant">Grant access</string>
+    <string name="bedtime_mode_settings">Mode settings</string>
+    <string name="bedtime_effects">Display during bedtime</string>
+    <string name="bedtime_effect_grayscale">Grayscale</string>
+    <string name="bedtime_effect_dim">Dim the wallpaper</string>
+    <string name="bedtime_effect_dark">Dark theme</string>
+    <string name="bedtime_effect_aod">Always-on display off</string>
+    <string name="bedtime_alarm">Wake-up alarm</string>
+    <string name="bedtime_no_wake">No wake-up alarm planned</string>
+    <string name="bedtime_pause">Pause</string>
+    <string name="bedtime_pause_until">Pause until …</string>
+    <string name="bedtime_pause_hint">No reminders, Do Not Disturb or wake-up alarm until the chosen morning.</string>
+    <string name="bedtime_paused_until">Paused until %1$s</string>
+    <string name="bedtime_end_pause">End pause</string>
+    <string name="bedtime_pause_pick">First morning with the alarm again</string>
 
     <string name="snooze">Snooze</string>
     <string name="dismiss">Dismiss</string>
@@ -30,6 +79,7 @@
     <string name="today">Today</string>
     <string name="tomorrow">Tomorrow</string>
     <string name="tab_world_clock">World clock</string>
+    <string name="nav_world_clock">World clock</string>
     <string name="add_city">Add city</string>
     <string name="search_city">City or country</string>
     <string name="clear_search">Clear search</string>
@@ -125,7 +175,7 @@
     <string name="info">Info</string>
     <string name="back">Back</string>
     <string name="version">Version %1$s</string>
-    <string name="info_text">Alarms, timers, a stopwatch and a world clock. No ads, no account and no internet access.</string>
+    <string name="info_text">Alarms, timers, a stopwatch, a world clock and a sleep schedule. No ads, no account and no internet access.</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="developed_by">Developed by Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/</string>

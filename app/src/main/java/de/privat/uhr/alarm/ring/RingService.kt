@@ -12,15 +12,19 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import de.privat.uhr.R
+import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.Graph
 import de.privat.uhr.timer.TimerSound
 import de.privat.uhr.common.Notifications
 import de.privat.uhr.common.formatClock
+import de.privat.uhr.common.formatClockMillis
 import de.privat.uhr.timer.TimerReceiver
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -125,14 +129,24 @@ class RingService : Service() {
         }
         // Schon beim Auslösen weiterplanen (einmalig → aus, wiederholend → nächster Termin).
         // So bleibt der Wecker korrekt geplant, egal ob danach geschlummert, beendet oder überklingelt wird.
-        Graph.alarms.onRang(id)
+        // The bedtime row is moved to the next wake by onRang, so take the instant ringing now before that.
+        val dueAt = if (a.kind == AlarmEntity.KIND_BEDTIME) a.lastScheduledAt else null
+        // Planning the next ring must never keep the due one from ringing.
+        try {
+            Graph.alarms.onRang(id)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "planning after alarm $id failed; ringing anyway", e)
+        }
         AlarmNotifications.cancelSnoozed(this, id)
         val info = RingInfo(
             kind = RingInfo.Kind.ALARM,
             alarmId = id,
-            title = a.label.ifBlank { getString(R.string.tab_alarm) },
-            timeText = formatClock(this, a.hour, a.minute),
+            title = if (a.kind == AlarmEntity.KIND_BEDTIME) getString(R.string.tab_bedtime) else a.label.ifBlank { getString(R.string.tab_alarm) },
+            timeText = if (dueAt != null) formatClockMillis(this, dueAt) else formatClock(this, a.hour, a.minute),
             snoozeMinutes = a.snoozeMinutes,
+            dueAtMillis = dueAt,
         )
         inSession(s) { startRinging(info, a.ringtoneUri?.let(Uri::parse), a.vibrate) }
     }
@@ -164,7 +178,7 @@ class RingService : Service() {
         val info = current.value ?: return
         if (info.kind == RingInfo.Kind.ALARM) {
             Graph.scope.launch {
-                Graph.alarms.get(info.alarmId)?.let { AlarmNotifications.showMissed(this@RingService, it) }
+                Graph.alarms.get(info.alarmId)?.let { AlarmNotifications.showMissed(this@RingService, it, info.timeText) }
             }
         }
         finishRinging()
@@ -230,6 +244,7 @@ class RingService : Service() {
         const val ACTION_SNOOZE = "de.privat.uhr.action.SNOOZE"
         const val ACTION_DISMISS = "de.privat.uhr.action.DISMISS"
         const val AUTO_SILENCE_MS = 10 * 60_000L
+        private const val TAG = "RingService"
 
         private val current = MutableStateFlow<RingInfo?>(null)
         val ringing: StateFlow<RingInfo?> get() = current

@@ -1,5 +1,6 @@
 package de.privat.uhr
 
+import android.app.NotificationManager
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -48,10 +49,15 @@ class ClockActivity : ComponentActivity() {
         tabFrom(intent)?.let { requestedTab.value = it }
     }
 
-    private fun tabFrom(i: Intent?): Destination? =
-        i?.getStringExtra(EXTRA_TAB)?.let { name -> Destination.entries.firstOrNull { it.name == name } }
+    private fun tabFrom(i: Intent?): Destination? {
+        // The system opens the bedtime zen rule's settings with the rule id and no tab of ours.
+        val name = i?.getStringExtra(EXTRA_TAB)
+            ?: TAB_BEDTIME.takeIf { i?.hasExtra(NotificationManager.EXTRA_AUTOMATIC_RULE_ID) == true }
+        return name?.let { n -> Destination.entries.firstOrNull { it.name == n } }
+    }
 
     companion object {
         const val EXTRA_TAB = "tab"
+        const val TAB_BEDTIME = "BEDTIME"
     }
 }

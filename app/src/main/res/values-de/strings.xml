@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tab_alarm">Wecker</string>
+    <string name="tab_bedtime">Schlafenszeit</string>
+    <string name="nav_bedtime">Schlaf</string>
+    <string name="bedtime_rule_name">Schlafenszeit (clearclock)</string>
+    <string name="bedtime_condition_summary">Schlafenszeit ist aktiv</string>
     <string name="tab_timer">Timer</string>
     <string name="tab_stopwatch">Stoppuhr</string>
 
@@ -8,6 +12,51 @@
     <string name="channel_alarm_info">Wecker-Hinweise</string>
     <string name="channel_timer">Laufender Timer</string>
     <string name="channel_stopwatch">Laufende Stoppuhr</string>
+    <string name="channel_bedtime">Schlafenszeit</string>
+    <string name="bedtime_reminder_1">Zeit für deine Abendroutine. Schlafenszeit um %s.</string>
+    <string name="bedtime_reminder_2">Schlafenszeit in %s.</string>
+    <string name="bedtime_charge_hint">Leg dein Handy ans Ladegerät.</string>
+    <string name="bedtime_start_now">Jetzt starten</string>
+    <string name="bedtime_skip_tonight">Heute aussetzen</string>
+    <string name="bedtime_schedule">Schlafplan</string>
+    <string name="bedtime_intro">Schlafens- und Weckzeit für jede Nacht, Erinnerungen vor dem Schlafengehen, „Bitte nicht stören“ und ein Wecker.</string>
+    <string name="bedtime_active_until">Schlafenszeit läuft bis %1$s</string>
+    <string name="bedtime_end_tonight">Für heute beenden</string>
+    <string name="bedtime_every_night">Jede Nacht</string>
+    <string name="bedtime_range">%1$s → %2$s</string>
+    <string name="bedtime_changed">Geändert</string>
+    <string name="bedtime_night_bed">Schlafenszeit in dieser Nacht</string>
+    <string name="bedtime_night_alarm">Wecker an diesem Morgen</string>
+    <string name="bedtime_edit_bed">Schlafenszeit</string>
+    <string name="bedtime_edit_wake">Aufwachen</string>
+    <string name="bedtime_sleep_for">%1$s Schlaf</string>
+    <string name="bedtime_use_default">Standard verwenden</string>
+    <string name="bedtime_reminders">Erinnerungen</string>
+    <string name="bedtime_reminder_first">Erste Erinnerung</string>
+    <string name="bedtime_reminder_second">Zweite Erinnerung</string>
+    <string name="bedtime_before">%1$s vorher</string>
+    <string name="bedtime_off">Aus</string>
+    <string name="bedtime_dnd">Bitte nicht stören</string>
+    <string name="bedtime_dnd_hint">Von der Schlafenszeit bis zum Aufwachen</string>
+    <string name="bedtime_dnd_hint_lead">Ab %1$s vor der Schlafenszeit bis zum Aufwachen</string>
+    <string name="bedtime_mode_starts">Beginnt</string>
+    <string name="bedtime_mode_at_bedtime">Zur Schlafenszeit</string>
+    <string name="bedtime_dnd_no_access">Für „Bitte nicht stören“ braucht die App Zugriff. Erinnerungen und Wecker funktionieren auch ohne.</string>
+    <string name="bedtime_dnd_grant">Zugriff erlauben</string>
+    <string name="bedtime_mode_settings">Modus-Einstellungen</string>
+    <string name="bedtime_effects">Anzeige während der Schlafenszeit</string>
+    <string name="bedtime_effect_grayscale">Graustufen</string>
+    <string name="bedtime_effect_dim">Hintergrund abdunkeln</string>
+    <string name="bedtime_effect_dark">Dunkles Design</string>
+    <string name="bedtime_effect_aod">Always-on-Display aus</string>
+    <string name="bedtime_alarm">Wecker</string>
+    <string name="bedtime_no_wake">Kein Wecker geplant</string>
+    <string name="bedtime_pause">Pause</string>
+    <string name="bedtime_pause_until">Pausieren bis …</string>
+    <string name="bedtime_pause_hint">Keine Erinnerungen, kein „Bitte nicht stören“ und kein Wecker bis zum gewählten Morgen.</string>
+    <string name="bedtime_paused_until">Pausiert bis %1$s</string>
+    <string name="bedtime_end_pause">Pause beenden</string>
+    <string name="bedtime_pause_pick">Erster Morgen mit Wecker</string>
 
     <string name="snooze">Schlummern</string>
     <string name="dismiss">Beenden</string>
@@ -29,6 +78,7 @@
     <string name="today">Heute</string>
     <string name="tomorrow">Morgen</string>
     <string name="tab_world_clock">Weltzeituhr</string>
+    <string name="nav_world_clock">Weltzeit</string>
     <string name="add_city">Stadt hinzufügen</string>
     <string name="search_city">Stadt oder Land</string>
     <string name="clear_search">Suche leeren</string>
@@ -124,7 +174,7 @@
     <string name="info">Info</string>
     <string name="back">Zurück</string>
     <string name="version">Version %1$s</string>
-    <string name="info_text">Wecker, Timer, Stoppuhr und Weltzeituhr. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
+    <string name="info_text">Wecker, Timer, Stoppuhr, Weltzeituhr und Schlafplan. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
     <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
     <string name="developed_by">Entwickelt von Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/de/</string>

@@ -45,18 +45,28 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.privat.uhr.R
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.common.formatDurationShort
+import de.privat.uhr.core.bedtime.cardInfo
 import de.privat.uhr.ui.ScreenHeader
 import de.privat.uhr.ui.SwipeToDelete
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 @Composable
-fun AlarmScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: AlarmViewModel = viewModel()) {
+fun AlarmScreen(
+    onInfo: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenBedtime: () -> Unit = {},
+    vm: AlarmViewModel = viewModel(),
+) {
     val context = LocalContext.current
     val res = LocalResources.current
     val alarms by vm.alarms.collectAsStateWithLifecycle()
+    val bedtime by vm.bedtime.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<AlarmEntity?>(null) }
@@ -83,7 +93,7 @@ fun AlarmScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: AlarmView
 
     Box(modifier.fillMaxSize()) {
         val list = alarms
-        val nextAt = list?.filter { it.enabled }?.minOfOrNull { vm.nextTriggerMillis(it) }
+        val nextAt = list?.filter { it.enabled }?.mapNotNull { vm.nextTriggerMillis(it) }?.minOrNull()
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -106,7 +116,19 @@ fun AlarmScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: AlarmView
             if (list != null && list.isEmpty()) {
                 item { EmptyAlarms() }
             }
-            items(list.orEmpty(), key = { it.id }) { a ->
+            // The bedtime wake-up alarm comes first and is not swipeable: it is switched off or changed in its own tab.
+            list?.firstOrNull { it.kind == AlarmEntity.KIND_BEDTIME }?.let { b ->
+                item(key = b.id) {
+                    BedtimeAlarmCard(
+                        alarm = b,
+                        info = bedtime?.cardInfo(ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZoneId.systemDefault())),
+                        onClick = onOpenBedtime,
+                        onToggle = { on -> vm.setEnabled(b.id, on) },
+                        modifier = Modifier.animateItem(),
+                    )
+                }
+            }
+            items(list.orEmpty().filter { it.kind != AlarmEntity.KIND_BEDTIME }, key = { it.id }) { a ->
                 SwipeToDelete(onDelete = { deleteWithUndo(a) }, stringResource(R.string.delete_alarm), Modifier.animateItem()) {
                     AlarmCard(
                         alarm = a,

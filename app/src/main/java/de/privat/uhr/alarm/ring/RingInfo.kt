@@ -9,6 +9,8 @@ data class RingInfo(
     val snoozeMinutes: Int,
     /** Klingelnde Timer (bei [Kind.TIMER]); laufen mehrere gleichzeitig ab, klingeln sie gemeinsam. */
     val timerIds: List<Long> = emptyList(),
+    /** The instant that is ringing now (bedtime alarms: wake or snooze time); null for timers and placeholders. */
+    val dueAtMillis: Long? = null,
 ) {
     enum class Kind { ALARM, TIMER }
 }

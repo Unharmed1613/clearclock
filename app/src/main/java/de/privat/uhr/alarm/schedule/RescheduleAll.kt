@@ -49,11 +49,17 @@ class RescheduleAll(
     }
 }
 
-/** Runs [RescheduleAll] with the real alarms and notifications. */
-suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) = RescheduleAll(
-    Graph.alarms,
-    // Kein Foreground-Service direkt aus BOOT_COMPLETED (Android 15) → in 2 s über AlarmManager klingeln.
-    onRingNow = { id -> Graph.alarmScheduler.schedule(id, System.currentTimeMillis() + 2_000) },
-    onMissed = { a -> AlarmNotifications.showMissed(context, a) },
-    whileAppOpens = whileAppOpens,
-)()
+/** Runs [RescheduleAll] with the real alarms and notifications, then syncs bedtime. */
+suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) {
+    // The bedtime wake-up time comes from the bedtime config, so load it before anything is scheduled.
+    Graph.bedtime.load()
+    RescheduleAll(
+        Graph.alarms,
+        // Kein Foreground-Service direkt aus BOOT_COMPLETED (Android 15) → in 2 s über AlarmManager klingeln.
+        onRingNow = { id -> Graph.alarmScheduler.schedule(id, System.currentTimeMillis() + 2_000) },
+        onMissed = { a -> AlarmNotifications.showMissed(context, a) },
+        whileAppOpens = whileAppOpens,
+    )()
+    // Mode state, bedtime events and the bedtime alarm row; after RescheduleAll so a missed ring is handled first.
+    Graph.bedtimeEngine.sync()
+}
