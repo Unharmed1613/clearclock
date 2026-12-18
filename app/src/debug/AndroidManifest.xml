@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Sample data for the Play Store screenshots; only adb (shell, holds DUMP) may send to it. -->
+        <receiver
+            android:name="de.privat.uhr.debug.ScreenshotReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>
