@@ -50,6 +50,12 @@ class MoodRepositoryTest {
         assertEquals(setOf(day(17)), dao.rows.value.keys)
     }
 
+    @Test fun lateAnswerCountsForTheMorningAsked() = runTest {
+        now = ZonedDateTime.of(2026, 12, 18, 0, 30, 0, 0, zone)
+        repo.answer(4, LocalDate.of(2026, 12, 17))
+        assertEquals(setOf(day(17)), dao.rows.value.keys)
+    }
+
     @Test fun valueIsClamped() = runTest {
         repo.answer(9)
         assertEquals(5, dao.rows.value[day(17)]!!.value)

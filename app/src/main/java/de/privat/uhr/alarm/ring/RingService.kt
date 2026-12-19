@@ -28,6 +28,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 /**
  * Foreground-Service, solange etwas klingelt (Wecker oder abgelaufener Timer).
@@ -191,6 +192,8 @@ class RingService : Service() {
         // Wecker wurde schon beim Auslösen weitergeplant; der Timer muss seinen Zustand noch aufräumen.
         if (info.kind == RingInfo.Kind.TIMER) TimerRingHooks.onStop(info.timerIds)
         inSession(s) { finishRinging() }
+        // Also when dismissed from the notification, where no ring screen asks. Never in the way of stopping the sound.
+        if (info.askMood) runCatching { MoodNotification.show(this, LocalDate.now()) }
     }
 
     private fun onTimeout() {

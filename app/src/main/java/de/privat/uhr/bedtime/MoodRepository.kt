@@ -15,10 +15,10 @@ import java.time.ZonedDateTime
 /** The answers to "How do you feel right now?": one per morning, kept for seven days, never leaving the phone. */
 class MoodRepository(private val dao: MoodDao, private val clock: () -> ZonedDateTime) {
 
-    /** Stores [value] (1-5) for today; a second answer the same day replaces the first. */
-    suspend fun answer(value: Int) {
+    /** Stores [value] (1-5) for [day], the morning of the question; a second answer for it replaces the first. */
+    suspend fun answer(value: Int, day: LocalDate = clock().toLocalDate()) {
         val now = clock()
-        dao.upsert(MoodEntity(now.toLocalDate().toEpochDay(), value.coerceIn(1, 5), now.toInstant().toEpochMilli()))
+        dao.upsert(MoodEntity(day.toEpochDay(), value.coerceIn(1, 5), now.toInstant().toEpochMilli()))
         prune()
     }
 

@@ -19,6 +19,7 @@ object Notifications {
     const val ID_STOPWATCH = 3
     const val ID_BEDTIME_REMINDER = 4
     const val ID_SUNRISE = 5
+    const val ID_MOOD = 6
     fun idSnoozed(alarmId: Long) = 1000 + alarmId.toInt()
     fun idMissed(alarmId: Long) = 2000 + alarmId.toInt()
 

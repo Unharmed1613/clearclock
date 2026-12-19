@@ -9,6 +9,7 @@ import de.privat.uhr.alarm.ring.AlarmNotifications
 import de.privat.uhr.bedtime.BedtimeDnd
 import de.privat.uhr.bedtime.BedtimeEngine
 import de.privat.uhr.bedtime.BedtimeRepository
+import de.privat.uhr.alarm.ring.MoodNotification
 import de.privat.uhr.common.Graph
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import de.privat.uhr.core.bedtime.DisplayEffects
@@ -99,7 +100,11 @@ class BedtimeViewModel(
         engine.setModeLead(minutes)
         _ruleId.value = repo.zenRuleId()
     }
-    fun setAskMood(on: Boolean) = change { it.copy(askMood = on) }
+    fun setAskMood(on: Boolean) {
+        // A question still waiting in the notifications goes away with the setting.
+        if (!on) MoodNotification.cancel(Graph.app)
+        change { it.copy(askMood = on) }
+    }
     fun deleteMoods() = viewModelScope.launch { Graph.mood.deleteAll() }
     fun setSunrise(on: Boolean) = change { it.copy(sunrise = on) }
     fun setSunriseMinutes(minutes: Int) = change { it.copy(sunriseMinutes = minutes) }

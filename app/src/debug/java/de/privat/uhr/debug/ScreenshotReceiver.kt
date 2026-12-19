@@ -20,6 +20,7 @@ import java.time.LocalTime
  *
  *   am broadcast -n eu.clearclock.app.debug/de.privat.uhr.debug.ScreenshotReceiver -a seed --es lang de-DE
  *   am broadcast -n ... -a ring      (rings the first alarm with a silent sound)
+ *   am broadcast -n ... -a ring_bedtime      (turns bedtime on and rings its alarm, which asks for the mood)
  *   am broadcast -n ... -a dismiss
  */
 class ScreenshotReceiver : BroadcastReceiver() {
@@ -31,6 +32,7 @@ class ScreenshotReceiver : BroadcastReceiver() {
                 when (intent.action) {
                     "seed" -> seed(SAMPLES[intent.getStringExtra("lang")] ?: SAMPLES.getValue("en-US"))
                     "ring" -> ring(context)
+                    "ring_bedtime" -> ringBedtime(context)
                     "dismiss" -> RingService.send(context, RingService.ACTION_DISMISS)
                 }
             } finally {
@@ -70,6 +72,14 @@ class ScreenshotReceiver : BroadcastReceiver() {
     /** Rings the work alarm without sound or vibration. */
     private suspend fun ring(context: Context) {
         val a = Graph.alarms.getAll().first { it.kind == AlarmEntity.KIND_NORMAL }
+        Graph.alarms.upsert(a.copy(ringtoneUri = "android.resource://${context.packageName}/raw/silence", vibrate = false))
+        RingService.startAlarm(context, a.id)
+    }
+
+    /** Rings the bedtime alarm without sound or vibration. */
+    private suspend fun ringBedtime(context: Context) {
+        Graph.bedtimeEngine.change { it.copy(enabled = true, askMood = true) }
+        val a = Graph.alarms.getAll().first { it.kind == AlarmEntity.KIND_BEDTIME }
         Graph.alarms.upsert(a.copy(ringtoneUri = "android.resource://${context.packageName}/raw/silence", vibrate = false))
         RingService.startAlarm(context, a.id)
     }
