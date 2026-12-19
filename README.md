@@ -17,9 +17,11 @@ A clean alarm clock, timer, stopwatch and bedtime schedule for Android. No ads, 
 - **Bedtime:** a sleep schedule per night, reminders before bedtime, its own Do Not Disturb mode and a wake-up alarm. In the morning: a sunrise on the screen before the alarm, a one-tap "How do you feel?" with a weekly review, and a sleep cycle calculator.
 - **Live notifications:** control running timers and the stopwatch from the lock screen.
 
-The app is available in 15 languages and runs on Android 8.0 (API 26) and later.
+The app is available in 16 languages and runs on Android 8.0 (API 26) and later.
 
 ## Build
+
+These notes are for the developer. Building or running the code needs written permission, see [License](#license).
 
 You need JDK 17 or later and the Android SDK. Open the project in Android Studio, or run:
 
@@ -46,4 +48,8 @@ The Kotlin packages keep the original name `de.privat.uhr`. The application ID i
 
 ## License
 
-clearclock is licensed under the [GNU General Public License v3.0](LICENSE).
+Copyright (c) 2026 Timo Genzen. All rights reserved.
+
+The source code is public so that anyone can read and check it. It is not open source: using, running, building, copying, changing or sharing it needs prior written permission from Timo Genzen. See [LICENSE](LICENSE), requests through the [contact form](https://clearclock.eu/contact.html).
+
+The official app may of course be installed and used. Versions published earlier under the GPL-3.0 stay available under that license.
