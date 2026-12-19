@@ -182,6 +182,8 @@
     <string name="version">Versión %1$s</string>
     <string name="info_text">Alarmas, temporizadores, cronómetro, reloj mundial y horario de sueño con amanecer, pregunta de ánimo y ciclos de sueño. Sin anuncios, sin cuenta y sin acceso a Internet.</string>
     <string name="privacy_policy">Política de privacidad (en inglés)</string>
+    <string name="licenses">Licencias de código abierto</string>
+    <string name="licenses_intro">Esta aplicación usa las bibliotecas de código abierto que se indican aquí. Los textos de las licencias están en inglés.</string>
     <string name="developed_by">Desarrollado por Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/es/</string>
     <string name="feedback">Enviar comentarios</string>

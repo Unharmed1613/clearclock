@@ -176,6 +176,8 @@
     <string name="version">Version %1$s</string>
     <string name="info_text">Wecker, Timer, Stoppuhr, Weltzeituhr und Schlafplan mit Sonnenaufgang, Stimmungsfrage und Schlafzyklen. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
     <string name="privacy_policy">Datenschutzerklärung (Englisch)</string>
+    <string name="licenses">Open-Source-Lizenzen</string>
+    <string name="licenses_intro">Diese App verwendet die hier aufgeführten Open-Source-Bibliotheken. Die Lizenztexte sind auf Englisch.</string>
     <string name="developed_by">Entwickelt von Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/de/</string>
     <string name="feedback">Feedback senden</string>

@@ -172,6 +172,8 @@
     <string name="version">版本 %1$s</string>
     <string name="info_text">鬧鐘、計時器、碼錶、世界時鐘和帶日出、心情詢問和睡眠週期的睡眠時間表。沒有廣告、不需帳號，也不會存取網際網路。</string>
     <string name="privacy_policy">隱私權政策（英文）</string>
+    <string name="licenses">開放原始碼授權</string>
+    <string name="licenses_intro">本應用程式使用了此處列出的開放原始碼程式庫。授權條款為英文。</string>
     <string name="developed_by">開發者：Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/zh-hant/</string>
     <string name="feedback">提供意見</string>

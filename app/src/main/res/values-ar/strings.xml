@@ -197,6 +197,8 @@
     <string name="version">الإصدار %1$s</string>
     <string name="info_text">منبّهات ومؤقّتات وساعة إيقاف وساعة عالمية وجدول نوم مع شروق الشمس وسؤال عن المزاج ودورات النوم. بلا إعلانات ولا حساب ولا اتصال بالإنترنت.</string>
     <string name="privacy_policy">سياسة الخصوصية (بالإنجليزية)</string>
+    <string name="licenses">تراخيص البرامج مفتوحة المصدر</string>
+    <string name="licenses_intro">يستخدم هذا التطبيق المكتبات مفتوحة المصدر المذكورة هنا. نصوص التراخيص باللغة الإنجليزية.</string>
     <string name="developed_by">تطوير Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/ar/</string>
     <string name="feedback">إرسال ملاحظات</string>

@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,6 +69,12 @@ private const val DEVELOPER_URL = "https://timogenzen.de"
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InfoScreen(onBack: () -> Unit) {
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
+    val scroll = rememberScrollState() // Above the return, so the page keeps its position after the licenses.
+    if (showLicenses) {
+        LicensesScreen(onBack = { showLicenses = false })
+        return
+    }
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -89,7 +96,7 @@ fun InfoScreen(onBack: () -> Unit) {
         },
     ) { padding ->
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(horizontal = 24.dp, vertical = 32.dp),
+            Modifier.fillMaxSize().verticalScroll(scroll).padding(padding).padding(horizontal = 24.dp, vertical = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AppIconTile(icon, 96.dp)
@@ -127,6 +134,7 @@ fun InfoScreen(onBack: () -> Unit) {
                 TextButton(onClick = { open("https://$site") }) { Text(site) }
             }
             TextButton(onClick = { open(PRIVACY_URL) }) { Text(stringResource(R.string.privacy_policy), textAlign = TextAlign.Center) }
+            TextButton(onClick = { showLicenses = true }) { Text(stringResource(R.string.licenses), textAlign = TextAlign.Center) }
             TextButton(onClick = { open(DEVELOPER_URL) }) { Text(stringResource(R.string.developed_by)) }
         }
     }

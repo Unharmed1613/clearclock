@@ -182,6 +182,8 @@
     <string name="version">Versione %1$s</string>
     <string name="info_text">Sveglie, timer, cronometro, orologio mondiale e programma del sonno con alba, domanda sull’umore e cicli del sonno. Senza pubblicità, senza account e senza accesso a Internet.</string>
     <string name="privacy_policy">Informativa sulla privacy (in inglese)</string>
+    <string name="licenses">Licenze open source</string>
+    <string name="licenses_intro">Questa app usa le librerie open source elencate qui. I testi delle licenze sono in inglese.</string>
     <string name="developed_by">Sviluppato da Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/it/</string>
     <string name="feedback">Invia feedback</string>

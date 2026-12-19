@@ -187,6 +187,8 @@
     <string name="version">Različica %1$s</string>
     <string name="info_text">Budilke, časovniki, štoparica, svetovna ura in urnik spanja s sončnim vzhodom, vprašanjem o počutju in cikli spanja. Brez oglasov, brez računa in brez dostopa do interneta.</string>
     <string name="privacy_policy">Pravilnik o zasebnosti (v angleščini)</string>
+    <string name="licenses">Licence odprte kode</string>
+    <string name="licenses_intro">Ta aplikacija uporablja tukaj navedene odprtokodne knjižnice. Besedila licenc so v angleščini.</string>
     <string name="developed_by">Razvijalec: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/sl/</string>
     <string name="feedback">Pošlji povratne informacije</string>

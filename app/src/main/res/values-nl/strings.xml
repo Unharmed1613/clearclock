@@ -177,6 +177,8 @@
     <string name="version">Versie %1$s</string>
     <string name="info_text">Wekkers, timers, een stopwatch, een wereldklok en een slaapschema met zonsopkomst, stemmingsvraag en slaapcycli. Zonder advertenties, zonder account en zonder internettoegang.</string>
     <string name="privacy_policy">Privacybeleid (Engels)</string>
+    <string name="licenses">Opensourcelicenties</string>
+    <string name="licenses_intro">Deze app gebruikt de opensourcebibliotheken die hier staan. De licentieteksten zijn in het Engels.</string>
     <string name="developed_by">Ontwikkeld door Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/nl/</string>
     <string name="feedback">Feedback sturen</string>

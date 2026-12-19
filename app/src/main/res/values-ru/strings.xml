@@ -187,6 +187,8 @@
     <string name="version">Версия %1$s</string>
     <string name="info_text">Будильники, таймеры, секундомер, мировое время и график сна с рассветом, вопросом о самочувствии и циклами сна. Без рекламы, без аккаунта и без доступа к интернету.</string>
     <string name="privacy_policy">Политика конфиденциальности (на английском)</string>
+    <string name="licenses">Лицензии открытого ПО</string>
+    <string name="licenses_intro">Это приложение использует перечисленные здесь библиотеки с открытым кодом. Тексты лицензий на английском языке.</string>
     <string name="developed_by">Разработчик: Timo Genzen</string>
     <string name="website_url">https://clearclock.eu/ru/</string>
     <string name="feedback">Отправить отзыв</string>
