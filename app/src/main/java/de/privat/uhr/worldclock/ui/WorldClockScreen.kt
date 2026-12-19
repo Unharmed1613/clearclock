@@ -56,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -98,7 +99,7 @@ fun WorldClockScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Worl
     val now = rememberMinuteClock()
     // Read on every tick, so a new time zone (travel, settings) shows up within a minute.
     val home = remember(now) { ZoneId.systemDefault() }
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
 
     fun removeWithUndo(zoneId: String, index: Int) {
         vm.remove(zoneId)
