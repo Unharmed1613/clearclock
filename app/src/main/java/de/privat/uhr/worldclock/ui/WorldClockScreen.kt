@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
@@ -60,10 +61,17 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -71,6 +79,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.privat.uhr.R
 import de.privat.uhr.common.formatClock
+import de.privat.uhr.common.formatClockWithSeconds
 import de.privat.uhr.core.format.withLocalDigits
 import de.privat.uhr.core.worldclock.dayShift
 import de.privat.uhr.core.worldclock.matchesSearch
@@ -96,7 +105,7 @@ fun WorldClockScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Worl
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var picking by rememberSaveable { mutableStateOf(false) }
-    val now = rememberMinuteClock()
+    val now = rememberClock(60_000)
     // Read on every tick, so a new time zone (travel, settings) shows up within a minute.
     val home = remember(now) { ZoneId.systemDefault() }
     val locale = LocalConfiguration.current.locales[0]
@@ -122,7 +131,7 @@ fun WorldClockScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Worl
             item {
                 Column(Modifier.padding(bottom = 12.dp)) {
                     ScreenHeader(stringResource(R.string.tab_world_clock), onInfo)
-                    LocalNow(now, home, locale)
+                    LocalNow(home, locale)
                 }
             }
             if (list != null && list.isEmpty()) item { EmptyCities() }
@@ -161,32 +170,49 @@ fun WorldClockScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Worl
     }
 }
 
-/** Current time in milliseconds, renewed at the start of every minute while the screen is visible. */
+/** Current time in milliseconds, renewed at the start of every [periodMs] while the screen is visible. */
 @Composable
-private fun rememberMinuteClock(): Long {
+private fun rememberClock(periodMs: Long): Long {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             while (true) {
                 now = System.currentTimeMillis()
-                delay(60_000 - now % 60_000 + 20)
+                delay(periodMs - now % periodMs + 20)
             }
         }
     }
     return now
 }
 
-/** The time here, large, with the date and the city of the phone's time zone below. */
+/** The time here with seconds, large, with the date and the city of the phone's time zone below. */
 @Composable
-private fun LocalNow(now: Long, home: ZoneId, locale: Locale) {
+private fun LocalNow(home: ZoneId, locale: Locale) {
     val context = LocalContext.current
+    // Ticks in here, so the city cards are not redrawn every second.
+    val now = rememberClock(1_000)
     val t = Instant.ofEpochMilli(now).atZone(home)
     val pattern = remember(locale) { DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM") }
     val date = t.format(DateTimeFormatter.ofPattern(pattern, locale)).withLocalDigits(locale)
     val city = remember(home, locale) { Cities.of(home.id, locale).name }
     Column(Modifier.padding(start = 8.dp, top = 8.dp)) {
-        Text(formatClock(context, t.hour, t.minute), style = digitsStyle(64, FontWeight.Medium))
+        val time = formatClockWithSeconds(context, t.toLocalTime())
+        val spoken = formatClock(context, t.hour, t.minute)
+        val style = digitsStyle(64, FontWeight.Medium)
+        Text(
+            buildAnnotatedString {
+                append(time.upToMinutes)
+                withStyle(SpanStyle(fontSize = 0.65.em, color = MaterialTheme.colorScheme.primary)) { append(time.seconds) }
+                append(time.rest)
+            },
+            style = style,
+            maxLines = 1,
+            // Smaller instead of cut off with AM/PM on a narrow screen or with a large system font.
+            autoSize = TextAutoSize.StepBased(minFontSize = 24.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+            // Without the seconds, so a screen reader does not get a new text every second.
+            modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+        )
         Text(
             "$date · $city", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary,
             maxLines = 1, overflow = TextOverflow.Ellipsis,
