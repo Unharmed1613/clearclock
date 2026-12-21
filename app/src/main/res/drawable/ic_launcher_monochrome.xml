@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed icon layer (Android 13+), shared by every app icon: the Minimal clock as one colour, the face cut out. Android only uses the alpha. -->
+<!-- App icon "Themed layer (Android 13+), shaped like Minimal": flat, 32-unit grid, 48 dp. Source: 01 Vorlagen/clear-design/icon-familie/varianten.py -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="26.571428571428573" android:translateY="26.571428571428573" android:scaleX="3.4285714285714284" android:scaleY="3.4285714285714284">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M6,0h4v2H6zM3,14h2v2H3zM11,14h2v2h-2zM7,7h2v2H7zM5,5h1v1H5zM6,6h1v1H6zM9,6h1v1H9zM10,5h1v1h-1zM11,4h1v1h-1z"/>
-        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M3,1H13A2,2 0,0 1 15,3V13A2,2 0,0 1 13,15H3A2,2 0,0 1 1,13V3A2,2 0,0 1 3,1ZM3,2H13A1,1 0,0 1 14,3V13A1,1 0,0 1 13,14H3A1,1 0,0 1 2,13V3A1,1 0,0 1 3,2Z"/>
+    <group android:translateX="30" android:translateY="30" android:scaleX="1.5" android:scaleY="1.5">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M13,-2h6v2h-6zM4,32h4v2h-4zM24,32h4v2h-4z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M4.5,0H27.5A4.5,4.5 0 0 1 32,4.5V27.5A4.5,4.5 0 0 1 27.5,32H4.5A4.5,4.5 0 0 1 0,27.5V4.5A4.5,4.5 0 0 1 4.5,0ZM4.5,2H27.5A2.5,2.5 0 0 1 30,4.5V27.5A2.5,2.5 0 0 1 27.5,30H4.5A2.5,2.5 0 0 1 2,27.5V4.5A2.5,2.5 0 0 1 4.5,2Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M15,4h2v3h-2zM15,25h2v3h-2zM4,15h3v2h-3zM25,15h3v2h-3z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M15.4,16.8l-5.6,-4.2l1.2,-1.6l5.6,4.2z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M15.4,15.2l8,-6l1.2,1.6l-8,6z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M13.5,16a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z"/>
     </group>
 </vector>
