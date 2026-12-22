@@ -180,7 +180,6 @@
     <string name="help">帮助</string>
     <string name="changelog">更新日志</string>
     <string name="recommend">推荐 clearclock</string>
-    <string name="support">支持 clearclock</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">应用图标</string>

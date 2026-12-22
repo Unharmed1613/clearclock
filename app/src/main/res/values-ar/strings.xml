@@ -205,7 +205,6 @@
     <string name="help">المساعدة</string>
     <string name="changelog">سجلّ التغييرات</string>
     <string name="recommend">التوصية بتطبيق clearclock</string>
-    <string name="support">دعم clearclock</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">أيقونة التطبيق</string>

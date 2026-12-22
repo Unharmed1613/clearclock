@@ -195,7 +195,6 @@
     <string name="help">Довідка</string>
     <string name="changelog">Історія змін</string>
     <string name="recommend">Порекомендувати clearclock</string>
-    <string name="support">Підтримати clearclock</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Значок застосунку</string>

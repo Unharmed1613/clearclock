@@ -180,7 +180,6 @@
     <string name="help">Bantuan</string>
     <string name="changelog">Log perubahan</string>
     <string name="recommend">Rekomendasikan clearclock</string>
-    <string name="support">Dukung clearclock</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Ikon aplikasi</string>

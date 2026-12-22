@@ -190,7 +190,6 @@
     <string name="help">Guida</string>
     <string name="changelog">Novità</string>
     <string name="recommend">Consiglia clearclock</string>
-    <string name="support">Sostieni clearclock</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Icona dell’app</string>

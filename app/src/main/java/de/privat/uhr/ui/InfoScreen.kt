@@ -61,7 +61,6 @@ private val PAGES = listOf(
     R.string.help to "help.html",
     R.string.changelog to "changelog.html",
     R.string.recommend to "recommend.html",
-    R.string.support to "support.html",
 )
 private val WEBSITES = listOf("clearclock.eu", "clearapps.eu")
 private const val DEVELOPER_URL = "https://timogenzen.de"

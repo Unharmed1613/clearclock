@@ -185,7 +185,6 @@
     <string name="help">सहायता</string>
     <string name="changelog">बदलावों की सूची</string>
     <string name="recommend">clearclock का सुझाव दें</string>
-    <string name="support">clearclock को सहयोग दें</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">ऐप आइकन</string>

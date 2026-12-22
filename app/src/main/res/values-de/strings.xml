@@ -184,7 +184,6 @@
     <string name="help">Hilfe</string>
     <string name="changelog">Changelog</string>
     <string name="recommend">clearclock weiterempfehlen</string>
-    <string name="support">clearclock unterstützen</string>
 
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">App-Icon</string>
