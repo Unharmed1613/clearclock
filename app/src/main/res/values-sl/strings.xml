@@ -190,7 +190,8 @@
     <string name="licenses">Licence odprte kode</string>
     <string name="licenses_intro">Ta aplikacija uporablja tukaj navedene odprtokodne knjižnice. Besedila licenc so v angleščini.</string>
     <string name="developed_by">Razvijalec: Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/sl/</string>
+    <string name="website_url">https://clearapps.eu/sl/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/sl/contact.html</string>
     <string name="feedback">Pošlji povratne informacije</string>
     <string name="help">Pomoč</string>
     <string name="changelog">Seznam sprememb</string>

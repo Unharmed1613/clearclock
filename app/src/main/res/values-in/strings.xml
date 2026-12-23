@@ -175,7 +175,8 @@
     <string name="licenses">Lisensi open source</string>
     <string name="licenses_intro">Aplikasi ini menggunakan pustaka open source yang tercantum di sini. Teks lisensi dalam bahasa Inggris.</string>
     <string name="developed_by">Dikembangkan oleh Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/id/</string>
+    <string name="website_url">https://clearapps.eu/id/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">Kirim masukan</string>
     <string name="help">Bantuan</string>
     <string name="changelog">Log perubahan</string>

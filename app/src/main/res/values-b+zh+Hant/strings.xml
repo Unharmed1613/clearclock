@@ -175,7 +175,8 @@
     <string name="licenses">開放原始碼授權</string>
     <string name="licenses_intro">本應用程式使用了此處列出的開放原始碼程式庫。授權條款為英文。</string>
     <string name="developed_by">開發者：Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/zh-hant/</string>
+    <string name="website_url">https://clearapps.eu/zh-hant/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">提供意見</string>
     <string name="help">說明</string>
     <string name="changelog">更新記錄</string>

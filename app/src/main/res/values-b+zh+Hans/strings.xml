@@ -175,7 +175,8 @@
     <string name="licenses">开源许可</string>
     <string name="licenses_intro">本应用使用了此处列出的开源库。许可文本为英文。</string>
     <string name="developed_by">开发者：Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/zh-hans/</string>
+    <string name="website_url">https://clearapps.eu/zh-hans/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">发送反馈</string>
     <string name="help">帮助</string>
     <string name="changelog">更新日志</string>

@@ -50,6 +50,6 @@ The Kotlin packages keep the original name `de.privat.uhr`. The application ID i
 
 Copyright (c) 2026 Timo Genzen. All rights reserved.
 
-The source code is public so that anyone can read and check it. It is not open source: using, running, building, copying, changing or sharing it needs prior written permission from Timo Genzen. See [LICENSE](LICENSE), requests through the [contact form](https://clearclock.eu/contact.html).
+The source code is public so that anyone can read and check it. It is not open source: using, running, building, copying, changing or sharing it needs prior written permission from Timo Genzen. See [LICENSE](LICENSE), requests through the [contact form](https://clearapps.eu/contact.html).
 
 The official app may of course be installed and used. Versions published earlier under the GPL-3.0 stay available under that license.

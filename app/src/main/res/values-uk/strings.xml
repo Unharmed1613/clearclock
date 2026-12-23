@@ -190,7 +190,8 @@
     <string name="licenses">Ліцензії відкритого ПЗ</string>
     <string name="licenses_intro">Цей застосунок використовує перелічені тут бібліотеки з відкритим кодом. Тексти ліцензій англійською мовою.</string>
     <string name="developed_by">Розробник: Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/uk/</string>
+    <string name="website_url">https://clearapps.eu/uk/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">Надіслати відгук</string>
     <string name="help">Довідка</string>
     <string name="changelog">Історія змін</string>
