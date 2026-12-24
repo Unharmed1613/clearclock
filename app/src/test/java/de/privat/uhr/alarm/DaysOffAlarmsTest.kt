@@ -6,8 +6,12 @@ import de.privat.uhr.alarm.data.DaysOffDao
 import de.privat.uhr.alarm.data.DaysOffEntity
 import de.privat.uhr.alarm.data.DaysOffRepository
 import de.privat.uhr.alarm.schedule.RescheduleAll
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -125,6 +129,18 @@ class DaysOffAlarmsTest {
         days.save(entry(7, 9))
         assertEquals(late, scheduler.scheduled[id])
         assertEquals(listOf(id), rung)
+    }
+
+    @Test fun closingTheAppRightAfterRemovingStillMovesTheAlarm() = runTest {
+        val id = repo.upsert(AlarmEntity(hour = 7, minute = 0, days = daily))
+        var caller: Job? = null
+        val slow = DaysOffRepository(daysDao, onChanged = { caller?.cancel(); yield(); repo.refreshRepeatingAlarms() }) { now.toLocalDate() }
+        slow.save(entry(8, 20))
+        assertEquals(ms(dec(21, 7)), scheduler.scheduled[id])
+        caller = launch(start = CoroutineStart.LAZY) { slow.delete(daysDao.rows.keys.single()) }
+        caller.join()
+        assertTrue(caller.isCancelled)
+        assertEquals(ms(dec(8, 7)), scheduler.scheduled[id])
     }
 
     @Test fun prunedOnlyWhenLongOver() = runTest {

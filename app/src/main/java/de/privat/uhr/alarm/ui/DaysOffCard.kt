@@ -87,7 +87,8 @@ fun DaysOffDialog(initial: DateSpan?, today: LocalDate, onDismiss: () -> Unit, o
         initialSelectedStartDateMillis = initial?.first?.toPickerMillis(),
         initialSelectedEndDateMillis = initial?.takeIf { it.last != it.first }?.last?.toPickerMillis(),
         initialDisplayedMonthMillis = maxOf(initial?.first ?: today, today).toPickerMillis(),
-        yearRange = firstYear..today.year + YEARS_AHEAD,
+        // Also covers dates entered before the clock was set back.
+        yearRange = firstYear..maxOf(today.year + YEARS_AHEAD, initial?.last?.year ?: 0),
         selectableDates = remember(today) { FromToday(today) },
     )
     val first = state.selectedStartDateMillis?.let(::fromPickerMillis)
@@ -123,7 +124,7 @@ fun DaysOffDialog(initial: DateSpan?, today: LocalDate, onDismiss: () -> Unit, o
 fun AlarmDateDialog(initial: LocalDate, today: LocalDate, onDismiss: () -> Unit, onPick: (LocalDate) -> Unit) {
     val state = rememberDatePickerState(
         initialSelectedDateMillis = maxOf(initial, today).toPickerMillis(),
-        yearRange = today.year..today.year + YEARS_AHEAD,
+        yearRange = today.year..maxOf(today.year + YEARS_AHEAD, initial.year),
         selectableDates = remember(today) { FromToday(today) },
     )
     DatePickerDialog(

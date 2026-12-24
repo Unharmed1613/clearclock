@@ -205,7 +205,16 @@ fun AlarmEditSheet(
                 } else {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), style = MaterialTheme.typography.titleMedium) }
                 }
-                Button(onClick = { onSave(draft) }, enabled = !over, modifier = Modifier.height(56.dp).width(160.dp)) {
+                Button(
+                    onClick = {
+                        // The minute may have passed since the last tick, e.g. while the phone slept: then say so instead.
+                        val tapped = ZonedDateTime.now()
+                        val at = draft.date?.let { triggerOn(it, draft.hour, draft.minute, tapped.zone) }
+                        if (at == null || at.isAfter(tapped)) onSave(draft) else now = System.currentTimeMillis()
+                    },
+                    enabled = !over,
+                    modifier = Modifier.height(56.dp).width(160.dp),
+                ) {
                     Text(stringResource(R.string.save), style = MaterialTheme.typography.titleMedium)
                 }
             }

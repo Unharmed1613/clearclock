@@ -17,12 +17,14 @@ import de.privat.uhr.core.bedtime.NightSetting
 import de.privat.uhr.core.bedtime.NightTimes
 import de.privat.uhr.core.bedtime.WeekReview
 import de.privat.uhr.core.bedtime.ownTimes
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -123,8 +125,11 @@ class BedtimeViewModel(
 
     /** The sync reloads the days off for this alarm and moves it. */
     fun setAlarmRingsOnDaysOff(on: Boolean) = viewModelScope.launch {
-        alarms.setBedtimeRingsOnDaysOff(on)
-        engine.sync()
+        // Both or neither, also when the app closes in between.
+        withContext(NonCancellable) {
+            alarms.setBedtimeRingsOnDaysOff(on)
+            engine.sync()
+        }
     }
 
     fun setAlarmSound(uri: String?) = viewModelScope.launch { alarms.editBedtimeAlarm { it.copy(ringtoneUri = uri) } }
