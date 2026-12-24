@@ -215,4 +215,15 @@
     <string name="cycles_sleep_now">Jetzt schlafen</string>
     <string name="cycles_apply_confirm">%1$s → %2$s für alle Nächte übernehmen, die nicht von Hand geändert wurden?</string>
     <string name="cycles_note">Ein Schlafzyklus dauert im Schnitt etwa 90 Minuten, ist aber von Mensch zu Mensch verschieden. 15 Minuten zum Einschlafen sind eingerechnet.</string>
+    <string name="days_off">Freie Tage</string>
+    <string name="add_days_off">Freie Tage hinzufügen</string>
+    <string name="remove_days_off">Freie Tage entfernen</string>
+    <string name="days_off_removed">Freie Tage entfernt</string>
+    <string name="days_off_pick">Tag oder Zeitraum wählen</string>
+    <string name="again_from">Wieder ab %1$s</string>
+    <string name="ring_on_days_off">An freien Tagen klingeln</string>
+    <string name="alarm_date">Datum</string>
+    <string name="alarm_date_none">Keins</string>
+    <string name="remove_date">Datum entfernen</string>
+    <string name="alarm_date_over">Dieser Zeitpunkt ist schon vorbei</string>
 </resources>

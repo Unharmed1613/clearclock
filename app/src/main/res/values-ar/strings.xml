@@ -236,4 +236,15 @@
     <string name="cycles_sleep_now">النوم الآن</string>
     <string name="cycles_apply_confirm">استخدام %1$s ← %2$s لكل الليالي التي لم تُغيَّر يدويًا؟</string>
     <string name="cycles_note">تستغرق دورة النوم نحو 90 دقيقة في المتوسط، لكنها تختلف من شخص لآخر. تم احتساب 15 دقيقة للخلود إلى النوم.</string>
+    <string name="days_off">أيام العطلة</string>
+    <string name="add_days_off">إضافة أيام عطلة</string>
+    <string name="remove_days_off">إزالة أيام العطلة</string>
+    <string name="days_off_removed">تمت إزالة أيام العطلة</string>
+    <string name="days_off_pick">اختر يومًا أو فترة</string>
+    <string name="again_from">يعود بدءًا من %1$s</string>
+    <string name="ring_on_days_off">الرنين في أيام العطلة</string>
+    <string name="alarm_date">التاريخ</string>
+    <string name="alarm_date_none">بدون</string>
+    <string name="remove_date">إزالة التاريخ</string>
+    <string name="alarm_date_over">لقد مضى هذا التاريخ والوقت</string>
 </resources>

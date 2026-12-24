@@ -121,6 +121,12 @@ class BedtimeViewModel(
         engine.sync()
     }
 
+    /** The sync reloads the days off for this alarm and moves it. */
+    fun setAlarmRingsOnDaysOff(on: Boolean) = viewModelScope.launch {
+        alarms.setBedtimeRingsOnDaysOff(on)
+        engine.sync()
+    }
+
     fun setAlarmSound(uri: String?) = viewModelScope.launch { alarms.editBedtimeAlarm { it.copy(ringtoneUri = uri) } }
     fun setAlarmVibrate(on: Boolean) = viewModelScope.launch { alarms.editBedtimeAlarm { it.copy(vibrate = on) } }
     fun setAlarmSnooze(minutes: Int) = viewModelScope.launch { alarms.editBedtimeAlarm { it.copy(snoozeMinutes = minutes) } }

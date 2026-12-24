@@ -23,8 +23,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.privat.uhr.R
+import de.privat.uhr.common.formatDayDate
 import de.privat.uhr.core.alarm.Weekdays
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
@@ -65,15 +67,18 @@ fun WeekdayChips(days: Weekdays, onToggle: (DayOfWeek) -> Unit, modifier: Modifi
     }
 }
 
-/** „Täglich“, „Werktags“, „Wochenende“, „Mo, Mi“ – oder bei einmaligen Weckern „Heute“/„Morgen“/Wochentag. */
+/** "Today", "Tomorrow" or the date, e.g. "Sun, Dec 20". */
+fun dateSummary(context: Context, date: LocalDate, today: LocalDate): String = when (date) {
+    today -> context.getString(R.string.today)
+    today.plusDays(1) -> context.getString(R.string.tomorrow)
+    else -> formatDayDate(date, today)
+}
+
+/** „Täglich“, „Werktags“, „Wochenende“, „Mo, Mi“ – oder bei einmaligen Weckern „Heute“/„Morgen“/Datum. */
 fun daysSummary(context: Context, days: Weekdays, next: ZonedDateTime, now: ZonedDateTime): String {
     val locale = Locale.getDefault()
     return when {
-        days.isEmpty -> when (next.toLocalDate()) {
-            now.toLocalDate() -> context.getString(R.string.today)
-            now.toLocalDate().plusDays(1) -> context.getString(R.string.tomorrow)
-            else -> next.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
-        }
+        days.isEmpty -> dateSummary(context, next.toLocalDate(), now.toLocalDate())
         days.mask == 0b1111111 -> context.getString(R.string.every_day)
         days.mask == 0b0011111 -> context.getString(R.string.weekdays)
         days.mask == 0b1100000 -> context.getString(R.string.weekend)

@@ -216,4 +216,15 @@
     <string name="cycles_sleep_now">Nu slapen</string>
     <string name="cycles_apply_confirm">%1$s → %2$s gebruiken voor alle nachten die niet met de hand zijn gewijzigd?</string>
     <string name="cycles_note">Een slaapcyclus duurt gemiddeld zo’n 90 minuten, maar verschilt per persoon. 15 minuten om in slaap te vallen zijn meegerekend.</string>
+    <string name="days_off">Vrije dagen</string>
+    <string name="add_days_off">Vrije dagen toevoegen</string>
+    <string name="remove_days_off">Vrije dagen verwijderen</string>
+    <string name="days_off_removed">Vrije dagen verwijderd</string>
+    <string name="days_off_pick">Kies een dag of periode</string>
+    <string name="again_from">Weer vanaf %1$s</string>
+    <string name="ring_on_days_off">Afgaan op vrije dagen</string>
+    <string name="alarm_date">Datum</string>
+    <string name="alarm_date_none">Geen</string>
+    <string name="remove_date">Datum verwijderen</string>
+    <string name="alarm_date_over">Deze datum en tijd zijn al voorbij</string>
 </resources>

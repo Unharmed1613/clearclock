@@ -226,4 +226,15 @@
     <string name="cycles_sleep_now">Лягти зараз</string>
     <string name="cycles_apply_confirm">Використати %1$s → %2$s для всіх ночей, не змінених вручну?</string>
     <string name="cycles_note">Цикл сну в середньому триває близько 90 хвилин, але в кожного по-різному. 15 хвилин на засинання вже враховано.</string>
+    <string name="days_off">Дні відпочинку</string>
+    <string name="add_days_off">Додати дні відпочинку</string>
+    <string name="remove_days_off">Видалити дні відпочинку</string>
+    <string name="days_off_removed">Дні відпочинку видалено</string>
+    <string name="days_off_pick">Виберіть день або період</string>
+    <string name="again_from">Знову з %1$s</string>
+    <string name="ring_on_days_off">Дзвонити в дні відпочинку</string>
+    <string name="alarm_date">Дата</string>
+    <string name="alarm_date_none">Немає</string>
+    <string name="remove_date">Видалити дату</string>
+    <string name="alarm_date_over">Ці дата й час уже минули</string>
 </resources>

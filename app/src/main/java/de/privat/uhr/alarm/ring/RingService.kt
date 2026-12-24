@@ -145,7 +145,8 @@ class RingService : Service() {
             kind = RingInfo.Kind.ALARM,
             alarmId = id,
             title = if (a.kind == AlarmEntity.KIND_BEDTIME) getString(R.string.tab_bedtime) else a.label.ifBlank { getString(R.string.tab_alarm) },
-            timeText = if (dueAt != null) formatClockMillis(this, dueAt) else formatClock(this, a.hour, a.minute),
+            // A late ring still names the alarm's own time, only a snooze has a time of its own.
+            timeText = if (dueAt != null && a.snoozedUntil != null) formatClockMillis(this, dueAt) else formatClock(this, a.hour, a.minute),
             snoozeMinutes = a.snoozeMinutes,
             dueAtMillis = dueAt,
             askMood = a.kind == AlarmEntity.KIND_BEDTIME && askMood(),

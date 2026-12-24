@@ -1,5 +1,6 @@
 package de.privat.uhr.core.bedtime
 
+import de.privat.uhr.core.alarm.DaysOff
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -48,6 +49,11 @@ data class BedtimeConfig(
     val sunriseHandledWake: ZonedDateTime? = null,
     /** Ask "How do you feel right now?" after the bedtime wake-up alarm. */
     val askMood: Boolean = true,
+    /**
+     * Mornings without the wake-up alarm; empty if that alarm rings on days off. Only the wake-up alarm and its sunrise
+     * follow it, reminders and the mode do not. Not a bedtime setting: BedtimeRepository fills it in on every load.
+     */
+    val wakeDaysOff: DaysOff = DaysOff.NONE,
 )
 
 /** Sunrise lengths offered, in minutes before the wake time. */
@@ -156,10 +162,15 @@ private fun BedtimeConfig.candidateEvenings(now: ZonedDateTime): List<LocalDate>
 
 fun BedtimeConfig.nextWake(now: ZonedDateTime): ZonedDateTime? {
     if (!enabled) return null
-    return candidateEvenings(now)
+    val evenings = candidateEvenings(now)
+    // Days off can cover all of these evenings: go on until the same number of evenings after the last day off.
+    val end = wakeDaysOff.lastDay?.plusDays(evenings.size.toLong())
+    val further = generateSequence(evenings.last().plusDays(1)) { it.plusDays(1) }
+        .takeWhile { end != null && it <= end }
+    return (evenings.asSequence() + further)
         .filter { setting(this, it).alarmOn && !isPaused(it) }
         .map { window(it, now.zone).wakeAt }
-        .filter { it.isAfter(now) }
+        .filter { it.isAfter(now) && it.toLocalDate() !in wakeDaysOff }
         .minOrNull()
 }
 

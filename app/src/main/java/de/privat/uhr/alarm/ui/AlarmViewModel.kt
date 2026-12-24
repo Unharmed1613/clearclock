@@ -4,9 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.privat.uhr.alarm.data.AlarmEntity
 import de.privat.uhr.alarm.data.AlarmRepository
+import de.privat.uhr.alarm.data.DaysOffEntity
+import de.privat.uhr.alarm.data.DaysOffRepository
 import de.privat.uhr.alarm.ring.AlarmNotifications
 import de.privat.uhr.bedtime.BedtimeRepository
 import de.privat.uhr.common.Graph
+import de.privat.uhr.core.alarm.DaysOff
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -16,9 +19,14 @@ import kotlinx.coroutines.launch
 class AlarmViewModel(
     private val repo: AlarmRepository = Graph.alarms,
     bedtimeRepo: BedtimeRepository = Graph.bedtime,
+    private val daysOffRepo: DaysOffRepository = Graph.daysOff,
 ) : ViewModel() {
     val alarms: StateFlow<List<AlarmEntity>?> =
         repo.alarms.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Null until loaded. Ended entries are still in it for a short time. */
+    val daysOff: StateFlow<List<DaysOffEntity>?> =
+        daysOffRepo.entries.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** For the bedtime card: next wake-up and pause. Null until loaded. */
     val bedtime: StateFlow<BedtimeConfig?> = bedtimeRepo.config
@@ -27,7 +35,11 @@ class AlarmViewModel(
         viewModelScope.launch { if (bedtimeRepo.config.value == null) bedtimeRepo.load() }
     }
 
-    fun nextTriggerMillis(a: AlarmEntity): Long? = repo.triggerFor(a)
+    fun nextTriggerMillis(a: AlarmEntity, off: DaysOff): Long? = repo.triggerFor(a, off = off)
+
+    /** Also brings an entry back after "Undo". */
+    fun saveDaysOff(e: DaysOffEntity) = viewModelScope.launch { daysOffRepo.save(e) }
+    fun removeDaysOff(e: DaysOffEntity) = viewModelScope.launch { daysOffRepo.delete(e.id) }
 
     fun setEnabled(id: Long, enabled: Boolean) = viewModelScope.launch {
         repo.setEnabled(id, enabled)

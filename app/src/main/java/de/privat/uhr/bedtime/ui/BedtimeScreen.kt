@@ -21,6 +21,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.BeachAccess
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DoNotDisturbOn
@@ -178,6 +179,7 @@ fun BedtimeScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Bedtime
                         onSound = { vm.setAlarmSound(it) },
                         onVibrate = { vm.setAlarmVibrate(it) },
                         onSnooze = { vm.setAlarmSnooze(it) },
+                        onDaysOff = { vm.setAlarmRingsOnDaysOff(it) },
                         onSunrise = vm::setSunrise,
                         onSunriseMinutes = vm::setSunriseMinutes,
                     )
@@ -563,6 +565,7 @@ private fun WakeAlarmRows(
     onSound: (String?) -> Unit,
     onVibrate: (Boolean) -> Unit,
     onSnooze: (Int) -> Unit,
+    onDaysOff: (Boolean) -> Unit,
     onSunrise: (Boolean) -> Unit,
     onSunriseMinutes: (Int) -> Unit,
 ) {
@@ -577,6 +580,7 @@ private fun WakeAlarmRows(
         snoozeDialog = true
     }
     if (snoozeDialog) SnoozeDialog(a.snoozeMinutes, onDismiss = { snoozeDialog = false }) { snoozeDialog = false; onSnooze(it) }
+    SwitchRow(Icons.Outlined.BeachAccess, stringResource(R.string.ring_on_days_off), a.ringOnDaysOff, onChange = onDaysOff)
     SwitchRow(Icons.Outlined.WbTwilight, stringResource(R.string.bedtime_sunrise), c.sunrise, stringResource(R.string.bedtime_sunrise_desc), onSunrise)
     if (c.sunrise) {
         SettingRow(Icons.Outlined.Schedule, stringResource(R.string.bedtime_mode_starts), reminderText(c.sunriseMinutes)) { sunriseDialog = true }
@@ -617,11 +621,13 @@ internal fun nextWakeText(c: BedtimeConfig, now: ZonedDateTime): String {
     return "${wakeDayText(context, wake, now)}, ${formatClock(context, wake.hour, wake.minute)}"
 }
 
-/** "Today", "Tomorrow" or the weekday of [wake]. */
+/** "Today", "Tomorrow", the weekday of [wake], or its date from a week on. */
 internal fun wakeDayText(context: Context, wake: ZonedDateTime, now: ZonedDateTime): String = when (wake.toLocalDate()) {
     now.toLocalDate() -> context.getString(R.string.today)
     now.toLocalDate().plusDays(1) -> context.getString(R.string.tomorrow)
-    else -> wake.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
+    else ->
+        if (wake.toLocalDate() >= now.toLocalDate().plusDays(7)) formatDayDate(wake.toLocalDate())
+        else wake.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

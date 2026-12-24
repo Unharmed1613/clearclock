@@ -211,4 +211,15 @@
     <string name="cycles_sleep_now">Tidur sekarang</string>
     <string name="cycles_apply_confirm">Pakai %1$s → %2$s untuk semua malam yang tidak diubah manual?</string>
     <string name="cycles_note">Satu siklus tidur rata-rata sekitar 90 menit, tetapi berbeda pada setiap orang. Sudah termasuk 15 menit untuk tertidur.</string>
+    <string name="days_off">Hari libur</string>
+    <string name="add_days_off">Tambah hari libur</string>
+    <string name="remove_days_off">Hapus hari libur</string>
+    <string name="days_off_removed">Hari libur dihapus</string>
+    <string name="days_off_pick">Pilih satu hari atau rentang</string>
+    <string name="again_from">Aktif lagi mulai %1$s</string>
+    <string name="ring_on_days_off">Berdering di hari libur</string>
+    <string name="alarm_date">Tanggal</string>
+    <string name="alarm_date_none">Tidak ada</string>
+    <string name="remove_date">Hapus tanggal</string>
+    <string name="alarm_date_over">Tanggal dan waktu ini sudah lewat</string>
 </resources>

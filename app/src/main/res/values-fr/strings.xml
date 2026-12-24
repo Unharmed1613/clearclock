@@ -221,4 +221,15 @@
     <string name="cycles_sleep_now">Dormir maintenant</string>
     <string name="cycles_apply_confirm">Utiliser %1$s → %2$s pour toutes les nuits non modifiées à la main ?</string>
     <string name="cycles_note">Un cycle de sommeil dure environ 90 minutes en moyenne, mais varie d’une personne à l’autre. 15 minutes d’endormissement sont incluses.</string>
+    <string name="days_off">Jours de congé</string>
+    <string name="add_days_off">Ajouter des jours de congé</string>
+    <string name="remove_days_off">Supprimer les jours de congé</string>
+    <string name="days_off_removed">Jours de congé supprimés</string>
+    <string name="days_off_pick">Choisissez un jour ou une période</string>
+    <string name="again_from">Reprend le %1$s</string>
+    <string name="ring_on_days_off">Sonner les jours de congé</string>
+    <string name="alarm_date">Date</string>
+    <string name="alarm_date_none">Aucune</string>
+    <string name="remove_date">Supprimer la date</string>
+    <string name="alarm_date_over">Cette date et cette heure sont déjà passées</string>
 </resources>

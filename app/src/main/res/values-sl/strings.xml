@@ -226,4 +226,15 @@
     <string name="cycles_sleep_now">Zaspi zdaj</string>
     <string name="cycles_apply_confirm">Uporabim %1$s → %2$s za vse noči, ki niso bile ročno spremenjene?</string>
     <string name="cycles_note">Cikel spanja v povprečju traja približno 90 minut, vendar se od osebe do osebe razlikuje. Vključenih je 15 minut za uspavanje.</string>
+    <string name="days_off">Prosti dnevi</string>
+    <string name="add_days_off">Dodaj proste dni</string>
+    <string name="remove_days_off">Odstrani proste dni</string>
+    <string name="days_off_removed">Prosti dnevi odstranjeni</string>
+    <string name="days_off_pick">Izberi dan ali obdobje</string>
+    <string name="again_from">Spet od %1$s</string>
+    <string name="ring_on_days_off">Zvoni ob prostih dnevih</string>
+    <string name="alarm_date">Datum</string>
+    <string name="alarm_date_none">Brez</string>
+    <string name="remove_date">Odstrani datum</string>
+    <string name="alarm_date_over">Ta datum in ura sta že mimo</string>
 </resources>

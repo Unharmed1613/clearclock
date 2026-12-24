@@ -18,7 +18,7 @@ import java.time.Instant
  */
 class RescheduleAll(
     private val repo: AlarmRepository,
-    private val onRingNow: (Long) -> Unit,
+    private val onRingNow: suspend (Long) -> Unit,
     private val onMissed: (AlarmEntity) -> Unit,
     private val whileAppOpens: Boolean = false,
 ) {
@@ -27,9 +27,15 @@ class RescheduleAll(
         val nowMs = now.toInstant().toEpochMilli()
         for (a in repo.getAll().filter { it.enabled }) {
             val last = a.lastScheduledAt
-            if (whileAppOpens && last != null && last - nowMs in -GOING_OFF_MS..ABOUT_TO_GO_OFF_MS) continue
-            if (last != null && last <= nowMs) {
-                val scheduled = Instant.ofEpochMilli(last).atZone(now.zone)
+            if (whileAppOpens && last != null && last - nowMs in -GOING_OFF_MS..AlarmRepository.ABOUT_TO_GO_OFF_MS) continue
+            // Also a late ring that an earlier run has just asked for: looking for the next time would drop it.
+            if (last != null && last - nowMs in 1..AlarmRepository.ABOUT_TO_GO_OFF_MS) {
+                repo.keepDue(a)
+                continue
+            }
+            val due = repo.dueAt(a, now)
+            if (due != null && due <= nowMs) {
+                val scheduled = Instant.ofEpochMilli(due).atZone(now.zone)
                 when (decideMissed(scheduled, now)) {
                     MissedDecision.RingNow -> onRingNow(a.id)
                     MissedDecision.NotifyMissed -> {
@@ -45,7 +51,6 @@ class RescheduleAll(
 
     private companion object {
         const val GOING_OFF_MS = 60_000L
-        const val ABOUT_TO_GO_OFF_MS = 5_000L
     }
 }
 
@@ -56,10 +61,11 @@ suspend fun rescheduleAlarms(context: Context, whileAppOpens: Boolean = false) {
     RescheduleAll(
         Graph.alarms,
         // Kein Foreground-Service direkt aus BOOT_COMPLETED (Android 15) → in 2 s über AlarmManager klingeln.
-        onRingNow = { id -> Graph.alarmScheduler.schedule(id, System.currentTimeMillis() + 2_000) },
+        onRingNow = { id -> Graph.alarms.ringLate(id) },
         onMissed = { a -> AlarmNotifications.showMissed(context, a) },
         whileAppOpens = whileAppOpens,
     )()
     // Mode state, bedtime events and the bedtime alarm row; after RescheduleAll so a missed ring is handled first.
     Graph.bedtimeEngine.sync()
+    Graph.daysOff.prune()
 }

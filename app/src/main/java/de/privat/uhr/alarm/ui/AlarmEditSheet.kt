@@ -23,13 +23,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Label
+import androidx.compose.material.icons.outlined.BeachAccess
+import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -60,8 +64,10 @@ import de.privat.uhr.common.formatDurationShort
 import de.privat.uhr.common.rememberRingtonePicker
 import de.privat.uhr.common.ringtoneTitle
 import de.privat.uhr.common.is24h
+import de.privat.uhr.core.alarm.DaysOff
 import de.privat.uhr.core.alarm.durationUntil
 import de.privat.uhr.core.alarm.nextTrigger
+import de.privat.uhr.core.alarm.triggerOn
 import kotlinx.coroutines.delay
 import java.time.ZonedDateTime
 
@@ -70,6 +76,7 @@ import java.time.ZonedDateTime
 fun AlarmEditSheet(
     initial: AlarmEntity,
     isNew: Boolean,
+    daysOff: DaysOff,
     onDismiss: () -> Unit,
     onSave: (AlarmEntity) -> Unit,
     onDelete: () -> Unit,
@@ -87,6 +94,7 @@ fun AlarmEditSheet(
     }
     var nameDialog by remember { mutableStateOf(false) }
     var snoozeDialog by remember { mutableStateOf(false) }
+    var dateDialog by remember { mutableStateOf(false) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(15_000); now = System.currentTimeMillis() } }
 
@@ -126,11 +134,15 @@ fun AlarmEditSheet(
                 },
             )
             val zNow = remember(now, draft) { ZonedDateTime.now() }
-            val next = nextTrigger(draft.hour, draft.minute, draft.weekdays, zNow)
+            val next = draft.date?.let { triggerOn(it, draft.hour, draft.minute, zNow.zone) }
+                ?: nextTrigger(draft.hour, draft.minute, draft.weekdays, zNow, if (draft.ringOnDaysOff) DaysOff.NONE else daysOff)
+            // Only a chosen date can be over.
+            val over = !next.isAfter(zNow)
             Text(
-                stringResource(R.string.rings_in, formatDurationShort(context, durationUntil(next, zNow))),
+                if (over) stringResource(R.string.alarm_date_over)
+                else stringResource(R.string.rings_in, formatDurationShort(context, durationUntil(next, zNow))),
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 20.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
@@ -141,11 +153,30 @@ fun AlarmEditSheet(
                     modifier = Modifier.padding(bottom = 24.dp),
                 )
             } else {
-                WeekdayChips(draft.weekdays, onToggle = { d -> draft = draft.copy(days = draft.weekdays.toggle(d).mask) })
+                WeekdayChips(draft.weekdays, onToggle = { d -> draft = draft.copy(days = draft.weekdays.toggle(d).mask, dateEpochDay = null) })
                 Spacer(Modifier.height(24.dp))
 
                 Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                     Column {
+                        val date = draft.date
+                        SettingRow(
+                            Icons.Outlined.Event, stringResource(R.string.alarm_date),
+                            date?.let { dateSummary(context, it, zNow.toLocalDate()) } ?: stringResource(R.string.alarm_date_none),
+                            trailing = date?.let {
+                                {
+                                    // Pulled into the row's padding, so the row keeps its height.
+                                    IconButton(onClick = { draft = draft.copy(dateEpochDay = null) }, modifier = Modifier.padding(start = 4.dp).size(32.dp)) {
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.remove_date), modifier = Modifier.size(20.dp))
+                                    }
+                                }
+                            },
+                        ) { dateDialog = true }
+                        if (!draft.weekdays.isEmpty) {
+                            SettingRow(
+                                Icons.Outlined.BeachAccess, stringResource(R.string.ring_on_days_off), null,
+                                trailing = { Switch(checked = draft.ringOnDaysOff, onCheckedChange = { draft = draft.copy(ringOnDaysOff = it) }) },
+                            ) { draft = draft.copy(ringOnDaysOff = !draft.ringOnDaysOff) }
+                        }
                         SettingRow(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.alarm_name), draft.label.ifBlank { stringResource(R.string.none) }) { nameDialog = true }
                         SettingRow(Icons.Outlined.MusicNote, stringResource(R.string.sound), ringtoneTitle(context, draft.ringtoneUri)) {
                             pickRingtone(draft.ringtoneUri)
@@ -174,7 +205,7 @@ fun AlarmEditSheet(
                 } else {
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), style = MaterialTheme.typography.titleMedium) }
                 }
-                Button(onClick = { onSave(draft) }, modifier = Modifier.height(56.dp).width(160.dp)) {
+                Button(onClick = { onSave(draft) }, enabled = !over, modifier = Modifier.height(56.dp).width(160.dp)) {
                     Text(stringResource(R.string.save), style = MaterialTheme.typography.titleMedium)
                 }
             }
@@ -182,6 +213,13 @@ fun AlarmEditSheet(
     }
 
     if (nameDialog) NameDialog(draft.label, onDismiss = { nameDialog = false }) { draft = draft.copy(label = it.trim()); nameDialog = false }
+    if (dateDialog) {
+        val today = ZonedDateTime.now().toLocalDate()
+        AlarmDateDialog(draft.date ?: today, today, onDismiss = { dateDialog = false }) {
+            draft = draft.copy(dateEpochDay = it.toEpochDay(), days = 0)
+            dateDialog = false
+        }
+    }
     if (snoozeDialog) SnoozeDialog(draft.snoozeMinutes, onDismiss = { snoozeDialog = false }) { draft = draft.copy(snoozeMinutes = it); snoozeDialog = false }
 }
 
@@ -199,8 +237,9 @@ private fun SettingRow(
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(16.dp))
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        Spacer(Modifier.weight(1f).width(12.dp))
+        // A title next to a switch may wrap instead of pushing it out of the row.
+        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = if (value == null) Modifier.weight(1f).padding(end = 12.dp) else Modifier)
+        if (value != null) Spacer(Modifier.weight(1f).width(12.dp))
         if (value != null) {
             Text(
                 value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary,

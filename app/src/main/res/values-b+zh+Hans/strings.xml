@@ -211,4 +211,15 @@
     <string name="cycles_sleep_now">现在睡觉</string>
     <string name="cycles_apply_confirm">将 %1$s → %2$s 用于所有未手动更改的夜晚？</string>
     <string name="cycles_note">一个睡眠周期平均约 90 分钟，但因人而异。已包含 15 分钟入睡时间。</string>
+    <string name="days_off">休息日</string>
+    <string name="add_days_off">添加休息日</string>
+    <string name="remove_days_off">移除休息日</string>
+    <string name="days_off_removed">休息日已移除</string>
+    <string name="days_off_pick">选择一天或一段时间</string>
+    <string name="again_from">%1$s起恢复响铃</string>
+    <string name="ring_on_days_off">休息日也响铃</string>
+    <string name="alarm_date">日期</string>
+    <string name="alarm_date_none">无</string>
+    <string name="remove_date">移除日期</string>
+    <string name="alarm_date_over">该日期和时间已过</string>
 </resources>

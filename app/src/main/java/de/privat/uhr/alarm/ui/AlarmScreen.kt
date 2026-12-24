@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.BeachAccess
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AlarmOff
 import androidx.compose.material3.Icon
@@ -26,6 +28,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,7 +47,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.privat.uhr.R
 import de.privat.uhr.alarm.data.AlarmEntity
+import de.privat.uhr.alarm.data.DaysOffEntity
 import de.privat.uhr.common.formatDurationShort
+import de.privat.uhr.core.alarm.DaysOff
+import de.privat.uhr.core.alarm.againFrom
 import de.privat.uhr.core.bedtime.cardInfo
 import de.privat.uhr.ui.ScreenHeader
 import de.privat.uhr.ui.SwipeToDelete
@@ -67,9 +73,12 @@ fun AlarmScreen(
     val res = LocalResources.current
     val alarms by vm.alarms.collectAsStateWithLifecycle()
     val bedtime by vm.bedtime.collectAsStateWithLifecycle()
+    val daysOffEntries by vm.daysOff.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<AlarmEntity?>(null) }
+    /** The entry in the calendar; id 0 is a new one. */
+    var pickingDaysOff by remember { mutableStateOf<DaysOffEntity?>(null) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
 
@@ -91,9 +100,27 @@ fun AlarmScreen(
         }
     }
 
+    fun removeDaysOffWithUndo(e: DaysOffEntity) {
+        vm.removeDaysOff(e)
+        scope.launch {
+            val r = snackbar.showSnackbar(
+                res.getString(R.string.days_off_removed), actionLabel = res.getString(R.string.undo),
+                duration = SnackbarDuration.Short,
+            )
+            if (r == SnackbarResult.ActionPerformed) vm.saveDaysOff(e)
+        }
+    }
+
+    val zNow = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZoneId.systemDefault())
+    val today = zNow.toLocalDate()
+    val addDaysOff = { pickingDaysOff = DaysOffEntity(firstEpochDay = 0, lastEpochDay = 0) }
+    // An entry disappears once its last day is over.
+    val currentDaysOff = daysOffEntries.orEmpty().filter { it.span.last >= today }
+    val off = remember(currentDaysOff) { DaysOff(currentDaysOff.map { it.span }) }
+
     Box(modifier.fillMaxSize()) {
-        val list = alarms
-        val nextAt = list?.filter { it.enabled }?.mapNotNull { vm.nextTriggerMillis(it) }?.minOrNull()
+        val list = alarms.takeIf { daysOffEntries != null }
+        val nextAt = list?.filter { it.enabled }?.mapNotNull { vm.nextTriggerMillis(it, off) }?.minOrNull()
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -116,12 +143,23 @@ fun AlarmScreen(
             if (list != null && list.isEmpty()) {
                 item { EmptyAlarms() }
             }
+            if (list != null && currentDaysOff.isNotEmpty()) {
+                item(key = "days_off") {
+                    DaysOffCard(
+                        currentDaysOff, today,
+                        onAdd = addDaysOff,
+                        onEdit = { pickingDaysOff = it },
+                        onRemove = ::removeDaysOffWithUndo,
+                        modifier = Modifier.animateItem(),
+                    )
+                }
+            }
             // The bedtime wake-up alarm comes first and is not swipeable: it is switched off or changed in its own tab.
             list?.firstOrNull { it.kind == AlarmEntity.KIND_BEDTIME }?.let { b ->
                 item(key = b.id) {
                     BedtimeAlarmCard(
                         alarm = b,
-                        info = bedtime?.cardInfo(ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZoneId.systemDefault())),
+                        info = bedtime?.cardInfo(zNow),
                         onClick = onOpenBedtime,
                         onToggle = { on -> vm.setEnabled(b.id, on) },
                         modifier = Modifier.animateItem(),
@@ -132,10 +170,21 @@ fun AlarmScreen(
                 SwipeToDelete(onDelete = { deleteWithUndo(a) }, stringResource(R.string.delete_alarm), Modifier.animateItem()) {
                     AlarmCard(
                         alarm = a,
-                        nextTrigger = vm.nextTriggerMillis(a),
+                        nextTrigger = vm.nextTriggerMillis(a, off),
+                        againFrom = if (a.weekdays.isEmpty || a.ringOnDaysOff) null else againFrom(a.hour, a.minute, a.weekdays, zNow, off),
                         onClick = { editing = a },
                         onToggle = { on -> vm.setEnabled(a.id, on) },
                     )
+                }
+            }
+            // Only repeating alarms skip days off, so without one there is nothing to offer.
+            if (currentDaysOff.isEmpty() && list.orEmpty().any { it.kind == AlarmEntity.KIND_BEDTIME || !it.weekdays.isEmpty }) {
+                item(key = "add_days_off") {
+                    TextButton(onClick = addDaysOff, modifier = Modifier.animateItem()) {
+                        Icon(Icons.Outlined.BeachAccess, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.add_days_off))
+                    }
                 }
             }
         }
@@ -153,10 +202,23 @@ fun AlarmScreen(
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 84.dp))
     }
 
+    pickingDaysOff?.let { e ->
+        DaysOffDialog(
+            initial = e.span.takeIf { e.id != 0L },
+            today = today,
+            onDismiss = { pickingDaysOff = null },
+            onPick = { s ->
+                pickingDaysOff = null
+                vm.saveDaysOff(e.copy(firstEpochDay = s.first.toEpochDay(), lastEpochDay = s.last.toEpochDay()))
+            },
+        )
+    }
+
     editing?.let { a ->
         AlarmEditSheet(
             initial = a,
             isNew = a.id == 0L,
+            daysOff = off,
             onDismiss = { editing = null },
             onSave = { draft ->
                 editing = null

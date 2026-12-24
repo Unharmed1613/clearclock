@@ -216,4 +216,15 @@
     <string name="cycles_sleep_now">अभी सोएँ</string>
     <string name="cycles_apply_confirm">हाथ से न बदली गई सभी रातों के लिए %1$s → %2$s लागू करें?</string>
     <string name="cycles_note">एक नींद चक्र औसतन लगभग 90 मिनट का होता है, पर हर व्यक्ति में अलग होता है। सोने में लगने वाले 15 मिनट शामिल हैं।</string>
+    <string name="days_off">छुट्टी के दिन</string>
+    <string name="add_days_off">छुट्टी के दिन जोड़ें</string>
+    <string name="remove_days_off">छुट्टी के दिन हटाएं</string>
+    <string name="days_off_removed">छुट्टी के दिन हटाए गए</string>
+    <string name="days_off_pick">कोई दिन या अवधि चुनें</string>
+    <string name="again_from">%1$s से फिर बजेगा</string>
+    <string name="ring_on_days_off">छुट्टी के दिन भी बजाएं</string>
+    <string name="alarm_date">तारीख</string>
+    <string name="alarm_date_none">कोई नहीं</string>
+    <string name="remove_date">तारीख हटाएं</string>
+    <string name="alarm_date_over">यह तारीख और समय बीत चुका है</string>
 </resources>

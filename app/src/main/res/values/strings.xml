@@ -216,4 +216,15 @@
     <string name="cycles_sleep_now">Sleep now</string>
     <string name="cycles_apply_confirm">Use %1$s → %2$s for all nights not changed by hand?</string>
     <string name="cycles_note">A sleep cycle lasts about 90 minutes on average, but differs from person to person. 15 minutes to fall asleep are included.</string>
+    <string name="days_off">Days off</string>
+    <string name="add_days_off">Add days off</string>
+    <string name="remove_days_off">Remove days off</string>
+    <string name="days_off_removed">Days off removed</string>
+    <string name="days_off_pick">Pick a day or a range</string>
+    <string name="again_from">Again from %1$s</string>
+    <string name="ring_on_days_off">Ring on days off</string>
+    <string name="alarm_date">Date</string>
+    <string name="alarm_date_none">None</string>
+    <string name="remove_date">Remove date</string>
+    <string name="alarm_date_over">This date and time are already over</string>
 </resources>

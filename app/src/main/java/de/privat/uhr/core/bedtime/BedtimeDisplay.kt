@@ -1,5 +1,6 @@
 package de.privat.uhr.core.bedtime
 
+import de.privat.uhr.core.alarm.DaysOff
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -37,8 +38,16 @@ fun BedtimeConfig.activePause(today: LocalDate): LocalDate? = pauseUntil?.takeIf
 /** A pause date is the first morning with an alarm again, so it must lie after today. */
 fun isSelectablePauseDate(date: LocalDate, today: LocalDate): Boolean = date.isAfter(today)
 
-data class BedtimeCardInfo(val wake: ZonedDateTime?, val pausedUntil: LocalDate?)
+data class BedtimeCardInfo(
+    val wake: ZonedDateTime?,
+    val pausedUntil: LocalDate?,
+    /** The morning the alarm rings again, if days off drop its next regular ring (after a pause, if any). */
+    val againFrom: LocalDate? = null,
+)
 
 /** What the bedtime card in the alarm tab shows: the next wake-up (after a pause, if any) and the pause. */
-fun BedtimeConfig.cardInfo(now: ZonedDateTime): BedtimeCardInfo =
-    BedtimeCardInfo(nextWake(now), activePause(now.toLocalDate()))
+fun BedtimeConfig.cardInfo(now: ZonedDateTime): BedtimeCardInfo {
+    val wake = nextWake(now)
+    val regular = copy(wakeDaysOff = DaysOff.NONE).nextWake(now)
+    return BedtimeCardInfo(wake, activePause(now.toLocalDate()), wake?.toLocalDate()?.takeIf { wake != regular })
+}

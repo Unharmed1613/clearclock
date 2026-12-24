@@ -221,4 +221,15 @@
     <string name="cycles_sleep_now">Dormir ahora</string>
     <string name="cycles_apply_confirm">¿Usar %1$s → %2$s en todas las noches no cambiadas a mano?</string>
     <string name="cycles_note">Un ciclo de sueño dura unos 90 minutos de media, pero varía de una persona a otra. Incluye 15 minutos para dormirse.</string>
+    <string name="days_off">Días libres</string>
+    <string name="add_days_off">Añadir días libres</string>
+    <string name="remove_days_off">Quitar días libres</string>
+    <string name="days_off_removed">Días libres eliminados</string>
+    <string name="days_off_pick">Elige un día o un periodo</string>
+    <string name="again_from">De nuevo desde el %1$s</string>
+    <string name="ring_on_days_off">Sonar en días libres</string>
+    <string name="alarm_date">Fecha</string>
+    <string name="alarm_date_none">Ninguna</string>
+    <string name="remove_date">Quitar fecha</string>
+    <string name="alarm_date_over">Esta fecha y hora ya han pasado</string>
 </resources>

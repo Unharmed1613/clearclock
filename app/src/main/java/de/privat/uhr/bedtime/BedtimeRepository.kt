@@ -5,6 +5,7 @@ import de.privat.uhr.bedtime.data.BedtimeNightEntity
 import de.privat.uhr.bedtime.data.BedtimeSettingsEntity
 import de.privat.uhr.bedtime.data.toConfig
 import de.privat.uhr.bedtime.data.toEntities
+import de.privat.uhr.core.alarm.DaysOff
 import de.privat.uhr.core.bedtime.BedtimeConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,6 +15,8 @@ import java.time.ZoneId
 
 class BedtimeRepository(
     private val dao: BedtimeDao,
+    /** Mornings without the wake-up alarm, for [BedtimeConfig.wakeDaysOff]. */
+    private val wakeDaysOff: suspend () -> DaysOff = { DaysOff.NONE },
     private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) {
     private val _config = MutableStateFlow<BedtimeConfig?>(null)
@@ -27,7 +30,7 @@ class BedtimeRepository(
     /** Writes the changed config and refreshes [config]. Does not sync alarm or mode. */
     suspend fun update(block: (BedtimeConfig) -> BedtimeConfig): BedtimeConfig = lock.withLock {
         val old = dao.getSettings()
-        val next = block(toConfig(old, dao.getNights(), zone()))
+        val next = block(toConfig(old, dao.getNights(), zone()).copy(wakeDaysOff = wakeDaysOff()))
         val (s, nights) = next.toEntities(old?.zenRuleId, old?.filterSetByUs ?: false)
         dao.save(s, nights)
         _config.value = next
@@ -49,7 +52,7 @@ class BedtimeRepository(
     }
 
     private suspend fun read(): BedtimeConfig {
-        val config = toConfig(dao.getSettings(), dao.getNights(), zone())
+        val config = toConfig(dao.getSettings(), dao.getNights(), zone()).copy(wakeDaysOff = wakeDaysOff())
         _config.value = config
         return config
     }

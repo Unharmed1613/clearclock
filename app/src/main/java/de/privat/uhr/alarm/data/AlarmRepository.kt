@@ -1,7 +1,11 @@
 package de.privat.uhr.alarm.data
 
 import de.privat.uhr.alarm.schedule.AlarmScheduler
+import de.privat.uhr.core.alarm.DaysOff
+import de.privat.uhr.core.alarm.MissedDecision
+import de.privat.uhr.core.alarm.decideMissed
 import de.privat.uhr.core.alarm.nextTrigger
+import de.privat.uhr.core.alarm.triggerOn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -13,6 +17,8 @@ class AlarmRepository(
     private val scheduler: AlarmScheduler,
     /** Next wake-up of the bedtime schedule after the given moment; null when no day is planned. */
     private val bedtimeWake: suspend (ZonedDateTime) -> ZonedDateTime? = { null },
+    /** The days off that repeating alarms skip. */
+    private val daysOff: suspend () -> DaysOff = { DaysOff.NONE },
     private val clock: () -> ZonedDateTime,
 ) {
     val alarms: Flow<List<AlarmEntity>> get() = dao.observeAll()
@@ -22,20 +28,40 @@ class AlarmRepository(
 
     /**
      * Nächster Zeitpunkt (epoch ms) für die Anzeige: laufendes Schlummern hat Vorrang.
-     * A bedtime alarm reports what [apply] last scheduled (null when nothing is scheduled).
+     * A bedtime alarm reports what [apply] last scheduled (null when nothing is scheduled). Null as well for an alarm
+     * whose date is over.
      */
-    fun triggerFor(a: AlarmEntity, now: ZonedDateTime = clock()): Long? {
+    fun triggerFor(a: AlarmEntity, now: ZonedDateTime = clock(), off: DaysOff = DaysOff.NONE): Long? {
         a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }?.let { return it }
         if (a.kind == AlarmEntity.KIND_BEDTIME) return a.lastScheduledAt
-        return nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
+        val dated = dateTrigger(a, now)
+        return if (dated != null) dated.takeIf { it.isAfter(now) }?.millis() else regularTrigger(a, now, off)
     }
 
     /** The instant [apply] schedules. Bedtime asks the schedule (which loads itself if needed). */
     private suspend fun schedulingTrigger(a: AlarmEntity, now: ZonedDateTime): Long? {
         a.snoozedUntil?.takeIf { it > now.toInstant().toEpochMilli() }?.let { return it }
-        if (a.kind == AlarmEntity.KIND_BEDTIME) return bedtimeWake(now)?.toInstant()?.toEpochMilli()
-        return nextTrigger(a.hour, a.minute, a.weekdays, now).toInstant().toEpochMilli()
+        if (a.kind == AlarmEntity.KIND_BEDTIME) return bedtimeWake(now)?.millis()
+        val dated = dateTrigger(a, now) ?: return regularTrigger(a, now, daysOff())
+        // Came due just now (saved or restored at the last second): AlarmManager rings a past time at once.
+        return dated.takeIf { it.isAfter(now) || decideMissed(it, now) == MissedDecision.RingNow }?.millis()
     }
+
+    private fun regularTrigger(a: AlarmEntity, now: ZonedDateTime, off: DaysOff): Long =
+        nextTrigger(a.hour, a.minute, a.weekdays, now, if (a.ringOnDaysOff) DaysOff.NONE else off).millis()
+
+    /** The moment of an alarm with a date, in the current time zone; null without a date. */
+    private fun dateTrigger(a: AlarmEntity, now: ZonedDateTime): ZonedDateTime? =
+        a.date?.let { triggerOn(it, a.hour, a.minute, now.zone) }
+
+    private fun ZonedDateTime.millis(): Long = toInstant().toEpochMilli()
+
+    /**
+     * When [a] is or was due (epoch ms). A date and time are local, so after a time zone change the stored instant
+     * says nothing about an alarm with a date, neither that it is over nor that it is still to come.
+     */
+    fun dueAt(a: AlarmEntity, now: ZonedDateTime): Long? =
+        if (a.snoozedUntil != null) a.lastScheduledAt else dateTrigger(a, now)?.millis() ?: a.lastScheduledAt
 
     suspend fun bedtimeAlarm(): AlarmEntity? = dao.getAll().firstOrNull { it.kind == AlarmEntity.KIND_BEDTIME }
 
@@ -65,6 +91,29 @@ class AlarmRepository(
         val a = bedtimeAlarm() ?: return@withLock
         val edited = block(a)
         dao.upsert(a.copy(ringtoneUri = edited.ringtoneUri, vibrate = edited.vibrate, snoozeMinutes = edited.snoozeMinutes))
+    }
+
+    /** Stores the bedtime row's exception from days off. The caller syncs bedtime, which moves the alarm. */
+    suspend fun setBedtimeRingsOnDaysOff(on: Boolean) = bedtimeLock.withLock {
+        bedtimeAlarm()?.let { dao.upsert(it.copy(ringOnDaysOff = on)) }
+    }
+
+    /** After a change of the days off: moves the repeating alarms. One-time alarms do not depend on them. */
+    suspend fun refreshRepeatingAlarms() {
+        for (a in dao.getAll()) if (a.enabled && !a.weekdays.isEmpty) applyUnlessGoingOff(a)
+    }
+
+    /** Rings a missed alarm in a moment. Stored as well, so nothing moves it before it has rung. */
+    suspend fun ringLate(id: Long) {
+        val a = dao.get(id) ?: return
+        val at = clock().millis() + RING_LATE_MS
+        dao.upsert(a.copy(lastScheduledAt = at))
+        scheduler.schedule(id, at)
+    }
+
+    /** Sets the system alarm of a ring that is due within seconds again, without looking for a new time. */
+    fun keepDue(a: AlarmEntity) {
+        a.lastScheduledAt?.let { scheduler.schedule(a.id, it) }
     }
 
     suspend fun removeBedtimeAlarm() = bedtimeLock.withLock {
@@ -102,7 +151,10 @@ class AlarmRepository(
 
     suspend fun setEnabled(id: Long, enabled: Boolean) {
         val a = dao.get(id) ?: return
-        apply(a.copy(enabled = enabled, snoozedUntil = null))
+        val now = clock()
+        val over = dateTrigger(a, now)?.isAfter(now) == false
+        // Switched on after its date: it rings at the next occurrence of its time.
+        apply(a.copy(enabled = enabled, snoozedUntil = null, dateEpochDay = if (enabled && over) null else a.dateEpochDay))
     }
 
     suspend fun snooze(id: Long) {
@@ -130,16 +182,20 @@ class AlarmRepository(
         // The bedtime row shows the wake time (not a snooze time) as its hour and minute.
         val row = if (a.kind == AlarmEntity.KIND_BEDTIME) {
             bedtimeWake(now)?.let { a.copy(hour = it.hour, minute = it.minute) } ?: a
-        } else a
+        } else {
+            // A date that is long over leaves nothing to ring: show the alarm as off.
+            a.copy(enabled = a.enabled && at != null)
+        }
         dao.upsert(row.copy(lastScheduledAt = at))
         if (at != null) scheduler.schedule(a.id, at) else scheduler.cancel(a.id)
     }
 
     fun now(): ZonedDateTime = clock()
 
-    private companion object {
+    companion object {
         const val ABOUT_TO_GO_OFF_MS = 5_000L
+        private const val RING_LATE_MS = 2_000L
         /** Same 30 minutes as decideMissed's grace period. */
-        const val MISSED_RING_WINDOW_MS = 30 * 60_000L
+        private const val MISSED_RING_WINDOW_MS = 30 * 60_000L
     }
 }

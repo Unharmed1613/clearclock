@@ -34,6 +34,7 @@ import de.privat.uhr.common.formatClock
 import de.privat.uhr.common.formatClockMillis
 import de.privat.uhr.ui.theme.digitsStyle
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
@@ -41,6 +42,8 @@ import java.time.ZonedDateTime
 fun AlarmCard(
     alarm: AlarmEntity,
     nextTrigger: Long?,
+    /** The day this alarm rings again, if days off drop its next regular ring. */
+    againFrom: LocalDate?,
     onClick: () -> Unit,
     onToggle: (Boolean) -> Unit,
 ) {
@@ -56,7 +59,8 @@ fun AlarmCard(
         // Without a next time there is no day to name (a one-off alarm would wrongly read "Today").
         else -> listOfNotNull(
             alarm.label.ifBlank { null },
-            next?.let { daysSummary(context, alarm.weekdays, it, now) },
+            // The date itself, also once it is over and nothing is planned any more.
+            alarm.date?.let { dateSummary(context, it, now.toLocalDate()) } ?: next?.let { daysSummary(context, alarm.weekdays, it, now) },
         ).joinToString(", ")
     }
     Surface(
@@ -73,11 +77,17 @@ fun AlarmCard(
                     style = digitsStyle(52, if (alarm.enabled) FontWeight.Medium else FontWeight.Light),
                 )
                 Text(subtitle, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (alarm.enabled && againFrom != null) AgainFromText(againFrom)
             }
             Switch(checked = alarm.enabled, onCheckedChange = onToggle)
         }
     }
 }
+
+/** On a line of its own and never cut off: the reason why the alarm stays silent. */
+@Composable
+private fun AgainFromText(date: LocalDate) =
+    Text(stringResource(R.string.again_from, formatDayDate(date)), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
 
 /**
  * The bedtime wake-up alarm in the alarm tab: moon and "Bedtime" above the next wake time. Tapping opens the bedtime
@@ -101,6 +111,8 @@ fun BedtimeAlarmCard(
         alarm.enabled && alarm.snoozedUntil != null && alarm.snoozedUntil > System.currentTimeMillis() ->
             stringResource(R.string.snoozed_until, formatClockMillis(context, alarm.snoozedUntil))
         info == null -> null
+        // Days off right after a pause: the end of the pause is not the next ring.
+        alarm.enabled && info.againFrom != null -> null
         info.pausedUntil != null -> stringResource(R.string.bedtime_paused_until, formatDayDate(info.pausedUntil))
         wake != null -> wakeDayText(context, wake, now)
         else -> stringResource(R.string.bedtime_no_wake)
@@ -131,6 +143,7 @@ fun BedtimeAlarmCard(
                 if (subtitle != null) {
                     Text(subtitle, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
+                if (alarm.enabled) info?.againFrom?.let { AgainFromText(it) }
             }
             Switch(checked = alarm.enabled, onCheckedChange = onToggle)
         }
