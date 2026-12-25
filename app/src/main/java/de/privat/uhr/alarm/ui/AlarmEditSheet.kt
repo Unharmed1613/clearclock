@@ -248,12 +248,11 @@ private fun SettingRow(
         Spacer(Modifier.width(16.dp))
         // A title next to a switch may wrap instead of pushing it out of the row.
         Text(title, style = MaterialTheme.typography.bodyLarge, modifier = if (value == null) Modifier.weight(1f).padding(end = 12.dp) else Modifier)
-        if (value != null) Spacer(Modifier.weight(1f).width(12.dp))
         if (value != null) {
             Text(
                 value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.End,
-                modifier = Modifier.padding(start = 12.dp).weight(2f, fill = false),
+                modifier = Modifier.padding(start = 12.dp).weight(1f),
             )
         }
         trailing?.invoke()
