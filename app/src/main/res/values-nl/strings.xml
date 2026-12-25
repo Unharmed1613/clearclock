@@ -180,7 +180,8 @@
     <string name="licenses">Opensourcelicenties</string>
     <string name="licenses_intro">Deze app gebruikt de opensourcebibliotheken die hier staan. De licentieteksten zijn in het Engels.</string>
     <string name="developed_by">Ontwikkeld door Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/nl/</string>
+    <string name="website_url">https://clearapps.eu/nl/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">Feedback sturen</string>
     <string name="help">Help</string>
     <string name="changelog">Wijzigingen</string>

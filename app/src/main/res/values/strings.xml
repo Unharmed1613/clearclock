@@ -180,7 +180,8 @@
     <string name="licenses">Open-source licenses</string>
     <string name="licenses_intro">This app uses the open-source libraries listed here.</string>
     <string name="developed_by">Developed by Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/</string>
+    <string name="website_url">https://clearapps.eu/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">Send feedback</string>
     <string name="help">Help</string>
     <string name="changelog">Changelog</string>

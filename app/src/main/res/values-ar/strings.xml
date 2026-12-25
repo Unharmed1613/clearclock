@@ -200,7 +200,8 @@
     <string name="licenses">تراخيص البرامج مفتوحة المصدر</string>
     <string name="licenses_intro">يستخدم هذا التطبيق المكتبات مفتوحة المصدر المذكورة هنا. نصوص التراخيص باللغة الإنجليزية.</string>
     <string name="developed_by">تطوير Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/ar/</string>
+    <string name="website_url">https://clearapps.eu/ar/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">إرسال ملاحظات</string>
     <string name="help">المساعدة</string>
     <string name="changelog">سجلّ التغييرات</string>

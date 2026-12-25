@@ -54,15 +54,15 @@ import de.privat.uhr.common.AppIcon
 import de.privat.uhr.common.AppIcons
 
 // Links open in the browser, so the app itself still needs no internet permission.
-private const val PRIVACY_URL = "https://clearclock.eu/privacy.html"
+private const val PRIVACY_URL = "https://clearapps.eu/clearclock/privacy.html"
 
-/** Pages of clearclock.eu, below the language folder in R.string.website_url. Same names as on clearnotes.eu. */
+/** Pages of clearclock on clearapps.eu, below R.string.website_url. The contact page is shared by all clear apps (R.string.contact_url: English, German, Slovenian). */
 private val PAGES = listOf(
     R.string.help to "help.html",
     R.string.changelog to "changelog.html",
     R.string.recommend to "recommend.html",
 )
-private val WEBSITES = listOf("clearclock.eu", "clearapps.eu")
+private val WEBSITES = listOf("clearapps.eu/clearclock", "clearapps.eu")
 private const val DEVELOPER_URL = "https://timogenzen.de"
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -123,7 +123,8 @@ fun InfoScreen(onBack: () -> Unit) {
                 },
             )
             val websiteUrl = stringResource(R.string.website_url)
-            FilledTonalButton(onClick = { open(websiteUrl + "feedback.html") }, modifier = Modifier.padding(bottom = 16.dp)) {
+            val contactUrl = stringResource(R.string.contact_url)
+            FilledTonalButton(onClick = { open(contactUrl) }, modifier = Modifier.padding(bottom = 16.dp)) {
                 Text(stringResource(R.string.feedback))
             }
             PAGES.forEach { (label, page) ->

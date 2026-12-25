@@ -185,7 +185,8 @@
     <string name="licenses">Licences open source</string>
     <string name="licenses_intro">Cette application utilise les bibliothèques open source indiquées ici. Les textes des licences sont en anglais.</string>
     <string name="developed_by">Développé par Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/fr/</string>
+    <string name="website_url">https://clearapps.eu/fr/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">Envoyer un commentaire</string>
     <string name="help">Aide</string>
     <string name="changelog">Nouveautés</string>

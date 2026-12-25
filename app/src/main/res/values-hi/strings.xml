@@ -180,7 +180,8 @@
     <string name="licenses">ओपन सोर्स लाइसेंस</string>
     <string name="licenses_intro">यह ऐप्लिकेशन यहां दी गई ओपन सोर्स लाइब्रेरी का इस्तेमाल करता है। लाइसेंस के टेक्स्ट अंग्रेज़ी में हैं।</string>
     <string name="developed_by">डेवलपर: Timo Genzen</string>
-    <string name="website_url">https://clearclock.eu/hi/</string>
+    <string name="website_url">https://clearapps.eu/hi/clearclock/</string>
+    <string name="contact_url">https://clearapps.eu/contact.html</string>
     <string name="feedback">सुझाव भेजें</string>
     <string name="help">सहायता</string>
     <string name="changelog">बदलावों की सूची</string>
