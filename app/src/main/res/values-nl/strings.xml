@@ -172,21 +172,6 @@
         <item quantity="other">%d timers</item>
     </plurals>
 
-    <string name="info">Info</string>
-    <string name="back">Terug</string>
-    <string name="version">Versie %1$s</string>
-    <string name="info_text">Wekkers, timers, een stopwatch, een wereldklok en een slaapschema met zonsopkomst, stemmingsvraag en slaapcycli. Zonder advertenties, zonder account en zonder internettoegang.</string>
-    <string name="privacy_policy">Privacybeleid (Engels)</string>
-    <string name="licenses">Opensourcelicenties</string>
-    <string name="licenses_intro">Deze app gebruikt de opensourcebibliotheken die hier staan. De licentieteksten zijn in het Engels.</string>
-    <string name="developed_by">Ontwikkeld door Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/nl/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/contact.html</string>
-    <string name="feedback">Feedback sturen</string>
-    <string name="help">Help</string>
-    <string name="changelog">Wijzigingen</string>
-    <string name="recommend">clearclock aanbevelen</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">App-icoon</string>
     <string name="app_icon_original">Origineel</string>

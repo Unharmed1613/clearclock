@@ -182,21 +182,6 @@
         <item quantity="other">%d таймера</item>
     </plurals>
 
-    <string name="info">Інформація</string>
-    <string name="back">Назад</string>
-    <string name="version">Версія %1$s</string>
-    <string name="info_text">Будильники, таймери, секундомір, світовий час і графік сну зі світанком, питанням про самопочуття та циклами сну. Без реклами, без облікового запису та без доступу до інтернету.</string>
-    <string name="privacy_policy">Політика конфіденційності (англійською)</string>
-    <string name="licenses">Ліцензії відкритого ПЗ</string>
-    <string name="licenses_intro">Цей застосунок використовує перелічені тут бібліотеки з відкритим кодом. Тексти ліцензій англійською мовою.</string>
-    <string name="developed_by">Розробник: Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/uk/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/contact.html</string>
-    <string name="feedback">Надіслати відгук</string>
-    <string name="help">Довідка</string>
-    <string name="changelog">Історія змін</string>
-    <string name="recommend">Порекомендувати clearclock</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Значок застосунку</string>
     <string name="app_icon_original">Оригінальний</string>

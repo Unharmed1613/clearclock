@@ -3,8 +3,6 @@ package de.privat.uhr.ui
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.privat.uhr.R
@@ -28,7 +27,7 @@ fun ScreenHeader(
         Text(title, style = MaterialTheme.typography.displaySmall, modifier = Modifier.weight(1f))
         actions()
         IconButton(onClick = onInfo) {
-            Icon(Icons.Outlined.Info, stringResource(R.string.info), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(painterResource(R.drawable.info_page_info), stringResource(R.string.info_page_title), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

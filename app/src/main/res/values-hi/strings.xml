@@ -172,21 +172,6 @@
         <item quantity="other">%d टाइमर</item>
     </plurals>
 
-    <string name="info">जानकारी</string>
-    <string name="back">वापस जाएं</string>
-    <string name="version">वर्शन %1$s</string>
-    <string name="info_text">अलार्म, टाइमर, स्टॉपवॉच, विश्व घड़ी और सूर्योदय, मूड सवाल और नींद चक्रों के साथ नींद का शेड्यूल। न विज्ञापन, न खाता, न इंटरनेट ऐक्सेस।</string>
-    <string name="privacy_policy">निजता नीति (अंग्रेज़ी में)</string>
-    <string name="licenses">ओपन सोर्स लाइसेंस</string>
-    <string name="licenses_intro">यह ऐप्लिकेशन यहां दी गई ओपन सोर्स लाइब्रेरी का इस्तेमाल करता है। लाइसेंस के टेक्स्ट अंग्रेज़ी में हैं।</string>
-    <string name="developed_by">डेवलपर: Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/hi/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/contact.html</string>
-    <string name="feedback">सुझाव भेजें</string>
-    <string name="help">सहायता</string>
-    <string name="changelog">बदलावों की सूची</string>
-    <string name="recommend">clearclock का सुझाव दें</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">ऐप आइकन</string>
     <string name="app_icon_original">मूल</string>

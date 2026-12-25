@@ -167,21 +167,6 @@
         <item quantity="other">%d 個計時器</item>
     </plurals>
 
-    <string name="info">關於</string>
-    <string name="back">返回</string>
-    <string name="version">版本 %1$s</string>
-    <string name="info_text">鬧鐘、計時器、碼錶、世界時鐘和帶日出、心情詢問和睡眠週期的睡眠時間表。沒有廣告、不需帳號，也不會存取網際網路。</string>
-    <string name="privacy_policy">隱私權政策（英文）</string>
-    <string name="licenses">開放原始碼授權</string>
-    <string name="licenses_intro">本應用程式使用了此處列出的開放原始碼程式庫。授權條款為英文。</string>
-    <string name="developed_by">開發者：Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/zh-hant/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/contact.html</string>
-    <string name="feedback">提供意見</string>
-    <string name="help">說明</string>
-    <string name="changelog">更新記錄</string>
-    <string name="recommend">推薦 clearclock</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">應用程式圖示</string>
     <string name="app_icon_original">原版</string>

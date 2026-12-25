@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import de.privat.uhr.R
 import de.privat.uhr.alarm.ui.AlarmScreen
 import de.privat.uhr.bedtime.ui.BedtimeScreen
+import de.privat.uhr.info.InfoScreen
+import de.privat.uhr.info.ThisApp
 import de.privat.uhr.stopwatch.ui.StopwatchScreen
 import de.privat.uhr.timer.ui.TimerScreen
 import de.privat.uhr.worldclock.ui.WorldClockScreen
@@ -59,7 +61,7 @@ fun AppNav(requested: Destination? = null, onRequestHandled: () -> Unit = {}, op
         if (requested != null) { current = requested; showInfo = false; onRequestHandled() }
     }
     if (showInfo) {
-        InfoScreen(onBack = { showInfo = false })
+        InfoScreen(ThisApp, onBack = { showInfo = false }, extra = { AppIconPicker() })
         return
     }
     val onInfo = { showInfo = true }

@@ -182,21 +182,6 @@
         <item quantity="other">%d časovnikov</item>
     </plurals>
 
-    <string name="info">Informacije</string>
-    <string name="back">Nazaj</string>
-    <string name="version">Različica %1$s</string>
-    <string name="info_text">Budilke, časovniki, štoparica, svetovna ura in urnik spanja s sončnim vzhodom, vprašanjem o počutju in cikli spanja. Brez oglasov, brez računa in brez dostopa do interneta.</string>
-    <string name="privacy_policy">Pravilnik o zasebnosti (v angleščini)</string>
-    <string name="licenses">Licence odprte kode</string>
-    <string name="licenses_intro">Ta aplikacija uporablja tukaj navedene odprtokodne knjižnice. Besedila licenc so v angleščini.</string>
-    <string name="developed_by">Razvijalec: Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/sl/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/sl/contact.html</string>
-    <string name="feedback">Pošlji povratne informacije</string>
-    <string name="help">Pomoč</string>
-    <string name="changelog">Seznam sprememb</string>
-    <string name="recommend">Priporoči clearclock</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Ikona aplikacije</string>
     <string name="app_icon_original">Izvirna</string>

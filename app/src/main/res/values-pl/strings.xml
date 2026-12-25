@@ -182,21 +182,6 @@
         <item quantity="other">%d minutnika</item>
     </plurals>
 
-    <string name="info">Informacje</string>
-    <string name="back">Wstecz</string>
-    <string name="version">Wersja %1$s</string>
-    <string name="info_text">Alarmy, minutniki, stoper, zegar światowy i harmonogram snu ze wschodem słońca, pytaniem o samopoczucie i cyklami snu. Bez reklam, bez konta i bez dostępu do internetu.</string>
-    <string name="privacy_policy">Polityka prywatności (po angielsku)</string>
-    <string name="licenses">Licencje open source</string>
-    <string name="licenses_intro">Ta aplikacja korzysta z wymienionych tu bibliotek open source. Teksty licencji są w języku angielskim.</string>
-    <string name="developed_by">Twórca: Timo Genzen</string>
-    <string name="website_url">https://clearapps.eu/pl/clearclock/</string>
-    <string name="contact_url">https://clearapps.eu/contact.html</string>
-    <string name="feedback">Prześlij opinię</string>
-    <string name="help">Pomoc</string>
-    <string name="changelog">Lista zmian</string>
-    <string name="recommend">Poleć clearclock</string>
-
     <!-- App icon choice on the Info screen (common/AppIcons.kt) -->
     <string name="app_icon">Ikona aplikacji</string>
     <string name="app_icon_original">Oryginalna</string>
