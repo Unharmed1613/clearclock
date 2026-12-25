@@ -117,81 +117,82 @@ fun AlarmEditSheet(
                 }
             }
         }
-        Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
-        ) {
-            WheelTimePicker(
-                hour = draft.hour,
-                minute = draft.minute,
-                is24h = is24h(context),
-                onChange = { h, m -> draft = draft.copy(hour = h, minute = m) },
-                invalid = entry != null && entry.digits.isNotEmpty() && entry.toTime() == null,
-                onTapCenter = {
-                    if (typed == null) {
-                        beforeTyping = draft.hour to draft.minute
-                        typed = ""
-                    } else typed = null
-                },
-            )
+        Column(Modifier.padding(horizontal = 20.dp).navigationBarsPadding()) {
             val zNow = remember(now, draft) { ZonedDateTime.now() }
             val next = draft.date?.let { triggerOn(it, draft.hour, draft.minute, zNow.zone) }
                 ?: nextTrigger(draft.hour, draft.minute, draft.weekdays, zNow, if (draft.ringOnDaysOff) DaysOff.NONE else daysOff)
             // Only a chosen date can be over.
             val over = !next.isAfter(zNow)
-            Text(
-                if (over) stringResource(R.string.alarm_date_over)
-                else stringResource(R.string.rings_in, formatDurationShort(context, durationUntil(next, zNow))),
-                style = MaterialTheme.typography.titleMedium,
-                color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 20.dp),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            )
-            if (entry != null) {
-                TimeNumberPad(
-                    onDigit = { d -> type(TimeEntry(entry.digits).apply { push(d) }) },
-                    onBackspace = { type(TimeEntry(entry.digits).apply { backspace() }) },
-                    modifier = Modifier.padding(bottom = 24.dp),
+            // Only the settings scroll, so Save stays in full view when they do not fit.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                WheelTimePicker(
+                    hour = draft.hour,
+                    minute = draft.minute,
+                    is24h = is24h(context),
+                    onChange = { h, m -> draft = draft.copy(hour = h, minute = m) },
+                    invalid = entry != null && entry.digits.isNotEmpty() && entry.toTime() == null,
+                    onTapCenter = {
+                        if (typed == null) {
+                            beforeTyping = draft.hour to draft.minute
+                            typed = ""
+                        } else typed = null
+                    },
                 )
-            } else {
-                WeekdayChips(draft.weekdays, onToggle = { d -> draft = draft.copy(days = draft.weekdays.toggle(d).mask, dateEpochDay = null) })
-                Spacer(Modifier.height(24.dp))
+                Text(
+                    if (over) stringResource(R.string.alarm_date_over)
+                    else stringResource(R.string.rings_in, formatDurationShort(context, durationUntil(next, zNow))),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 20.dp),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                if (entry != null) {
+                    TimeNumberPad(
+                        onDigit = { d -> type(TimeEntry(entry.digits).apply { push(d) }) },
+                        onBackspace = { type(TimeEntry(entry.digits).apply { backspace() }) },
+                        modifier = Modifier.padding(bottom = 24.dp),
+                    )
+                } else {
+                    WeekdayChips(draft.weekdays, onToggle = { d -> draft = draft.copy(days = draft.weekdays.toggle(d).mask, dateEpochDay = null) })
+                    Spacer(Modifier.height(24.dp))
 
-                Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                    Column {
-                        val date = draft.date
-                        SettingRow(
-                            Icons.Outlined.Event, stringResource(R.string.alarm_date),
-                            date?.let { dateSummary(context, it, zNow.toLocalDate()) } ?: stringResource(R.string.alarm_date_none),
-                            trailing = date?.let {
-                                {
-                                    // Pulled into the row's padding, so the row keeps its height.
-                                    IconButton(onClick = { draft = draft.copy(dateEpochDay = null) }, modifier = Modifier.padding(start = 4.dp).size(32.dp)) {
-                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.remove_date), modifier = Modifier.size(20.dp))
-                                    }
-                                }
-                            },
-                        ) { dateDialog = true }
-                        if (!draft.weekdays.isEmpty) {
+                    Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                        Column {
+                            val date = draft.date
                             SettingRow(
-                                Icons.Outlined.BeachAccess, stringResource(R.string.ring_on_days_off), null,
-                                trailing = { Switch(checked = draft.ringOnDaysOff, onCheckedChange = { draft = draft.copy(ringOnDaysOff = it) }) },
-                            ) { draft = draft.copy(ringOnDaysOff = !draft.ringOnDaysOff) }
+                                Icons.Outlined.Event, stringResource(R.string.alarm_date),
+                                date?.let { dateSummary(context, it, zNow.toLocalDate()) } ?: stringResource(R.string.alarm_date_none),
+                                trailing = date?.let {
+                                    {
+                                        // Pulled into the row's padding, so the row keeps its height.
+                                        IconButton(onClick = { draft = draft.copy(dateEpochDay = null) }, modifier = Modifier.padding(start = 4.dp).size(32.dp)) {
+                                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.remove_date), modifier = Modifier.size(20.dp))
+                                        }
+                                    }
+                                },
+                            ) { dateDialog = true }
+                            if (!draft.weekdays.isEmpty) {
+                                SettingRow(
+                                    Icons.Outlined.BeachAccess, stringResource(R.string.ring_on_days_off), null,
+                                    trailing = { Switch(checked = draft.ringOnDaysOff, onCheckedChange = { draft = draft.copy(ringOnDaysOff = it) }) },
+                                ) { draft = draft.copy(ringOnDaysOff = !draft.ringOnDaysOff) }
+                            }
+                            SettingRow(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.alarm_name), draft.label.ifBlank { stringResource(R.string.none) }) { nameDialog = true }
+                            SettingRow(Icons.Outlined.MusicNote, stringResource(R.string.sound), ringtoneTitle(context, draft.ringtoneUri)) {
+                                pickRingtone(draft.ringtoneUri)
+                            }
+                            SettingRow(
+                                Icons.Outlined.Snooze, stringResource(R.string.snooze),
+                                pluralStringResource(R.plurals.minutes, draft.snoozeMinutes, draft.snoozeMinutes),
+                            ) { snoozeDialog = true }
+                            SettingRow(
+                                Icons.Outlined.Vibration, stringResource(R.string.vibrate), null,
+                                trailing = { Switch(checked = draft.vibrate, onCheckedChange = { draft = draft.copy(vibrate = it) }) },
+                            ) { draft = draft.copy(vibrate = !draft.vibrate) }
                         }
-                        SettingRow(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.alarm_name), draft.label.ifBlank { stringResource(R.string.none) }) { nameDialog = true }
-                        SettingRow(Icons.Outlined.MusicNote, stringResource(R.string.sound), ringtoneTitle(context, draft.ringtoneUri)) {
-                            pickRingtone(draft.ringtoneUri)
-                        }
-                        SettingRow(
-                            Icons.Outlined.Snooze, stringResource(R.string.snooze),
-                            pluralStringResource(R.plurals.minutes, draft.snoozeMinutes, draft.snoozeMinutes),
-                        ) { snoozeDialog = true }
-                        SettingRow(
-                            Icons.Outlined.Vibration, stringResource(R.string.vibrate), null,
-                            trailing = { Switch(checked = draft.vibrate, onCheckedChange = { draft = draft.copy(vibrate = it) }) },
-                        ) { draft = draft.copy(vibrate = !draft.vibrate) }
                     }
-                }
 
+                }
             }
             Row(
                 Modifier.fillMaxWidth().padding(vertical = 24.dp),
