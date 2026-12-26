@@ -107,10 +107,13 @@ object TimerNotification {
             .setProgress((elapsed * 1000 / total).toInt())
     }
 
-    private fun open(context: Context) = PendingIntent.getActivity(
-        context, 2,
+    /** Opens the timer tab; also used by the Quick Settings tile. */
+    fun openIntent(context: Context): Intent =
         Intent(context, ClockActivity::class.java).putExtra(ClockActivity.EXTRA_TAB, Destination.TIMER.name)
-            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+    fun open(context: Context): PendingIntent = PendingIntent.getActivity(
+        context, 2, openIntent(context),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
