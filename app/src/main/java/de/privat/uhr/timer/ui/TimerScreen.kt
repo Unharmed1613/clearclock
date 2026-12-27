@@ -126,6 +126,7 @@ fun TimerScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: TimerView
         }
         if (!showInput) {
             FloatingActionButton(
+                containerColor = MaterialTheme.colorScheme.primary,
                 onClick = vm::startAdding,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
             ) { Icon(Icons.Rounded.Add, stringResource(R.string.add_timer)) }
@@ -209,7 +210,7 @@ private fun TimerInput(d: TimerDigits, name: String, vm: TimerViewModel) {
             onClick = vm::startTyped,
             enabled = !d.isEmpty,
             modifier = Modifier.fillMaxWidth().height(64.dp).padding(bottom = 0.dp),
-            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer),
+            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary),
         ) { Text(stringResource(R.string.start), style = MaterialTheme.typography.titleLarge) }
         Spacer(Modifier.height(16.dp))
     }
@@ -223,7 +224,7 @@ private const val LRM = "\u200E"
 private fun DigitsDisplay(d: TimerDigits, modifier: Modifier = Modifier) {
     val padded = d.digits.padStart(6, '0').withLocalDigits()
     val typedFrom = 6 - d.digits.length
-    val strong = MaterialTheme.colorScheme.onSurface
+    val strong = MaterialTheme.colorScheme.tertiary
     val faint = MaterialTheme.colorScheme.outlineVariant
     val units = listOf(stringResource(R.string.unit_h), stringResource(R.string.unit_m), stringResource(R.string.unit_s))
     Text(

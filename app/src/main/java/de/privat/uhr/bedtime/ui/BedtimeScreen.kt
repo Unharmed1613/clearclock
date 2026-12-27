@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.SentimentSatisfied
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,6 +48,7 @@ import androidx.compose.material3.FilledIconToggleButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SelectableDates
@@ -299,7 +301,11 @@ private fun MasterCard(c: BedtimeConfig, now: ZonedDateTime, onToggle: (Boolean)
                 Text(line, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 12.dp))
             }
             if (c.enabled && active != null) {
-                FilledTonalButton(onClick = onEndTonight, modifier = Modifier.padding(top = 12.dp)) {
+                FilledTonalButton(
+                    onClick = onEndTonight,
+                    colors = ButtonDefaults.filledTonalButtonColors(colors.tertiaryContainer, colors.onTertiaryContainer),
+                    modifier = Modifier.padding(top = 12.dp),
+                ) {
                     Text(stringResource(R.string.bedtime_end_tonight))
                 }
             }
@@ -387,7 +393,15 @@ private fun NightRow(c: BedtimeConfig, day: DayOfWeek, onEdit: () -> Unit, onBed
 
 @Composable
 private fun NightToggle(icon: ImageVector, label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    FilledIconToggleButton(checked = checked, onCheckedChange = onChange, modifier = Modifier.padding(start = 4.dp)) {
+    FilledIconToggleButton(
+        checked = checked,
+        onCheckedChange = onChange,
+        colors = IconButtonDefaults.filledIconToggleButtonColors(
+            checkedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        ),
+        modifier = Modifier.padding(start = 4.dp),
+    ) {
         Icon(icon, contentDescription = label)
     }
 }

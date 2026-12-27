@@ -190,6 +190,7 @@ fun AlarmScreen(
         }
 
         FloatingActionButton(
+            containerColor = MaterialTheme.colorScheme.primary,
             onClick = {
                 val t = LocalTime.now().plusHours(1).withMinute(0)
                 editing = AlarmEntity(hour = t.hour, minute = 0)

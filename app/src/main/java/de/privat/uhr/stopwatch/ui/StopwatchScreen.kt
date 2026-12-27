@@ -163,7 +163,7 @@ private fun Controls(state: StopwatchState, vm: StopwatchViewModel) {
     val big = Modifier.height(64.dp)
     val title = MaterialTheme.typography.titleLarge
     // Gleicher Ton wie die Plus-Buttons bei Wecker und Timer.
-    val startColors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+    val startColors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
     when {
         state.isIdle -> Button(onClick = vm::start, modifier = big.fillMaxWidth(), colors = startColors) { Text(stringResource(R.string.start), style = title) }
         state.isRunning -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

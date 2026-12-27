@@ -148,6 +148,7 @@ fun WorldClockScreen(onInfo: () -> Unit, modifier: Modifier = Modifier, vm: Worl
         }
 
         FloatingActionButton(
+            containerColor = MaterialTheme.colorScheme.primary,
             onClick = { picking = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(20.dp),
         ) {
