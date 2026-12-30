@@ -7,7 +7,7 @@ val ThisApp = InfoApp(
     name = "clearclock",
     icon = R.drawable.ic_launcher_foreground,
     websiteLanguages = setOf(
-        "en", "ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-br", "ru", "sl", "uk", "zh-hans", "zh-hant",
+        "en", "ar", "de", "es", "fr", "hi", "id", "it", "nl", "pl", "pt-br", "ru", "sl", "tr", "uk", "zh-hans", "zh-hant",
     ),
     // From `gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
     libraries = listOf(

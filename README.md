@@ -17,7 +17,7 @@ A clean alarm clock, timer, stopwatch and bedtime schedule for Android. No ads, 
 - **Bedtime:** a sleep schedule per night, reminders before bedtime, its own Do Not Disturb mode and a wake-up alarm. In the morning: a sunrise on the screen before the alarm, a one-tap "How do you feel?" with a weekly review, and a sleep cycle calculator.
 - **Live notifications:** control running timers and the stopwatch from the lock screen.
 
-The app is available in 16 languages and runs on Android 8.0 (API 26) and later.
+The app is available in 17 languages and runs on Android 8.0 (API 26) and later.
 
 ## Build
 

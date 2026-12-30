@@ -110,6 +110,7 @@ class ScreenshotReceiver : BroadcastReceiver() {
             "zh-CN" to Sample("上班", "跑步", "睡懒觉", "训练", "煮面", "泡茶"),
             "zh-TW" to Sample("上班", "跑步", "睡懶覺", "訓練", "煮麵", "泡茶"),
             "sl" to Sample("Služba", "Tek", "Dolgo spanje", "Trening", "Testenine", "Čaj"),
+            "tr-TR" to Sample("İş", "Koşu", "Geç kalk", "Antrenman", "Makarna", "Çay"),
         )
     }
 }
